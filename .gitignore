@@ -1,6 +1,9 @@
 # Environment & secrets
 .env
 .env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
 backend/.env
 *.pem
 *serviceAccount*.json
