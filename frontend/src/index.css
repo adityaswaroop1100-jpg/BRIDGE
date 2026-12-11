@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/app-theme.css";
+
+@theme {
+  --color-bridge-navy: #0B1033;
+  --color-bridge-indigo: #1A1F6B;
+  --color-bridge-amber: #FFC83D;
+  --color-bridge-violet: #6C63FF;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-amber-500 focus-visible:ring-offset-2;
+  }
+}
+
+.dyslexia-friendly {
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+
+.dyslexia-friendly main {
+  max-width: 68ch;
+}
+
+.line-spacing-normal {
+  line-height: 1.5;
+}
+
+.line-spacing-relaxed {
+  line-height: 1.85;
+}
+
+.line-spacing-wide {
+  line-height: 2.2;
+}
+
+.line-length-narrow main {
+  max-width: 58ch;
+}
+
+.high-contrast {
+  background-color: #000000 !important;
+  color: #fffbeb !important;
+}
+
+.high-contrast section,
+.high-contrast article,
+.high-contrast form {
+  background-color: #0a0a0a !important;
+  color: #fffbeb !important;
+  border-color: #fde047 !important;
+}
+
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  border-color: #fde047 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

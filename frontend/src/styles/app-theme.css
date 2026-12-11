@@ -1,0 +1,336 @@
+/*
+ * BRIDGE app theme layer
+ * ----------------------
+ * Older pages (Check Steps, My Progress, Teachers, Studies, Syllabus, Voice, ...) were written
+ * with flat Tailwind palette classes (bg-white, border-slate-300, text-slate-900, bg-rose-50 ...).
+ * Instead of rewriting ~800 class usages by hand (and risking regressions in working logic),
+ * this layer maps those palette classes onto the BRIDGE design tokens inside the signed-in app
+ * (`.bridge-app-main`). Rules are intentionally unlayered so they win over Tailwind's
+ * `@layer utilities`, and are screen-only so printed worksheets keep their plain light styling.
+ *
+ * Mapping rules:
+ *   neutral surfaces  -> glass / input surfaces
+ *   neutral borders   -> glass / subtle borders (2px hairlines become 1px)
+ *   neutral text      -> primary / secondary / muted text
+ *   rose / red        -> status "active bug" tokens
+ *   amber / yellow    -> status "relapsed / attention" tokens
+ *   emerald / green   -> status "repaired" tokens
+ *   sky / blue        -> status "pending retest" tokens
+ *   indigo tints      -> violet accent tokens
+ *   dark solid fills  -> violet gradient primary
+ *   amber solid fills -> amber gradient CTA (dark text forced for contrast)
+ */
+
+@media screen {
+  /* ---------- Page entrance ---------- */
+  .bridge-app-main > * {
+    animation: bridge-fade-up var(--duration-base) ease-out both;
+  }
+
+  /* ---------- Neutral surfaces ---------- */
+  .bridge-app-main .bg-white {
+    background-color: var(--surface-glass);
+  }
+
+  .bridge-app-main :is(.bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-gray-100) {
+    background-color: var(--surface-input);
+  }
+
+  .bridge-app-main :is(.bg-slate-200, .bg-slate-300, .bg-gray-200, .bg-gray-300) {
+    background-color: var(--surface-pill);
+    border: 1px solid var(--border-glass);
+  }
+
+  .bridge-app-main :is(section, article, form).bg-white {
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* ---------- Neutral borders ---------- */
+  .bridge-app-main .border-2 {
+    border-width: 1px;
+  }
+
+  .bridge-app-main :is(.border-slate-300, .border-slate-400, .border-slate-500, .border-gray-300, .border-gray-400) {
+    border-color: var(--border-glass);
+  }
+
+  .bridge-app-main :is(.border-slate-100, .border-slate-200, .border-gray-100, .border-gray-200) {
+    border-color: var(--border-subtle);
+  }
+
+  /* ---------- Neutral text ---------- */
+  .bridge-app-main :is(.text-slate-950, .text-slate-900, .text-gray-950, .text-gray-900, .text-black) {
+    color: var(--text-primary);
+  }
+
+  .bridge-app-main :is(.text-slate-800, .text-slate-700, .text-gray-800, .text-gray-700) {
+    color: var(--text-secondary);
+  }
+
+  .bridge-app-main :is(.text-slate-600, .text-slate-500, .text-gray-600, .text-gray-500) {
+    color: var(--text-muted);
+  }
+
+  /* ---------- Indigo accents ---------- */
+  .bridge-app-main :is(.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-purple-50) {
+    background-color: var(--surface-accent);
+  }
+
+  .bridge-app-main :is(.border-indigo-200, .border-indigo-300, .border-indigo-400, .border-indigo-500, .border-indigo-600, .border-violet-300, .border-violet-400) {
+    border-color: var(--border-accent);
+  }
+
+  .bridge-app-main :is(.text-indigo-700, .text-indigo-800, .text-indigo-900, .text-indigo-950, .text-violet-800, .text-violet-900) {
+    color: var(--accent-violet-text);
+  }
+
+  /* ---------- Status: active bug (rose / red) ---------- */
+  .bridge-app-main :is(.bg-rose-50, .bg-rose-100, .bg-rose-200, .bg-red-50, .bg-red-100) {
+    background-color: var(--status-active-bg);
+  }
+
+  .bridge-app-main :is(.border-rose-200, .border-rose-300, .border-rose-400, .border-rose-500, .border-rose-600, .border-rose-700, .border-red-300, .border-red-400, .border-red-500) {
+    border-color: var(--status-active-border);
+  }
+
+  .bridge-app-main :is(.text-rose-700, .text-rose-800, .text-rose-900, .text-rose-950, .text-red-700, .text-red-800, .text-red-900) {
+    color: var(--status-active-text);
+  }
+
+  /* ---------- Status: attention / relapsed (amber / yellow) ---------- */
+  .bridge-app-main :is(.bg-amber-50, .bg-amber-100, .bg-yellow-50, .bg-yellow-100, .bg-orange-50) {
+    background-color: var(--status-relapsed-bg);
+  }
+
+  .bridge-app-main :is(.border-amber-200, .border-amber-300, .border-amber-400, .border-amber-500, .border-yellow-300, .border-yellow-400, .border-orange-300) {
+    border-color: var(--status-relapsed-border);
+  }
+
+  .bridge-app-main :is(.text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950, .text-yellow-800, .text-yellow-900, .text-orange-800, .text-orange-900) {
+    color: var(--status-relapsed-text);
+  }
+
+  /* ---------- Status: repaired (emerald / green) ---------- */
+  .bridge-app-main :is(.bg-emerald-50, .bg-emerald-100, .bg-green-50, .bg-green-100, .bg-teal-50) {
+    background-color: var(--status-repaired-bg);
+  }
+
+  .bridge-app-main :is(.border-emerald-200, .border-emerald-300, .border-emerald-400, .border-emerald-500, .border-emerald-600, .border-green-300, .border-green-400, .border-green-500, .border-teal-300) {
+    border-color: var(--status-repaired-border);
+  }
+
+  .bridge-app-main :is(.text-emerald-700, .text-emerald-800, .text-emerald-900, .text-emerald-950, .text-green-700, .text-green-800, .text-green-900, .text-teal-800, .text-teal-900) {
+    color: var(--status-repaired-text);
+  }
+
+  /* ---------- Status: pending retest (sky / blue) ---------- */
+  .bridge-app-main :is(.bg-sky-50, .bg-sky-100, .bg-blue-50, .bg-blue-100, .bg-cyan-50) {
+    background-color: var(--status-pending-bg);
+  }
+
+  .bridge-app-main :is(.border-sky-200, .border-sky-300, .border-sky-400, .border-sky-500, .border-blue-300, .border-blue-400, .border-blue-500, .border-cyan-300) {
+    border-color: var(--status-pending-border);
+  }
+
+  .bridge-app-main :is(.text-sky-700, .text-sky-800, .text-sky-900, .text-sky-950, .text-blue-700, .text-blue-800, .text-blue-900, .text-cyan-800, .text-cyan-900) {
+    color: var(--status-pending-text);
+  }
+
+  /* ---------- Solid fills: primary actions ---------- */
+  .bridge-app-main :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-gray-900, .bg-black, .bg-indigo-600, .bg-indigo-700, .bg-indigo-800, .bg-indigo-900, .bg-violet-700) {
+    background-color: var(--accent-violet-to);
+    background-image: linear-gradient(135deg, var(--accent-violet-from), var(--accent-violet-to));
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px var(--shadow-violet);
+  }
+
+  .bridge-app-main :is(.bg-emerald-700, .bg-emerald-800, .bg-emerald-900) {
+    background-color: #065F46;
+    color: #FFFFFF;
+  }
+
+  .bridge-app-main :is(.bg-red-600, .bg-red-700, .bg-rose-600, .bg-rose-700) {
+    background-color: #BE123C;
+    color: #FFFFFF;
+  }
+
+  /* Solid amber CTAs: keep the amber gradient and force dark text on it (and its children). */
+  .bridge-app-main :is(.bg-amber-300, .bg-amber-400, .bg-amber-500, .bg-yellow-300, .bg-yellow-400) {
+    background-color: var(--accent-amber-from);
+    background-image: linear-gradient(135deg, var(--accent-amber-from), var(--accent-amber-to));
+    box-shadow: 0 8px 24px var(--shadow-amber);
+  }
+
+  .bridge-app-main :is(.bg-amber-300, .bg-amber-400, .bg-amber-500, .bg-yellow-300, .bg-yellow-400),
+  .bridge-app-main :is(.bg-amber-300, .bg-amber-400, .bg-amber-500, .bg-yellow-300, .bg-yellow-400) * {
+    color: var(--text-on-amber);
+  }
+
+  /* ---------- Form controls ---------- */
+  .bridge-app-main
+    :is(
+      input[type='text'],
+      input[type='email'],
+      input[type='password'],
+      input[type='number'],
+      input[type='search'],
+      input[type='tel'],
+      input[type='url'],
+      input:not([type]),
+      textarea,
+      select
+    ) {
+    background-color: var(--surface-input);
+    color: var(--text-primary);
+    border-color: var(--border-input);
+    border-radius: var(--radius-control);
+    transition:
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .bridge-app-main :is(input, textarea, select):hover {
+    border-color: var(--border-accent);
+  }
+
+  .bridge-app-main :is(input, textarea)::placeholder {
+    color: var(--text-placeholder);
+    opacity: 1;
+  }
+
+  .bridge-app-main select option {
+    background-color: var(--surface-glass-strong);
+    color: var(--text-primary);
+  }
+
+  .bridge-app-main input[type='checkbox'],
+  .bridge-app-main input[type='radio'],
+  .bridge-app-main input[type='range'] {
+    accent-color: var(--accent-violet-from);
+  }
+
+  .bridge-app-main input[type='file'] {
+    color: var(--text-secondary);
+  }
+
+  /* ---------- Buttons ---------- */
+  .bridge-app-main button,
+  .bridge-app-main a[role='button'] {
+    transition:
+      transform var(--duration-fast) ease,
+      filter var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .bridge-app-main button:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+
+  .bridge-app-main button:not(:disabled):active {
+    transform: translateY(1px);
+  }
+
+  .bridge-app-main button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* ---------- Tables ---------- */
+  .bridge-app-main table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .bridge-app-main thead tr {
+    background-color: var(--surface-subtle);
+  }
+
+  .bridge-app-main th {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .bridge-app-main tbody tr {
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  .bridge-app-main tbody tr:hover {
+    background-color: var(--surface-subtle);
+  }
+
+  /* ---------- Typography refinements ---------- */
+  .bridge-app-main :is(h1, h2) {
+    letter-spacing: -0.02em;
+  }
+
+  .bridge-app-main h1 {
+    line-height: 1.2;
+  }
+
+  .bridge-app-main a:not([class]) {
+    color: var(--accent-violet-text);
+    text-underline-offset: 3px;
+  }
+
+  .bridge-app-main code,
+  .bridge-app-main .font-mono {
+    font-family: var(--font-math);
+  }
+}
+
+@keyframes bridge-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Canvas-wide polish ---------- */
+.bridge-canvas {
+  --tw-ring-offset-color: var(--bg-gradient-mid);
+  scrollbar-color: var(--border-glass) transparent;
+}
+
+.bridge-canvas ::selection {
+  background-color: var(--selection-bg);
+  color: var(--text-primary);
+}
+
+.bridge-canvas ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.bridge-canvas ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bridge-canvas ::-webkit-scrollbar-thumb {
+  background-color: var(--border-glass);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Subtle dot grid behind the signed-in canvas for depth (decorative, no network request). */
+.bridge-canvas:has(.bridge-app-main)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  z-index: 0;
+}

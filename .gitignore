@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.*
+backend/.env
+*.pem
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Python / Backend
+backend/.venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/*.db
+backend/*.db-*
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+
+# OS / Logs
+.DS_Store
+*.log
+firebase-debug.log

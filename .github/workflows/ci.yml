@@ -1,0 +1,64 @@
+name: BRIDGE CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest httpx
+      - name: Run Alembic migrations & tests
+        env:
+          ENVIRONMENT: development
+          DEMO_MODE: "true"
+          DATABASE_URL: sqlite:///./ci_bridge.db
+          SESSION_SECRET: ci-only-secret-key-at-least-32-chars-long
+        run: |
+          alembic upgrade head
+          pytest -v
+          PYTHONPATH=. python scripts/evaluate_real.py --min-accuracy 0.80
+          PYTHONPATH=. python scripts/evaluate_engine.py
+          PYTHONPATH=. python scripts/check_go_no_go.py
+      - name: Python vulnerability audit
+        run: pip-audit -r requirements.txt
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck and production build
+        run: npm run build
+      - name: Unit and axe-core accessibility tests
+        run: npm test
+      - name: Playwright E2E and full-pixel WCAG audit
+        run: |
+          npx playwright install --with-deps chromium
+          (cd ../backend && ENVIRONMENT=development DEMO_MODE=true DATABASE_URL=sqlite:///./ci_e2e.db .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 || python -m uvicorn app.main:app --host 127.0.0.1 --port 8000) &
+          npx vite preview --host 127.0.0.1 --port 5173 &
+          sleep 3
+          npm run test:e2e
+      - name: NPM security audit (high/critical)
+        run: npm audit --audit-level=high

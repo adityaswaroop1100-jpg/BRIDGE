@@ -1,0 +1,221 @@
+[
+  {
+    "id": "q-bs-1",
+    "topic": "brackets_and_signs",
+    "text": "Expand: (x + 3)^2",
+    "text_hi": "विस्तार कीजिए: (x + 3)^2",
+    "correct_answer": "x^2 + 6*x + 9",
+    "solution_steps": [
+      "(x + 3)^2",
+      "(x + 3)*(x + 3)",
+      "x^2 + 3*x + 3*x + 9",
+      "x^2 + 6*x + 9"
+    ]
+  },
+  {
+    "id": "q-bs-2",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: 5*x - (2*x + 4)",
+    "text_hi": "सरल कीजिए: 5*x - (2*x + 4)",
+    "correct_answer": "3*x - 4",
+    "solution_steps": [
+      "5*x - (2*x + 4)",
+      "5*x - 2*x - 4",
+      "3*x - 4"
+    ]
+  },
+  {
+    "id": "q-bs-3",
+    "topic": "brackets_and_signs",
+    "text": "Solve for x: 3*x + 5 = 17",
+    "text_hi": "x के लिए हल कीजिए: 3*x + 5 = 17",
+    "correct_answer": "x = 4",
+    "solution_steps": [
+      "3*x + 5 = 17",
+      "3*x = 17 - 5",
+      "3*x = 12",
+      "x = 4"
+    ]
+  },
+  {
+    "id": "q-bs-4",
+    "topic": "brackets_and_signs",
+    "text": "Expand: 3*(x + 4)",
+    "text_hi": "विस्तार कीजिए: 3*(x + 4)",
+    "correct_answer": "3*x + 12",
+    "solution_steps": [
+      "3*(x + 4)",
+      "3*x + 3*4",
+      "3*x + 12"
+    ]
+  },
+  {
+    "id": "q-bs-5",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: (2*x)^2",
+    "text_hi": "सरल कीजिए: (2*x)^2",
+    "correct_answer": "4*x^2",
+    "solution_steps": [
+      "(2*x)^2",
+      "2^2 * x^2",
+      "4*x^2"
+    ]
+  },
+  {
+    "id": "q-qd-1",
+    "topic": "quadratics",
+    "text": "Expand: (x + 5)^2",
+    "text_hi": "विस्तार कीजिए: (x + 5)^2",
+    "correct_answer": "x^2 + 10*x + 25",
+    "solution_steps": [
+      "(x + 5)^2",
+      "x^2 + 2*5*x + 25",
+      "x^2 + 10*x + 25"
+    ]
+  },
+  {
+    "id": "q-qd-2",
+    "topic": "quadratics",
+    "text": "Solve: (x - 2)*(x - 3) = 0",
+    "text_hi": "हल कीजिए: (x - 2)*(x - 3) = 0",
+    "correct_answer": "x = 2 or x = 3",
+    "solution_steps": [
+      "(x - 2)*(x - 3) = 0",
+      "x - 2 = 0 or x - 3 = 0",
+      "x = 2 or x = 3"
+    ]
+  },
+  {
+    "id": "q-qd-3",
+    "topic": "quadratics",
+    "text": "Solve: (x - 2)*(x - 3) = 6",
+    "text_hi": "हल कीजिए: (x - 2)*(x - 3) = 6",
+    "correct_answer": "x = 0 or x = 5",
+    "solution_steps": [
+      "(x - 2)*(x - 3) = 6",
+      "x^2 - 5*x + 6 = 6",
+      "x^2 - 5*x = 0",
+      "x*(x - 5) = 0",
+      "x = 0 or x = 5"
+    ]
+  },
+  {
+    "id": "q-qd-4",
+    "topic": "quadratics",
+    "text": "Find roots using quadratic formula for x^2 + 5*x + 6 = 0",
+    "text_hi": "द्विघात सूत्र से x^2 + 5*x + 6 = 0 के मूल ज्ञात कीजिए",
+    "correct_answer": "x = -2 or x = -3",
+    "solution_steps": [
+      "x^2 + 5*x + 6 = 0",
+      "x = (-5 +- sqrt(25 - 24)) / 2",
+      "x = (-5 +- 1) / 2",
+      "x = -2 or x = -3"
+    ]
+  },
+  {
+    "id": "q-qd-5",
+    "topic": "quadratics",
+    "text": "Simplify: sqrt(a^2 + b^2) for a = 3, b = 4",
+    "text_hi": "a = 3, b = 4 के लिए sqrt(a^2 + b^2) का मान ज्ञात कीजिए",
+    "correct_answer": "5",
+    "solution_steps": [
+      "sqrt(3^2 + 4^2)",
+      "sqrt(9 + 16)",
+      "sqrt(25)",
+      "5"
+    ]
+  },
+  {
+    "id": "q-ex-1",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: (x + 6)/x",
+    "text_hi": "सरल कीजिए: (x + 6)/x",
+    "correct_answer": "1 + 6/x",
+    "solution_steps": [
+      "(x + 6)/x",
+      "x/x + 6/x",
+      "1 + 6/x"
+    ]
+  },
+  {
+    "id": "q-ex-2",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: 2*x + 3*y",
+    "text_hi": "सरल कीजिए: 2*x + 3*y",
+    "correct_answer": "2*x + 3*y",
+    "solution_steps": [
+      "2*x + 3*y"
+    ]
+  },
+  {
+    "id": "q-ex-3",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: (4*x + 6)/2",
+    "text_hi": "सरल कीजिए: (4*x + 6)/2",
+    "correct_answer": "2*x + 3",
+    "solution_steps": [
+      "(4*x + 6)/2",
+      "4*x/2 + 6/2",
+      "2*x + 3"
+    ]
+  },
+  {
+    "id": "q-ex-4",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: (-3)*(-4*x)",
+    "text_hi": "सरल कीजिए: (-3)*(-4*x)",
+    "correct_answer": "12*x",
+    "solution_steps": [
+      "(-3)*(-4*x)",
+      "12*x"
+    ]
+  },
+  {
+    "id": "q-ex-5",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: x^2 * x^3",
+    "text_hi": "सरल कीजिए: x^2 * x^3",
+    "correct_answer": "x^5",
+    "solution_steps": [
+      "x^2 * x^3",
+      "x^(2 + 3)",
+      "x^5"
+    ]
+  },
+  {
+    "id": "q-ex-6",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: 1/2 + 1/3",
+    "text_hi": "सरल कीजिए: 1/2 + 1/3",
+    "correct_answer": "5/6",
+    "solution_steps": [
+      "1/2 + 1/3",
+      "3/6 + 2/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": "q-ex-7",
+    "topic": "brackets_and_signs",
+    "text": "Expand: (a + 4)^2",
+    "text_hi": "विस्तार कीजिए: (a + 4)^2",
+    "correct_answer": "a^2 + 8*a + 16",
+    "solution_steps": [
+      "(a + 4)^2",
+      "a^2 + 2*4*a + 16",
+      "a^2 + 8*a + 16"
+    ]
+  },
+  {
+    "id": "q-ex-8",
+    "topic": "brackets_and_signs",
+    "text": "Simplify: 7*x - (3*x + 2)",
+    "text_hi": "सरल कीजिए: 7*x - (3*x + 2)",
+    "correct_answer": "4*x - 2",
+    "solution_steps": [
+      "7*x - (3*x + 2)",
+      "7*x - 3*x - 2",
+      "4*x - 2"
+    ]
+  }
+]

@@ -1,0 +1,836 @@
+import { useEffect, useState } from 'react'
+import {
+  api,
+  type CourseBugItem,
+  type CourseCheckResponse,
+  type CoursePathwayResponse,
+  type CoursePlacementResponse,
+  type CourseSkillDetail,
+  type Language,
+} from '../api/client'
+import {
+  AudioTranscriptPlayer,
+  DialogOverlay,
+  MathBlock,
+  StatePanel,
+  Stepper,
+} from '../components/ui/FeedbackAndData'
+import {
+  BridgeLogo,
+  IconAlertTriangle,
+  IconCheckCircle,
+  IconGraduation,
+  IconLayers,
+} from '../components/ui/Icons'
+import { BridgeButton, GlassCard, ProgressBar, StatTile } from '../components/ui/Primitives'
+
+interface Props {
+  studentId: string
+  lang: Language
+  onAnnounce: (msg: string) => void
+}
+
+const UI = {
+  en: {
+    eyebrow: 'Structured Algebra Pathway • Class 8–10',
+    title: 'BRIDGE Complete Algebra Course',
+    subtitle: '9 units, 49 core skills + 4 mixed mastery sets, and 31 SymPy-verified misconception rules.',
+    coreSkills: 'Core Skills',
+    masterySets: 'Mastery Sets',
+    bugRules: 'SymPy Bug Rules',
+    mastered: 'Mastered',
+    placementBtn: 'Take Placement Check',
+    placementTitle: 'Quick Placement Diagnostic (6 Questions)',
+    placementDesc: 'Checks whether Unit 0 Foundations (integers, fractions, BODMAS, substitution) should unlock automatically.',
+    placementSubmit: 'Check Placement & Route Me',
+    placementHide: 'Hide Placement',
+    showUnit0: 'Show Unit 0 Foundations',
+    hideUnit0: 'Hide Unit 0 Foundations',
+    unit0AutoNotice: 'Unit 0 Foundations unlocked based on your placement or prerequisite check.',
+    bugLibraryBtn: 'View 31-Bug Library',
+    bugLibraryTitle: 'Misconception Library v2 (B1–B15 & N1–N16)',
+    cloHeading: 'Course-Level Outcomes (CLO1–CLO8)',
+    unitsHeading: 'Units & Skills',
+    termBridgeHeading: 'Bilingual Term Bridge (English ↔ Hindi)',
+    syllabusHeading: 'Provisional Board Alignment (CBSE / ICSE)',
+    verifyTag: 'Verify syllabus',
+    statusNotStarted: 'Not started',
+    statusInProgress: 'In progress',
+    statusMastered: 'Mastered',
+    openSkill: 'Open Lesson →',
+    backToCourse: '← Back to Course Pathway',
+    prereqs: 'Prerequisites:',
+    microLesson: '60–120s Micro-Lesson',
+    workedEx: 'Worked Example',
+    fadedEx: 'Faded Example (Try the last step)',
+    practiceTitle: 'SymPy-Verified Practice (3 Problems)',
+    problemLabel: 'Problem',
+    hintBtn: 'Show Next Hint',
+    stepsLabel: 'Write your steps or final answer (one step per line):',
+    stepsPlaceholder: 'e.g.\nx^2 + 8x + 16',
+    checkBtn: 'Check Steps with SymPy',
+    checking: 'Checking…',
+    correctMsg: 'Verified! Your working is algebraically sound.',
+    notYetMsg: 'Not yet — review the bug diagnosis below and try again.',
+    expectedLabel: 'Expected:',
+    reviewPrereq: 'Practise Prerequisite Skill:',
+    nextProblem: 'Next Problem →',
+    errorTitle: 'Could not load course pathway',
+    retry: 'Retry',
+  },
+  hi: {
+    eyebrow: 'संरचित बीजगणित पाठ्यक्रम • कक्षा 8–10 (NEEDS REVIEW)',
+    title: 'BRIDGE संपूर्ण बीजगणित पाठ्यक्रम (NEEDS REVIEW)',
+    subtitle: '9 इकाइयाँ, 49 मुख्य कौशल + 4 मिश्रित दक्षता सेट, और 31 SymPy-सत्यापित त्रुटि नियम। (NEEDS REVIEW)',
+    coreSkills: 'मुख्य कौशल',
+    masterySets: 'दक्षता सेट',
+    bugRules: 'SymPy त्रुटि नियम',
+    mastered: 'पूर्ण कौशल',
+    placementBtn: 'स्तर जाँच (Placement) लें',
+    placementTitle: 'त्वरित स्तर जाँच (6 प्रश्न) (NEEDS REVIEW)',
+    placementDesc: 'यह जाँचता है कि क्या इकाई 0 (आधारभूत गणित) स्वतः खोली जानी चाहिए। (NEEDS REVIEW)',
+    placementSubmit: 'स्तर जाँचें और सही कौशल चुनें',
+    placementHide: 'स्तर जाँच छिपाएँ',
+    showUnit0: 'इकाई 0 (आधारभूत) दिखाएँ',
+    hideUnit0: 'इकाई 0 छिपाएँ',
+    unit0AutoNotice: 'आपके उत्तर के आधार पर इकाई 0 (आधारभूत गणित) खोली गई है। (NEEDS REVIEW)',
+    bugLibraryBtn: '31-त्रुटि पुस्तकालय देखें',
+    bugLibraryTitle: 'त्रुटि पुस्तकालय v2 (B1–B15 व N1–N16) (NEEDS REVIEW)',
+    cloHeading: 'पाठ्यक्रम लक्ष्य (CLO1–CLO8) (NEEDS REVIEW)',
+    unitsHeading: 'इकाइयाँ और कौशल',
+    termBridgeHeading: 'द्विभाषी शब्द सेतु (English ↔ हिन्दी) (NEEDS REVIEW)',
+    syllabusHeading: 'प्रस्तावित बोर्ड संरेखण (CBSE / ICSE) (NEEDS REVIEW)',
+    verifyTag: 'पाठ्यक्रम जाँचें (Verify)',
+    statusNotStarted: 'शुरू नहीं',
+    statusInProgress: 'अभ्यास जारी',
+    statusMastered: 'पूर्ण',
+    openSkill: 'पाठ खोलें →',
+    backToCourse: '← पाठ्यक्रम पर लौटें',
+    prereqs: 'पूर्व-आवश्यक कौशल:',
+    microLesson: '60–120 सेकंड सूक्ष्म-पाठ (NEEDS REVIEW)',
+    workedEx: 'हल किया गया उदाहरण',
+    fadedEx: 'अधूरा उदाहरण (अंतिम चरण लिखें)',
+    practiceTitle: 'SymPy-सत्यापित अभ्यास (3 प्रश्न)',
+    problemLabel: 'प्रश्न',
+    hintBtn: 'अगला संकेत दिखाएँ',
+    stepsLabel: 'अपने चरण या अंतिम उत्तर लिखें (प्रति पंक्ति एक चरण):',
+    stepsPlaceholder: 'जैसे:\nx^2 + 8x + 16',
+    checkBtn: 'SymPy से जाँचें',
+    checking: 'जाँच हो रही है…',
+    correctMsg: 'सत्यापित! आपका हल बीजगणित के अनुसार सही है। (NEEDS REVIEW)',
+    notYetMsg: 'अभी नहीं — नीचे दी गई त्रुटि सुधारें और फिर प्रयास करें। (NEEDS REVIEW)',
+    expectedLabel: 'अपेक्षित उत्तर:',
+    reviewPrereq: 'पूर्व-आवश्यक कौशल का अभ्यास करें:',
+    nextProblem: 'अगला प्रश्न →',
+    errorTitle: 'पाठ्यक्रम लोड नहीं हो सका',
+    retry: 'पुनः प्रयास करें',
+  },
+}
+
+export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
+  const copy = UI[lang]
+  const [pathway, setPathway] = useState<CoursePathwayResponse | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [showFoundations, setShowFoundations] = useState(false)
+
+  // Placement diagnostic state
+  const [showPlacement, setShowPlacement] = useState(false)
+  const [placementAnswers, setPlacementAnswers] = useState<Record<string, string>>({})
+  const [placementResult, setPlacementResult] = useState<CoursePlacementResponse | null>(null)
+  const [placementLoading, setPlacementLoading] = useState(false)
+
+  // 31-bug library modal
+  const [showBugsModal, setShowBugsModal] = useState(false)
+  const [bugsList, setBugsList] = useState<CourseBugItem[]>([])
+
+  // Active skill player state
+  const [activeSkill, setActiveSkill] = useState<CourseSkillDetail | null>(null)
+  const [skillStage, setSkillStage] = useState(0)
+  const [fadedInput, setFadedInput] = useState('')
+  const [fadedOk, setFadedOk] = useState<boolean | null>(null)
+  const [problemIdx, setProblemIdx] = useState(0)
+  const [hintCount, setHintCount] = useState(0)
+  const [stepsText, setStepsText] = useState('')
+  const [checking, setChecking] = useState(false)
+  const [checkResult, setCheckResult] = useState<CourseCheckResponse | null>(null)
+
+  const loadPathway = async (forceFoundations = showFoundations) => {
+    setLoading(true)
+    setError(null)
+    try {
+      const data = await api.getCoursePathway({
+        student_id: studentId || undefined,
+        lang,
+        show_foundations: forceFoundations,
+      })
+      setPathway(data)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Failed to load course')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    void loadPathway(showFoundations)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studentId, lang, showFoundations])
+
+  const openSkill = async (code: string) => {
+    try {
+      const detail = await api.getCourseSkill(code, lang)
+      setActiveSkill(detail)
+      setSkillStage(0)
+      setFadedInput('')
+      setFadedOk(null)
+      setProblemIdx(0)
+      setHintCount(0)
+      setStepsText('')
+      setCheckResult(null)
+      onAnnounce(`${detail.code}: ${detail.title}`)
+    } catch (e) {
+      onAnnounce(e instanceof Error ? e.message : 'Could not open skill')
+    }
+  }
+
+  const handleOpenBugLibrary = async () => {
+    setShowBugsModal(true)
+    if (bugsList.length === 0) {
+      try {
+        const res = await api.getCourseBugs()
+        setBugsList(res.bugs)
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  const handlePlacementSubmit = async () => {
+    setPlacementLoading(true)
+    try {
+      const res = await api.runCoursePlacement({
+        student_id: studentId || undefined,
+        answers: placementAnswers,
+      })
+      setPlacementResult(res)
+      if (res.unlock_unit_0) {
+        setShowFoundations(true)
+      }
+      onAnnounce(`Placement complete: ${res.score}/${res.total}`)
+    } finally {
+      setPlacementLoading(false)
+    }
+  }
+
+  const handleCheckProblem = async () => {
+    if (!activeSkill || !stepsText.trim()) return
+    setChecking(true)
+    try {
+      const res = await api.checkCourseSkill(activeSkill.code, {
+        student_id: studentId || undefined,
+        problem_idx: problemIdx,
+        steps_text: stepsText,
+      })
+      setCheckResult(res)
+      if (res.unlock_unit_0) {
+        setShowFoundations(true)
+      }
+      onAnnounce(res.is_correct ? copy.correctMsg : copy.notYetMsg)
+      void loadPathway(showFoundations || res.unlock_unit_0)
+    } finally {
+      setChecking(false)
+    }
+  }
+
+  const speakText = (text: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    window.speechSynthesis.cancel()
+    const utter = new SpeechSynthesisUtterance(text)
+    utter.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'
+    window.speechSynthesis.speak(utter)
+  }
+
+  if (loading && !pathway) {
+    return (
+      <GlassCard className="p-6 sm:p-8 space-y-3" aria-busy="true">
+        <div className="h-5 w-48 rounded-lg bg-[var(--surface-pill)] animate-pulse" />
+        <div className="h-4 w-full rounded-lg bg-[var(--surface-pill)] animate-pulse" />
+        <div className="h-4 w-2/3 rounded-lg bg-[var(--surface-pill)] animate-pulse" />
+      </GlassCard>
+    )
+  }
+
+  if (error || !pathway) {
+    return (
+      <StatePanel
+        kind="error"
+        title={copy.errorTitle}
+        message={error || 'Unknown error'}
+        actionLabel={copy.retry}
+        onAction={() => void loadPathway()}
+      />
+    )
+  }
+
+  // ---------------- ACTIVE SKILL LESSON & PRACTICE VIEW ----------------
+  if (activeSkill) {
+    const prob = activeSkill.problems[problemIdx]
+    const lessonBody = lang === 'hi' ? activeSkill.lesson_hi : activeSkill.lesson_en
+    const stageSteps = [
+      lang === 'hi' ? 'सूक्ष्म-पाठ' : 'Micro-Lesson',
+      lang === 'hi' ? 'उदाहरण' : 'Examples',
+      lang === 'hi' ? 'अभ्यास (3)' : 'Practice (3)',
+    ]
+
+    return (
+      <div className="space-y-5 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <BridgeButton variant="secondary" onClick={() => setActiveSkill(null)}>
+            {copy.backToCourse}
+          </BridgeButton>
+          <div className="flex flex-wrap items-center gap-2">
+            {activeSkill.verify_syllabus && (
+              <span className="px-3 py-1 rounded-full text-xs font-bold border border-amber-400/50 bg-amber-500/15 text-[var(--accent-amber)]">
+                {copy.verifyTag}
+              </span>
+            )}
+            <span className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
+              {activeSkill.code} • Unit {activeSkill.unit_id}
+            </span>
+          </div>
+        </div>
+
+        <GlassCard className="p-5 sm:p-8 space-y-5">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] break-words">
+              {activeSkill.code}: {activeSkill.title}
+            </h1>
+            <p className="mt-1.5 text-sm sm:text-base text-[var(--text-secondary)]">{activeSkill.can_do}</p>
+            {activeSkill.prerequisites.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-bold text-[var(--text-muted)]">{copy.prereqs}</span>
+                {activeSkill.prerequisites.map((pre) => (
+                  <button
+                    key={pre}
+                    type="button"
+                    onClick={() => void openSkill(pre)}
+                    className="px-2.5 py-1 rounded-full font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--accent-amber)]"
+                  >
+                    {pre}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Stepper steps={stageSteps} current={skillStage} />
+
+          {/* Stage 0: Term Bridge + 60-120s Micro-Lesson */}
+          <div className="space-y-4 pt-2">
+            <h2 className="text-lg font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+              <BridgeLogo size={18} />
+              <span>{copy.microLesson}</span>
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[var(--text-primary)] bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-2xl p-4">
+              {lessonBody}
+            </p>
+            <AudioTranscriptPlayer
+              transcript={lessonBody}
+              playLabel={lang === 'hi' ? 'सुनें' : 'Read Aloud'}
+              stopLabel={lang === 'hi' ? 'रोकें' : 'Stop Audio'}
+              speedLabel="1.0x"
+            />
+
+            {activeSkill.term_bridge.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {activeSkill.term_bridge.map((tb) => (
+                  <div
+                    key={tb.en}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-pill)] p-3 text-xs space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-extrabold text-[var(--text-primary)]">{tb.en} ↔ {tb.hi}</span>
+                      <code className="text-[var(--accent-amber)] font-bold">{tb.symbol}</code>
+                    </div>
+                    <p className="text-[var(--text-muted)]">{lang === 'hi' ? tb.note_hi : tb.note_en}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex justify-end">
+              <BridgeButton onClick={() => setSkillStage(1)}>
+                {copy.workedEx} →
+              </BridgeButton>
+            </div>
+          </div>
+
+          {/* Stage 1: Worked + Faded Examples */}
+          {skillStage >= 1 && (
+            <div className="border-t border-[var(--border-subtle)] pt-5 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 space-y-2.5">
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-[var(--accent-amber)]">
+                    {copy.workedEx}
+                  </h3>
+                  <MathBlock expr={activeSkill.worked_example.prompt} spoken={activeSkill.worked_example.prompt} />
+                  <ul className="space-y-1.5 text-sm font-mono text-[var(--text-primary)]">
+                    {activeSkill.worked_example.steps.map((st, idx) => (
+                      <li key={idx} className="px-2.5 py-1 rounded-lg bg-[var(--surface-pill)]">
+                        {st}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    {lang === 'hi' ? activeSkill.worked_example.note_hi : activeSkill.worked_example.note_en}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 space-y-2.5">
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-indigo-300">
+                    {copy.fadedEx}
+                  </h3>
+                  <MathBlock expr={activeSkill.faded_example.prompt} spoken={activeSkill.faded_example.prompt} />
+                  <ul className="space-y-1 text-xs font-mono text-[var(--text-secondary)]">
+                    {activeSkill.faded_example.given_steps.map((st, idx) => (
+                      <li key={idx}>{st}</li>
+                    ))}
+                  </ul>
+                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                    {lang === 'hi' ? activeSkill.faded_example.blank_prompt_hi : activeSkill.faded_example.blank_prompt_en}
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={fadedInput}
+                      onChange={(e) => setFadedInput(e.target.value)}
+                      autoComplete="off"
+                      className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl bg-[var(--surface-pill)] border border-[var(--border-glass)] text-sm text-[var(--text-primary)]"
+                      placeholder={lang === 'hi' ? 'अंतिम चरण लिखें' : 'Type final step'}
+                    />
+                    <BridgeButton
+                      variant="secondary"
+                      onClick={() =>
+                        setFadedOk(
+                          fadedInput.replace(/\s+/g, '').toLowerCase() ===
+                            activeSkill.faded_example.answer.replace(/\s+/g, '').toLowerCase(),
+                        )
+                      }
+                    >
+                      {lang === 'hi' ? 'जाँचें' : 'Check'}
+                    </BridgeButton>
+                  </div>
+                  {fadedOk !== null && (
+                    <p
+                      className={`text-xs font-bold px-2.5 py-1 rounded-lg border ${
+                        fadedOk
+                          ? 'bg-[var(--status-repaired-bg)] text-[var(--status-repaired-text)] border-[var(--status-repaired-border)]'
+                          : 'bg-[var(--status-retest-bg)] text-[var(--status-retest-text)] border-[var(--status-retest-border)]'
+                      }`}
+                    >
+                      {fadedOk
+                        ? (lang === 'hi' ? 'सही!' : 'Spot on!')
+                        : `${copy.expectedLabel} ${activeSkill.faded_example.answer}`}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {skillStage < 2 && (
+                <div className="flex justify-end">
+                  <BridgeButton onClick={() => setSkillStage(2)}>
+                    {copy.practiceTitle} →
+                  </BridgeButton>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Stage 2: 3 SymPy-Verified Problems */}
+          {skillStage >= 2 && prob && (
+            <div className="border-t border-[var(--border-subtle)] pt-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-extrabold text-[var(--text-primary)]">{copy.practiceTitle}</h3>
+                <div className="flex gap-1.5" role="tablist" aria-label="Problem selector">
+                  {activeSkill.problems.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={problemIdx === idx}
+                      onClick={() => {
+                        setProblemIdx(idx)
+                        setHintCount(0)
+                        setStepsText('')
+                        setCheckResult(null)
+                      }}
+                      className={`min-h-[40px] px-3.5 rounded-full text-xs font-extrabold border ${
+                        problemIdx === idx
+                          ? 'bg-gradient-to-r from-[#5B67EA] to-[#4A53C7] text-white border-transparent'
+                          : 'bg-[var(--surface-pill)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+                      }`}
+                    >
+                      {copy.problemLabel} {idx + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 sm:p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <p className="text-base font-bold text-[var(--text-primary)]">{prob.prompt}</p>
+                  <BridgeButton
+                    variant="secondary"
+                    onClick={() => speakText(lang === 'hi' ? prob.spoken_hi : prob.spoken_en)}
+                  >
+                    {lang === 'hi' ? 'प्रश्न सुनें' : 'Speak Problem'}
+                  </BridgeButton>
+                </div>
+                <MathBlock expr={prob.expr} spoken={lang === 'hi' ? prob.spoken_hi : prob.spoken_en} />
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <BridgeButton
+                    variant="secondary"
+                    disabled={hintCount >= prob.hints.length}
+                    onClick={() => setHintCount((c) => Math.min(prob.hints.length, c + 1))}
+                  >
+                    {copy.hintBtn} ({hintCount}/{prob.hints.length})
+                  </BridgeButton>
+                </div>
+                {hintCount > 0 && (
+                  <ul className="space-y-1.5 text-xs text-[var(--text-secondary)] bg-[var(--surface-pill)] rounded-xl p-3">
+                    {prob.hints.slice(0, hintCount).map((h, i) => (
+                      <li key={i}>
+                        <strong className="text-[var(--accent-amber)]">Hint {i + 1}:</strong> {h}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div>
+                  <label htmlFor="course-steps-input" className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+                    {copy.stepsLabel}
+                  </label>
+                  <textarea
+                    id="course-steps-input"
+                    rows={3}
+                    autoComplete="off"
+                    value={stepsText}
+                    onChange={(e) => setStepsText(e.target.value)}
+                    placeholder={copy.stepsPlaceholder}
+                    className="w-full rounded-xl bg-[var(--surface-pill)] border border-[var(--border-glass)] p-3 text-sm font-mono text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC83D]"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <BridgeButton onClick={handleCheckProblem} disabled={checking || !stepsText.trim()}>
+                    {checking ? copy.checking : `${copy.checkBtn} →`}
+                  </BridgeButton>
+                  {problemIdx < activeSkill.problems.length - 1 && (
+                    <BridgeButton
+                      variant="secondary"
+                      onClick={() => {
+                        setProblemIdx((i) => i + 1)
+                        setHintCount(0)
+                        setStepsText('')
+                        setCheckResult(null)
+                      }}
+                    >
+                      {copy.nextProblem}
+                    </BridgeButton>
+                  )}
+                </div>
+
+                {checkResult && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className={`rounded-2xl border p-4 space-y-3 ${
+                      checkResult.is_correct
+                        ? 'border-emerald-400/50 bg-emerald-500/15'
+                        : 'border-amber-400/60 bg-amber-500/15'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 font-extrabold text-sm text-[var(--text-primary)]">
+                      {checkResult.is_correct ? (
+                        <IconCheckCircle size={18} className="text-emerald-400 shrink-0" />
+                      ) : (
+                        <IconAlertTriangle size={18} className="text-amber-400 shrink-0" />
+                      )}
+                      <span>{checkResult.is_correct ? copy.correctMsg : copy.notYetMsg}</span>
+                    </div>
+
+                    {!checkResult.is_correct && (
+                      <p className="text-xs font-mono text-[var(--text-secondary)]">
+                        {copy.expectedLabel} <strong>{checkResult.expected_answer}</strong>
+                      </p>
+                    )}
+
+                    {checkResult.matched_bugs.length > 0 && (
+                      <div className="space-y-2">
+                        {checkResult.matched_bugs.map((mb) => (
+                          <div key={mb.code} className="rounded-xl bg-[var(--surface-glass-strong)] border border-[var(--border-glass)] p-3 text-xs space-y-1">
+                            <div className="font-extrabold text-[var(--accent-amber)]">
+                              {mb.code}: {lang === 'hi' ? mb.name_hi : mb.name_en}
+                            </div>
+                            <p className="text-[var(--text-primary)]">
+                              {lang === 'hi' ? mb.lesson_hi : mb.lesson_en}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {!checkResult.is_correct && checkResult.prerequisite_route && (
+                      <BridgeButton
+                        variant="secondary"
+                        onClick={() => void openSkill(checkResult.prerequisite_route!)}
+                      >
+                        {copy.reviewPrereq} {checkResult.prerequisite_route}
+                      </BridgeButton>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </GlassCard>
+      </div>
+    )
+  }
+
+  // ---------------- MAIN COURSE PATHWAY OVERVIEW ----------------
+  return (
+    <div className="space-y-6 min-w-0">
+      <GlassCard className="p-5 sm:p-8 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
+              <IconGraduation size={14} className="text-[var(--accent-amber)]" />
+              <span>{copy.eyebrow}</span>
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight">
+              {copy.title}
+            </h1>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">{copy.subtitle}</p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <BridgeButton onClick={() => setShowPlacement((v) => !v)}>
+              {showPlacement ? copy.placementHide : copy.placementBtn}
+            </BridgeButton>
+            <BridgeButton variant="secondary" onClick={() => setShowFoundations((v) => !v)}>
+              {showFoundations || pathway.unit_0_unlocked ? copy.hideUnit0 : copy.showUnit0}
+            </BridgeButton>
+            <BridgeButton variant="secondary" onClick={() => void handleOpenBugLibrary()}>
+              {copy.bugLibraryBtn}
+            </BridgeButton>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <StatTile label={copy.coreSkills} value={pathway.core_skills_count} />
+          <StatTile label={copy.masterySets} value={pathway.mastery_sets_count} />
+          <StatTile label={copy.bugRules} value={pathway.total_bugs_count} />
+          <StatTile label={copy.mastered} value={pathway.mastered_count} />
+        </div>
+
+        <ProgressBar
+          value={Math.round((pathway.mastered_count / Math.max(1, pathway.core_skills_count + pathway.mastery_sets_count)) * 100)}
+          label={lang === 'hi' ? 'पाठ्यक्रम प्रगति' : 'Course Progress'}
+        />
+
+        {pathway.unit_0_unlocked && (
+          <div className="rounded-xl border border-amber-400/50 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-[var(--accent-amber)]">
+            {copy.unit0AutoNotice}
+          </div>
+        )}
+      </GlassCard>
+
+      {/* Interactive Placement Diagnostic */}
+      {showPlacement && (
+        <GlassCard className="p-5 sm:p-8 space-y-4">
+          <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{copy.placementTitle}</h2>
+          <p className="text-sm text-[var(--text-secondary)]">{copy.placementDesc}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {pathway.placement_items.map((item) => (
+              <div key={item.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 space-y-2">
+                <label htmlFor={`pl-${item.id}`} className="block text-xs font-bold text-[var(--text-primary)]">
+                  {item.skill}: {lang === 'hi' ? item.prompt_hi : item.prompt_en}
+                </label>
+                <input
+                  id={`pl-${item.id}`}
+                  type="text"
+                  autoComplete="off"
+                  value={placementAnswers[item.id] || ''}
+                  onChange={(e) => setPlacementAnswers((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--surface-pill)] border border-[var(--border-glass)] text-sm font-mono text-[var(--text-primary)]"
+                  placeholder={lang === 'hi' ? 'उत्तर लिखें' : 'Enter answer'}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <BridgeButton onClick={handlePlacementSubmit} disabled={placementLoading}>
+              {copy.placementSubmit}
+            </BridgeButton>
+            {placementResult && (
+              <div role="status" aria-live="polite" className="text-sm font-bold text-[var(--text-primary)]">
+                Score: {placementResult.score}/{placementResult.total} •{' '}
+                <button
+                  type="button"
+                  onClick={() => void openSkill(placementResult.recommended_skill)}
+                  className="underline text-[var(--accent-amber)]"
+                >
+                  Start {placementResult.recommended_skill} →
+                </button>
+              </div>
+            )}
+          </div>
+        </GlassCard>
+      )}
+
+      {/* 8 Course-Level Outcomes */}
+      <GlassCard className="p-5 sm:p-8 space-y-3">
+        <h2 className="text-lg font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+          <IconLayers size={18} />
+          <span>{copy.cloHeading}</span>
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {pathway.outcomes.map((clo) => (
+            <div key={clo.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 space-y-1">
+              <div className="text-xs font-extrabold text-[var(--accent-amber)]">{clo.id}</div>
+              <div className="text-sm font-bold text-[var(--text-primary)]">{clo.title}</div>
+              <p className="text-xs text-[var(--text-muted)]">{clo.description}</p>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* Units 0-8 Skill Grid */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{copy.unitsHeading}</h2>
+        {pathway.units.map((unit) => (
+          <GlassCard key={unit.id} className="p-5 sm:p-8 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-lg font-extrabold text-[var(--text-primary)]">{unit.title}</h3>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{unit.summary}</p>
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
+                {unit.skills.length} {lang === 'hi' ? 'कौशल' : 'skills'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              {unit.skills.map((sk) => {
+                const statusLabel =
+                  sk.status === 'mastered'
+                    ? copy.statusMastered
+                    : sk.status === 'in_progress'
+                      ? copy.statusInProgress
+                      : copy.statusNotStarted
+                const statusTone =
+                  sk.status === 'mastered'
+                    ? 'border-[var(--status-repaired-border)] bg-[var(--status-repaired-bg)] text-[var(--status-repaired-text)]'
+                    : sk.status === 'in_progress'
+                      ? 'border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-pill)] text-[var(--text-secondary)]'
+
+                return (
+                  <div
+                    key={sk.code}
+                    className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-extrabold text-[var(--text-primary)]">{sk.code}</span>
+                        <div className="flex items-center gap-1.5">
+                          {sk.verify_syllabus && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]">
+                              {copy.verifyTag}
+                            </span>
+                          )}
+                          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${statusTone}`}>
+                            {statusLabel}
+                          </span>
+                        </div>
+                      </div>
+                      <h4 className="text-sm font-extrabold text-[var(--text-primary)]">{sk.title}</h4>
+                      <p className="text-xs text-[var(--text-secondary)]">{sk.can_do}</p>
+                    </div>
+                    <BridgeButton variant="secondary" className="w-full" onClick={() => void openSkill(sk.code)}>
+                      {copy.openSkill}
+                    </BridgeButton>
+                  </div>
+                )
+              })}
+            </div>
+          </GlassCard>
+        ))}
+      </div>
+
+      {/* Term Bridge + Provisional Syllabus Mapping */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <GlassCard className="p-5 sm:p-8 space-y-3">
+          <h2 className="text-lg font-extrabold text-[var(--text-primary)]">{copy.termBridgeHeading}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {Object.entries(pathway.term_bridge).map(([key, term]) => (
+              <div key={key} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 text-xs space-y-1">
+                <div className="font-extrabold text-[var(--text-primary)]">{term.en} ↔ {term.hi}</div>
+                <div className="font-mono text-[var(--accent-amber)]">{term.symbol}</div>
+                <p className="text-[var(--text-muted)]">{lang === 'hi' ? term.note_hi : term.note_en}</p>
+              </div>
+            ))}
+          </div>
+        </GlassCard>
+
+        <GlassCard className="p-5 sm:p-8 space-y-3">
+          <h2 className="text-lg font-extrabold text-[var(--text-primary)]">{copy.syllabusHeading}</h2>
+          <div className="space-y-2">
+            {pathway.syllabus_mapping.map((row) => (
+              <div
+                key={row.unit_id}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <div>
+                  <span className="font-extrabold text-[var(--accent-amber)]">Unit {row.unit_id}</span>{' '}
+                  <span className="font-bold text-[var(--text-primary)]">({row.board} • Class {row.classes})</span>
+                  <div className="text-[var(--text-secondary)]">{row.topic}</div>
+                </div>
+                {row.verify && (
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]">
+                    verify
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </GlassCard>
+      </div>
+
+      {/* 31-Bug Library Dialog */}
+      <DialogOverlay
+        open={showBugsModal}
+        title={copy.bugLibraryTitle}
+        onClose={() => setShowBugsModal(false)}
+      >
+        <div className="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1">
+          {bugsList.map((b) => (
+            <div key={b.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 text-xs space-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-extrabold text-[var(--accent-amber)]">{b.code}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">Prereq: {b.prerequisite_skill}</span>
+              </div>
+              <div className="font-bold text-[var(--text-primary)]">
+                {lang === 'hi' ? b.name_hi : b.name_en}
+              </div>
+              <p className="text-[var(--text-secondary)]">{lang === 'hi' ? b.lesson_hi : b.lesson_en}</p>
+            </div>
+          ))}
+        </div>
+      </DialogOverlay>
+    </div>
+  )
+}

@@ -1,0 +1,173 @@
+/* BRIDGE Design System Tokens — Light & Dark Themes, WCAG 2.2 AA Contrast */
+
+:root,
+[data-theme="dark"] {
+  --bg-gradient-start: #070B28;
+  --bg-gradient-mid: #0B1033;
+  --bg-gradient-end: #1A1F6B;
+  --bg-glow-violet: rgba(109, 74, 255, 0.28);
+  --bg-glow-indigo: rgba(91, 75, 255, 0.3);
+
+  --surface-glass: rgba(20, 26, 78, 0.75);
+  --surface-glass-strong: rgba(14, 19, 62, 0.9);
+  --surface-input: rgba(12, 17, 58, 0.8);
+  --surface-pill: rgba(20, 26, 84, 0.8);
+  --surface-subtle: rgba(18, 24, 74, 0.65);
+
+  --border-glass: rgba(147, 168, 255, 0.3);
+  --border-subtle: rgba(199, 210, 254, 0.16);
+  --border-input: rgba(147, 168, 255, 0.34);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #D6DCFF;
+  --text-muted: #C8D0FA;
+  --text-placeholder: #B8C4F0;
+  --text-on-amber: #0B1033;
+
+  --accent-amber-from: #FFC83D;
+  --accent-amber-to: #F5A623;
+  --accent-amber-text: #FFC83D;
+  --accent-violet-from: #6C63FF;
+  --accent-violet-to: #4F46E5;
+  --focus-ring: #FFC83D;
+
+  --status-success: #4ADE80;
+  --status-warning: #FBBF24;
+  --status-danger: #FB7185;
+  --status-info: #93C5FD;
+
+  --status-active-bg: rgba(190, 18, 60, 0.24);
+  --status-active-border: rgba(251, 113, 133, 0.55);
+  --status-active-text: #FFE4E6;
+
+  --status-pending-bg: rgba(3, 105, 161, 0.28);
+  --status-pending-border: rgba(125, 211, 252, 0.55);
+  --status-pending-text: #E0F2FE;
+
+  --status-repaired-bg: rgba(4, 120, 87, 0.28);
+  --status-repaired-border: rgba(110, 231, 183, 0.55);
+  --status-repaired-text: #D1FAE5;
+
+  --status-relapsed-bg: rgba(180, 83, 9, 0.28);
+  --status-relapsed-border: rgba(252, 211, 77, 0.55);
+  --status-relapsed-text: #FEF3C7;
+
+  --status-unverified-bg: rgba(71, 85, 105, 0.35);
+  --status-unverified-border: rgba(203, 213, 225, 0.45);
+  --status-unverified-text: #F1F5F9;
+
+  --shadow-glass: 0 24px 80px rgba(6, 8, 35, 0.68), inset 0 1px 0 rgba(199, 210, 254, 0.35), inset 0 -1px 0 rgba(129, 140, 248, 0.22);
+  --shadow-card: 0 18px 48px rgba(6, 8, 35, 0.45), inset 0 1px 0 rgba(199, 210, 254, 0.18);
+  --shadow-violet: rgba(79, 70, 229, 0.35);
+  --shadow-amber: rgba(245, 166, 35, 0.28);
+  --surface-accent: rgba(108, 99, 255, 0.16);
+  --border-accent: rgba(165, 180, 252, 0.55);
+  --accent-violet-text: #C7D2FE;
+  --selection-bg: rgba(108, 99, 255, 0.45);
+  --grid-dot: rgba(199, 210, 254, 0.07);
+}
+
+[data-theme="light"] {
+  --bg-gradient-start: #F4F2FF;
+  --bg-gradient-mid: #EEF2FF;
+  --bg-gradient-end: #FFFFFF;
+  --bg-glow-violet: rgba(109, 74, 255, 0.14);
+  --bg-glow-indigo: rgba(99, 102, 241, 0.16);
+
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --surface-glass-strong: rgba(255, 255, 255, 0.96);
+  --surface-input: #F8FAFC;
+  --surface-pill: #FFFFFF;
+  --surface-subtle: #EEF2FF;
+
+  --border-glass: rgba(30, 27, 75, 0.18);
+  --border-subtle: rgba(30, 27, 75, 0.14);
+  --border-input: #94A3B8;
+
+  --text-primary: #0B1033;
+  --text-secondary: #312E81;
+  --text-muted: #334155;
+  --text-placeholder: #475569;
+  --text-on-amber: #0B1033;
+
+  --accent-amber-from: #FFC83D;
+  --accent-amber-to: #F5A623;
+  --accent-amber-text: #B45309;
+  --accent-violet-from: #6C63FF;
+  --accent-violet-to: #4F46E5;
+  --focus-ring: #4F46E5;
+
+  --status-success: #15803D;
+  --status-warning: #B45309;
+  --status-danger: #BE123C;
+  --status-info: #1D4ED8;
+
+  --status-active-bg: #FFF1F2;
+  --status-active-border: #FB7185;
+  --status-active-text: #881337;
+
+  --status-pending-bg: #F0F9FF;
+  --status-pending-border: #38BDF8;
+  --status-pending-text: #0C4A6E;
+
+  --status-repaired-bg: #ECFDF5;
+  --status-repaired-border: #34D399;
+  --status-repaired-text: #064E3B;
+
+  --status-relapsed-bg: #FFFBEB;
+  --status-relapsed-border: #FBBF24;
+  --status-relapsed-text: #78350F;
+
+  --status-unverified-bg: #F1F5F9;
+  --status-unverified-border: #94A3B8;
+  --status-unverified-text: #1E293B;
+
+  --shadow-glass: 0 24px 60px rgba(30, 27, 75, 0.12);
+  --shadow-card: 0 1px 2px rgba(30, 27, 75, 0.06), 0 12px 32px rgba(30, 27, 75, 0.08);
+  --shadow-violet: rgba(79, 70, 229, 0.22);
+  --shadow-amber: rgba(245, 166, 35, 0.22);
+  --surface-accent: #EEF2FF;
+  --border-accent: #818CF8;
+  --accent-violet-text: #4338CA;
+  --selection-bg: rgba(108, 99, 255, 0.22);
+  --grid-dot: rgba(49, 46, 129, 0.07);
+}
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --text-display: 4rem;
+  --text-h1: 2.5rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.375rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  --radius-card: 28px;
+  --radius-control: 14px;
+  --radius-pill: 9999px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --touch-min: 48px;
+
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
+
+.bridge-canvas {
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+  color: var(--text-primary);
+}
+
+.bridge-glass {
+  background-color: var(--surface-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(20px);
+}

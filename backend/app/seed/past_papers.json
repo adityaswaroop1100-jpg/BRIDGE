@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pp-1",
+    "bug_id": "square_of_sum",
+    "paper": "CBSE Class 10 Standard 2024",
+    "question_ref": "Section B, Q22 (Algebraic Identities)",
+    "marks": 3
+  },
+  {
+    "id": "pp-2",
+    "bug_id": "negative_not_distributed",
+    "paper": "CBSE Class 10 Basic 2024",
+    "question_ref": "Section A, Q14 (Linear Equations)",
+    "marks": 2
+  },
+  {
+    "id": "pp-3",
+    "bug_id": "sign_not_flipped_on_transposition",
+    "paper": "NCERT Class 9 Exemplar",
+    "question_ref": "Ch. 4, Ex 4.3 Q4",
+    "marks": 3
+  },
+  {
+    "id": "pp-4",
+    "bug_id": "quadratic_formula_b_sign",
+    "paper": "CBSE Class 10 Standard 2023",
+    "question_ref": "Section C, Q27 (Quadratic Equations)",
+    "marks": 4
+  },
+  {
+    "id": "pp-5",
+    "bug_id": "zero_product_misuse",
+    "paper": "CBSE Class 10 Basic 2023",
+    "question_ref": "Section B, Q24 (Factorisation)",
+    "marks": 3
+  },
+  {
+    "id": "pp-6",
+    "bug_id": "coefficient_not_squared",
+    "paper": "CBSE Class 9 Annual 2024",
+    "question_ref": "Section B, Q19 (Polynomials)",
+    "marks": 2
+  },
+  {
+    "id": "pp-7",
+    "bug_id": "root_sign_flip",
+    "paper": "CBSE Class 10 Standard 2024",
+    "question_ref": "Section A, Q7 (Roots of Quadratic)",
+    "marks": 1
+  },
+  {
+    "id": "pp-8",
+    "bug_id": "sqrt_of_sum",
+    "paper": "CBSE Class 10 Basic 2024",
+    "question_ref": "Section C, Q29 (Coordinate & Pythagoras)",
+    "marks": 4
+  }
+]

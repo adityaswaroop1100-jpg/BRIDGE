@@ -1,0 +1,11 @@
+{
+  "name": "BRIDGE — Accessible Algebra Learning",
+  "short_name": "BRIDGE",
+  "description": "Verified Class 9-10 algebra misconception diagnosis in Hindi and English, with Voice-First Mode.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "lang": "hi",
+  "icons": []
+}

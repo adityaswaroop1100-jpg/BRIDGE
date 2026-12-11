@@ -1,0 +1,21 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "BRIDGE",
+        "supportEmail": "adityaswaroop1100@gmail.com",
+        "authorizedRedirectUris": [
+          "https://bridge-ghci-27.firebaseapp.com/__/auth/handler",
+          "http://localhost:5173",
+          "http://localhost:8000"
+        ]
+      }
+    }
+  }
+}

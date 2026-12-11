@@ -1,0 +1,130 @@
+{
+  "2f4c79b09571266fd5d10b56f56b72062f0b4a5dfa19edf600596b6993c1302a": {
+    "lines": [
+      {
+        "latex": "3*X+5=1/7",
+        "confidence": 0.84
+      },
+      {
+        "latex": "3*X = 12",
+        "confidence": 0.84
+      }
+    ]
+  },
+  "acf7a0f5bb4b7f0081a13a29416d544aa9fbcc1dc6c0078d85aeda4616fca154": {
+    "lines": [
+      {
+        "latex": "a Algebra: Expanding. ( x+4)2 = =",
+        "confidence": 0.55
+      },
+      {
+        "latex": "Note: (x+4) # x?+1@!",
+        "confidence": 0.55
+      },
+      {
+        "latex": "-_ “missing the-middle term 8x! :",
+        "confidence": 0.55
+      },
+      {
+        "latex": "| Method 1: Repeated Multiplication (FOIL) \\",
+        "confidence": 0.55
+      },
+      {
+        "latex": "2 a \\",
+        "confidence": 0.55
+      },
+      {
+        "latex": "Wee (4 4)? = (x44) (x4 4) _____- lt",
+        "confidence": 0.55
+      },
+      {
+        "latex": "2 a eee \\V \\",
+        "confidence": 0.55
+      },
+      {
+        "latex": "pS tok. (hrs i",
+        "confidence": 0.55
+      },
+      {
+        "latex": "| Ltn aa",
+        "confidence": 0.55
+      },
+      {
+        "latex": "oe oid Si) \\",
+        "confidence": 0.55
+      },
+      {
+        "latex": "Bese dab",
+        "confidence": 0.84
+      },
+      {
+        "latex": "| | eee ere oe Sie 4",
+        "confidence": 0.55
+      },
+      {
+        "latex": "= | = yiedee dx tle",
+        "confidence": 0.55
+      },
+      {
+        "latex": "= ao a ea",
+        "confidence": 0.55
+      },
+      {
+        "latex": "--ethod 2: Using the Tdenfity (ast)? =a¥+2ab+b\" |",
+        "confidence": 0.55
+      },
+      {
+        "latex": "SF a. 0 rs",
+        "confidence": 0.55
+      },
+      {
+        "latex": "(xe 4 = +2 20(4)+ 4",
+        "confidence": 0.55
+      },
+      {
+        "latex": "| me Ge",
+        "confidence": 0.55
+      },
+      {
+        "latex": "a eee ;",
+        "confidence": 0.84
+      },
+      {
+        "latex": "| 24 3(I $16 = [+8416 = 25 True!",
+        "confidence": 0.55
+      },
+      {
+        "latex": "| hereas: |2+16 = 17 Tncrrect",
+        "confidence": 0.55
+      }
+    ]
+  },
+  "2e8e39fcfe31cd0f9e6921ea230d03955ca95ec233e3058aec1e3b276034226d": {
+    "lines": [
+      {
+        "latex": "2*x+6=18",
+        "confidence": 0.84
+      },
+      {
+        "latex": "2*x=12",
+        "confidence": 0.84
+      }
+    ]
+  },
+  "5ef36deac90ddedde07a555164fe44df908c9ad1707bb2fa2308cffb7464fdde": {
+    "lines": [
+      {
+        "latex": "Algebra: Expanding",
+        "confidence": 0.55
+      },
+      {
+        "latex": "(x + 4)A2",
+        "confidence": 0.84
+      },
+      {
+        "latex": "xA2 + 16",
+        "confidence": 0.84
+      }
+    ]
+  }
+}
