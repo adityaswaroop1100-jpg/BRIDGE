@@ -1,41 +1,111 @@
-# BRIDGE
+<p align="center">
+  <img src="frontend/public/favicon.svg" alt="BRIDGE Logo" width="84" height="84" />
+</p>
 
-**BRIDGE** finds the exact wrong rule behind a Class 6–10 algebra student's mistakes, **proves** it with SymPy against their own working steps, teaches only the missing concept in Hindi or English (marked `NEEDS REVIEW` until human sign-off), verifies repair with **Immediate Twin Redo** & **Catch the Bug**, and confirms long-term retention via a **3 / 10 / 30-day spaced retest** scheduler and **Knowledge DNA**.
+<h1 align="center">BRIDGE</h1>
 
-## Core Architecture & Features
-- **Deterministic SymPy Engine (`backend/app/engine/`)**: Zero LLM-guessed grading. 15 misconception bug rules (`bugs.py`), 160 parametric problem templates (`templates.py`: 120 algebra + 40 Class 6–8 foundation), 12-node concept DAG (`concept_graph.py`), AST-bounded parser (`parser.py`), and bilingual spoken math (`spoken_math.py`).
-- **Student Daily Loop (`backend/app/routes/sessions.py`, `HomePage.tsx`, `KnowledgeDnaPage.tsx`)**: Daily 10-minute plan mixing due retests, active bugs, and foundation gaps; 2-step Hint Ladder locking worked solutions until attempt submission; automatic 60s fix + twin redo; calm zero-leaderboard design with opt-in streaks (OFF by default) and saved display/reading/audio preferences.
-- **Teacher & Content Governance (`backend/app/routes/ops_cms.py`, `TeacherHeatmapPage.tsx`)**: Strict per-teacher classroom isolation, passwordless 15-min single-use Magic Links, class practice assignment, Attention + 5-min reteach plans, bilingual & large-print PDF worksheets with SymPy answer keys, Content CMS publish gate (`draft -> reviewed -> live`), Guardian weekly summaries + consent-gated reminders, and anonymised Research Mode CSV exports.
-- **Database & Migrations (`backend/app/models.py`, `backend/alembic/`)**: 34 SQLAlchemy tables managed with Alembic (`0001`–`0002`), PostgreSQL 16 production support (plus RLS script `postgres_rls_and_role.sql`), and SQLite local dev (`backend/bridge.db`).
+<p align="center">
+  <strong>Step-by-step algebra diagnosis for Class 8–10 students, verified by SymPy instead of LLM guesses.</strong>
+</p>
 
-## Setup & Run
+<p align="center">
+  <a href="https://github.com/adityaswaroop1100-jpg/BRIDGE/actions/workflows/ci.yml">
+    <img src="https://github.com/adityaswaroop1100-jpg/BRIDGE/actions/workflows/ci.yml/badge.svg" alt="BRIDGE CI" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.12%20%7C%20FastAPI-2563EB" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-TypeScript%20%7C%20Vite-4F46E5" alt="React + Vite" />
+  <img src="https://img.shields.io/badge/WCAG%202.2%20AA-axe--core%200%20violations-16A34A" alt="WCAG 2.2 AA" />
+</p>
 
-### 1. Backend (FastAPI + SymPy)
+---
+
+Most homework apps either give away the final answer or rely on an LLM that hallucinates basic algebra. **BRIDGE** takes a student's multi-line working (typed, spoken, or snapped from a notebook), checks every line transition with **SymPy**, pinpoints the exact step where the math broke, and matches it against **31 deterministic algebra misconception rules**.
+
+Once a mistake is caught, BRIDGE routes the student straight to a 60-second bilingual micro-lesson, verifies repair with an immediate twin problem, and schedules **3 / 10 / 30-day spaced retests** so the fix actually sticks.
+
+## Preview
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/login-dark.png" alt="BRIDGE Login Page" />
+      <br /><sub><b>Zero-PII Student Login</b> — Class code + PIN only (no email or phone required)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/check-steps.png" alt="Check Steps with SymPy & OCR" />
+      <br /><sub><b>Notebook Photo & Step Checker</b> — Local Tesseract OCR + line-by-line SymPy proof</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/course-pathway.png" alt="BRIDGE 49-Skill Algebra Course" />
+      <br /><sub><b>49-Skill Algebra Pathway</b> — Units 0–8, placement check & prerequisite routing</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/teacher-heatmap.png" alt="Teacher Class Heatmap & 5-Min Warm-Up" />
+      <br /><sub><b>Teacher Heatmap & Warm-Ups</b> — Live class analytics, 5-min reteach & printable PDFs</sub>
+    </td>
+  </tr>
+</table>
+
+## What's Inside
+
+- **Deterministic SymPy Engine (`backend/app/engine/`)**: AST-bounded math parser, 31 misconception rules (`B1`–`B15` core + `N1`–`N16` course rules), 160 parametric problem templates, and a 49-skill + 4-mastery-set course DAG (`Units 0–8`).
+- **Camera Scan & Offline-First PWA (`frontend/public/sw.js`)**: Snap handwritten work (`capture="environment"`), clean OCR output locally with Tesseract, and queue retest answers offline when school Wi-Fi drops.
+- **Bilingual & Accessible by Default**: English and Hindi support (with `Noto Sans Devanagari` self-hosted), Voice-First readback & dictation, dyslexia-friendly spacing, high-contrast mode, Dark/Light themes, and zero third-party trackers.
+- **Classroom Tools**: Per-teacher class codes, PIN resets, Exam-Marks-at-Stake estimator, 1-click 5-minute bilingual warm-up generator, large-print PDF worksheets with answer keys, and CSV exports.
+
+## Running Locally
+
+### Backend (FastAPI + SymPy)
 ```bash
 cd backend
-.venv/bin/alembic upgrade head
-.venv/bin/uvicorn app.main:app --reload --port 8000
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Frontend (React + Vite)
+### Frontend (React + Vite)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`.
 
-### 3. Automated Checks
+Open `http://localhost:5173` (or `http://localhost:8000` after `npm run build`).  
+In `DEMO_MODE=true`, click **Fill demo** on the login page (`BRDG9A` / `Aarav (Demo)` / `123456`).
+
+### Docker
 ```bash
-cd backend && .venv/bin/pytest -v
-cd backend && PYTHONPATH=. .venv/bin/python scripts/evaluate_real.py
-cd backend && PYTHONPATH=. .venv/bin/python scripts/check_go_no_go.py
-cd frontend && npm test && npm run build && npm run test:e2e
+docker compose up --build
 ```
 
-## Documentation & Governance
-- [GAP_REPORT.md](file:///Users/adityaswaroop/Desktop/Bridge/GAP_REPORT.md) & [HUMAN_TASKS.md](file:///Users/adityaswaroop/Desktop/Bridge/HUMAN_TASKS.md) — Audit & pending human tasks (`HT-01`..`HT-11`, never auto-closed)
-- [ARCHITECTURE.md](file:///Users/adityaswaroop/Desktop/Bridge/ARCHITECTURE.md) & [SECURITY.md](file:///Users/adityaswaroop/Desktop/Bridge/SECURITY.md) — System design, SymPy sandbox, Auth, PII scrub, Postgres RLS
-- [PRIVACY.md](file:///Users/adityaswaroop/Desktop/Bridge/PRIVACY.md) & [ACCESSIBILITY.md](file:///Users/adityaswaroop/Desktop/Bridge/ACCESSIBILITY.md) — DPDP alignment, Guardian controls, saved display preferences, manual NVDA/TalkBack script
-- [CONTENT_SOURCES.md](file:///Users/adityaswaroop/Desktop/Bridge/CONTENT_SOURCES.md) & [LIMITATIONS.md](file:///Users/adityaswaroop/Desktop/Bridge/LIMITATIONS.md) — Source registry (`pending_check` preserved) & honest scope boundaries
-- [LAUNCH_CHECKLIST.md](file:///Users/adityaswaroop/Desktop/Bridge/LAUNCH_CHECKLIST.md), [GO_NO_GO.md](file:///Users/adityaswaroop/Desktop/Bridge/GO_NO_GO.md), [DISASTER_RECOVERY.md](file:///Users/adityaswaroop/Desktop/Bridge/DISASTER_RECOVERY.md), & [RUNBOOK.md](file:///Users/adityaswaroop/Desktop/Bridge/RUNBOOK.md)
+## Tests & Checks
+
+```bash
+# Backend unit & API tests + benchmark + go/no-go checks
+cd backend
+pytest -v
+PYTHONPATH=. python scripts/evaluate_real.py --min-accuracy 0.80
+PYTHONPATH=. python scripts/check_go_no_go.py
+
+# Frontend unit tests, production build & Playwright E2E + axe-core
+cd frontend
+npm test
+npm run build
+npm run test:e2e
+```
+
+## Project Docs
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System design, SymPy sandbox, and database schema
+- [SECURITY.md](SECURITY.md) & [PRIVACY.md](PRIVACY.md) — Auth, PII scrubbing, and child-safe privacy controls
+- [ACCESSIBILITY.md](ACCESSIBILITY.md) — WCAG 2.2 AA checklist and screen-reader testing guide
+- [HUMAN_TASKS.md](HUMAN_TASKS.md) & [LIMITATIONS.md](LIMITATIONS.md) — Pending human sign-offs (Hindi review, syllabus verification, real handwriting dataset)
+- [RUNBOOK.md](RUNBOOK.md) & [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md) — Deployment and ops checklists
+
+## Contributors
+
+- [@adityaswaroop1100-jpg](https://github.com/adityaswaroop1100-jpg)
+- [@phulreaditi](https://github.com/phulreaditi)
