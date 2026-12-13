@@ -1,12 +1,34 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number }
 
 export function BridgeLogo({ size = 28 }: { size?: number }) {
+  const uid = useId().replace(/:/g, '')
+  const tileId = `bridge-tile-${uid}`
+  const amberId = `bridge-amber-${uid}`
+  const violetId = `bridge-violet-${uid}`
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M2 5.5C2 4.67 2.67 4 3.5 4H9.5C10.88 4 12 5.12 12 6.5V19.5C12 18.67 11.33 18 10.5 18H3.5C2.67 18 2 17.33 2 16.5V5.5Z" fill="#FFC83D" />
-      <path d="M22 5.5C22 4.67 21.33 4 20.5 4H14.5C13.12 4 12 5.12 12 6.5V19.5C12 18.67 12.67 18 13.5 18H20.5C21.33 18 22 17.33 22 16.5V5.5Z" fill="#F5A623" />
+    <svg width={size} height={size} viewBox="0 0 256 256" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={tileId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#1E256E" />
+          <stop offset="100%" stopColor="#0D123D" />
+        </linearGradient>
+        <linearGradient id={amberId} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#FFE066" />
+        </linearGradient>
+        <linearGradient id={violetId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#818CF8" />
+          <stop offset="100%" stopColor="#6C63FF" />
+        </linearGradient>
+      </defs>
+      <rect x="12" y="12" width="232" height="232" rx="56" fill={`url(#${tileId})`} stroke="rgba(165,180,252,0.42)" strokeWidth="6" />
+      <path d="M 52 178 Q 90 162 128 182 Q 166 162 204 178" fill="none" stroke={`url(#${violetId})`} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 62 146 Q 128 52 194 128" fill="none" stroke={`url(#${amberId})`} strokeWidth="22" strokeLinecap="round" />
+      <circle cx="62" cy="146" r="15" fill="#0D123D" stroke="#FFC83D" strokeWidth="6" />
+      <circle cx="194" cy="126" r="24" fill="#4ADE80" />
+      <path d="M 183 126 L 191 134 L 206 117" fill="none" stroke="#062814" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

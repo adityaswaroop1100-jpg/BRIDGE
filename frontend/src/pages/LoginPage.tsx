@@ -10,6 +10,7 @@ import {
 import { isFirebaseConfigured } from '../firebase/config'
 import { t } from '../i18n/translations'
 import { BridgeFooter, type LegalDocKind } from '../components/AppShells'
+import { BridgeLogo } from '../components/ui/Icons'
 
 interface Props {
   lang: Language
@@ -339,10 +340,7 @@ export function LoginPage({
         <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-[72px] flex items-center justify-between gap-3">
           {/* Logo */}
           <a href="#top" className="flex items-center gap-2.5 shrink-0 font-extrabold text-xl tracking-tight">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M2 5.5C2 4.67 2.67 4 3.5 4H9.5C10.88 4 12 5.12 12 6.5V19.5C12 18.67 11.33 18 10.5 18H3.5C2.67 18 2 17.33 2 16.5V5.5Z" fill="#FFC83D" />
-              <path d="M22 5.5C22 4.67 21.33 4 20.5 4H14.5C13.12 4 12 5.12 12 6.5V19.5C12 18.67 12.67 18 13.5 18H20.5C21.33 18 22 17.33 22 16.5V5.5Z" fill="#F5A623" />
-            </svg>
+            <BridgeLogo size={30} />
             <span>BRIDGE</span>
           </a>
 
