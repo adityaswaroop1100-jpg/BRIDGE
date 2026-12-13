@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://bridge-algebra-khaki.vercel.app"><strong>Live Demo ↗</strong></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/adityaswaroop1100-jpg/BRIDGE/actions/workflows/ci.yml">
     <img src="https://github.com/adityaswaroop1100-jpg/BRIDGE/actions/workflows/ci.yml/badge.svg" alt="BRIDGE CI" />
   </a>
