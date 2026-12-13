@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -10,7 +11,11 @@ from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_SQLITE_URL = f"sqlite:///{BACKEND_DIR / 'bridge.db'}"
+DEFAULT_SQLITE_URL = (
+    "sqlite:////tmp/bridge.db"
+    if os.environ.get("VERCEL")
+    else f"sqlite:///{BACKEND_DIR / 'bridge.db'}"
+)
 
 
 class Settings(BaseSettings):

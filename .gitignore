@@ -31,5 +31,7 @@ frontend/test-results/
 
 # OS / Logs
 .DS_Store
+.vercel
 *.log
 firebase-debug.log
+.env*
