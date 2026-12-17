@@ -5,30 +5,67 @@ type IconProps = SVGProps<SVGSVGElement> & { size?: number }
 export function BridgeLogo({ size = 28 }: { size?: number }) {
   const uid = useId().replace(/:/g, '')
   const tileId = `bridge-tile-${uid}`
-  const amberId = `bridge-amber-${uid}`
-  const violetId = `bridge-violet-${uid}`
+  const rimId = `bridge-rim-${uid}`
+  const mintId = `bridge-mint-${uid}`
   return (
     <svg width={size} height={size} viewBox="0 0 256 256" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={tileId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1E256E" />
-          <stop offset="100%" stopColor="#0D123D" />
+          <stop offset="0%" stopColor="#1B3C2B" />
+          <stop offset="55%" stopColor="#12281D" />
+          <stop offset="100%" stopColor="#0B1912" />
         </linearGradient>
-        <linearGradient id={amberId} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="#F59E0B" />
-          <stop offset="100%" stopColor="#FFE066" />
+        <linearGradient id={rimId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.48)" />
+          <stop offset="100%" stopColor="rgba(167,232,107,0.28)" />
         </linearGradient>
-        <linearGradient id={violetId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#818CF8" />
-          <stop offset="100%" stopColor="#6C63FF" />
+        <linearGradient id={mintId} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stopColor="#82CC4E" />
+          <stop offset="100%" stopColor="#B8F27C" />
         </linearGradient>
       </defs>
-      <rect x="12" y="12" width="232" height="232" rx="56" fill={`url(#${tileId})`} stroke="rgba(165,180,252,0.42)" strokeWidth="6" />
-      <path d="M 52 178 Q 90 162 128 182 Q 166 162 204 178" fill="none" stroke={`url(#${violetId})`} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M 62 146 Q 128 52 194 128" fill="none" stroke={`url(#${amberId})`} strokeWidth="22" strokeLinecap="round" />
-      <circle cx="62" cy="146" r="15" fill="#0D123D" stroke="#FFC83D" strokeWidth="6" />
-      <circle cx="194" cy="126" r="24" fill="#4ADE80" />
-      <path d="M 183 126 L 191 134 L 206 117" fill="none" stroke="#062814" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Frosted Forest-Green Squircle */}
+      <rect
+        x="12"
+        y="12"
+        width="232"
+        height="232"
+        rx="56"
+        fill={`url(#${tileId})`}
+        stroke={`url(#${rimId})`}
+        strokeWidth="6"
+      />
+      {/* Subtle inner glass sheen */}
+      <path
+        d="M 24 68 C 24 38 42 24 72 24 L 184 24 C 214 24 232 38 232 68"
+        fill="none"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      {/* Warm Cream Geometric "B" + Bridge Arch */}
+      <path
+        d="M 76 62 H 134 C 160 62 174 75 174 96 C 174 111 164 121 150 125 C 169 129 182 142 182 162 C 182 184 166 196 138 196 H 76 Z"
+        fill="none"
+        stroke="#FAF8F2"
+        strokeWidth="12"
+        strokeLinejoin="round"
+      />
+      <path d="M 110 62 V 196" stroke="#FAF8F2" strokeWidth="10" strokeLinecap="round" />
+      <path d="M 142 63 V 195" stroke="#FAF8F2" strokeWidth="10" strokeLinecap="round" />
+      <path d="M 76 184 Q 128 134 179 182" fill="none" stroke="#FAF8F2" strokeWidth="10" strokeLinecap="round" />
+      {/* Dark backdrop behind lens ring for crisp separation */}
+      <circle cx="132" cy="130" r="38" fill="#12281D" />
+      {/* Luminous Mint-Lime Optical Lens Ring + Checkmark */}
+      <circle cx="132" cy="130" r="31" fill="none" stroke={`url(#${mintId})`} strokeWidth="11" />
+      <path
+        d="M 116 129 L 128 142 L 178 96"
+        fill="none"
+        stroke={`url(#${mintId})`}
+        strokeWidth="12"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
