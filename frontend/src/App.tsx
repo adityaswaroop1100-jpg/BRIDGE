@@ -111,12 +111,25 @@ export default function App() {
   const [students, setStudents] = useState<Student[]>([])
   const [selectedStudentId, setSelectedStudentId] = useState('')
   const [isAuthenticated, setIsAuthenticated] = useState(
-    () => localStorage.getItem('bridge_logged_in') === 'true',
+    () =>
+      sessionStorage.getItem('bridge_logged_in') === 'true' ||
+      localStorage.getItem('bridge_logged_in') === 'true',
   )
   const [lang, setLang] = useState<Language>('en')
   const [mode, setMode] = useState<Mode>('universal')
   const [topic, setTopic] = useState<Topic>('brackets_and_signs')
-  const [page, setPage] = useState<PageId>('home')
+  const [page, setPageState] = useState<PageId>(() => {
+    const saved = sessionStorage.getItem('bridge_active_page') as PageId | null
+    return saved || 'home'
+  })
+  const setPage = (next: PageId) => {
+    try {
+      sessionStorage.setItem('bridge_active_page', next)
+    } catch {
+      // ignore storage errors
+    }
+    setPageState(next)
+  }
   const [activeBugId, setActiveBugId] = useState('square_of_sum')
   const [liveMessage, setLiveMessage] = useState('')
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null)
@@ -269,6 +282,8 @@ export default function App() {
   const handleSignOutGoogle = async () => {
     await signOutFirebase()
     setSelectedStudentId('')
+    sessionStorage.removeItem('bridge_logged_in')
+    sessionStorage.removeItem('bridge_active_page')
     localStorage.removeItem('bridge_logged_in')
     setIsAuthenticated(false)
     setLiveMessage('Signed out.')
@@ -285,6 +300,8 @@ export default function App() {
     }
     setAuthToken('')
     setTeacherSessionToken('')
+    sessionStorage.removeItem('bridge_logged_in')
+    sessionStorage.removeItem('bridge_active_page')
     localStorage.removeItem('bridge_logged_in')
     setIsAuthenticated(false)
     setPage('home')
@@ -393,6 +410,7 @@ export default function App() {
             onAuthenticatedAdmin={(token) => {
               setTeacherSessionToken(token)
               setShellRole('admin')
+              sessionStorage.setItem('bridge_logged_in', 'true')
               localStorage.setItem('bridge_role', 'admin')
               setIsAdminRoute(false)
               try {
@@ -427,6 +445,7 @@ export default function App() {
             localStorage.setItem('bridge_workspace_id', student.id)
             localStorage.setItem('bridge_role', 'student')
             setShellRole('student')
+            sessionStorage.setItem('bridge_logged_in', 'true')
             if (remember) localStorage.setItem('bridge_logged_in', 'true')
             await loadStudents()
             setSelectedStudentId(student.id)
@@ -441,6 +460,7 @@ export default function App() {
             setTeacherSessionToken(token)
             localStorage.setItem('bridge_role', 'teacher')
             setShellRole('teacher')
+            sessionStorage.setItem('bridge_logged_in', 'true')
             if (remember) localStorage.setItem('bridge_logged_in', 'true')
             setIsAuthenticated(true)
             setPage(resolveReturnPage('heatmap').page)
