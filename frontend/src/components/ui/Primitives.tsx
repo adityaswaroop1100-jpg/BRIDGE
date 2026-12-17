@@ -48,7 +48,7 @@ export function BridgeButton({
     'min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-60 cursor-pointer'
   const styles: Record<typeof variant, string> = {
     primary:
-      'bg-gradient-to-r from-[#FFD14D] via-[#FFC83D] to-[#F59E0B] text-[#090E2C] font-extrabold shadow-[0_8px_24px_rgba(245,166,35,0.28)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0',
+      'bg-gradient-to-r from-[#A7E86B] to-[#82CC4E] text-[#0D2016] font-extrabold shadow-[0_8px_22px_rgba(130,204,78,0.3)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0',
     secondary:
       'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
     ghost:

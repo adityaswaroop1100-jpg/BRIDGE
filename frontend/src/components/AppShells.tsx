@@ -177,123 +177,149 @@ export function StudentShell({
     }
   }, [])
 
-  const desktopLinks: { id: PageId; label: string }[] = [
-    { id: 'home', label: sh.todaySession },
-    { id: 'diagnostic', label: s.navPractice },
-    { id: 'dna', label: s.navDna },
-    { id: 'course', label: lang === 'hi' ? 'पाठ्यक्रम' : 'Course' },
-    { id: 'science', label: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab' },
+  const desktopLinks: { id: PageId; label: string; icon: ReactNode }[] = [
+    { id: 'home', label: lang === 'hi' ? 'होम' : 'Home', icon: <IconGraduation size={18} /> },
+    { id: 'diagnostic', label: lang === 'hi' ? 'हल जाँचें' : 'Analyze Solution', icon: <IconSearchAlert size={18} /> },
+    { id: 'course', label: lang === 'hi' ? 'मेरा पाठ्यक्रम' : 'My Learning', icon: <IconClock size={18} /> },
+    { id: 'science', label: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab', icon: <IconLayers size={18} /> },
+    { id: 'dna', label: lang === 'hi' ? 'गलती प्रोफ़ाइल' : 'Mistake Profile', icon: <IconTrendUp size={18} /> },
+    { id: 'privacy', label: sh.settings, icon: <IconUser size={18} /> },
   ]
 
   const mobileTabs: { id: PageId; label: string; icon: ReactNode }[] = [
-    { id: 'home', label: sh.bottomToday, icon: <IconClock size={18} /> },
-    { id: 'dna', label: sh.bottomBugs, icon: <IconTrendUp size={18} /> },
+    { id: 'home', label: sh.bottomToday, icon: <IconGraduation size={18} /> },
     { id: 'diagnostic', label: sh.bottomPractice, icon: <IconSearchAlert size={18} /> },
     { id: 'science', label: lang === 'hi' ? 'लैब' : 'Lab', icon: <IconLayers size={18} /> },
+    { id: 'dna', label: sh.bottomBugs, icon: <IconTrendUp size={18} /> },
     { id: 'privacy', label: sh.bottomSettings, icon: <IconUser size={18} /> },
   ]
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--surface-glass-strong)] backdrop-blur-xl shadow-sm">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#FFC83D] focus:text-[#0B1033] focus:font-extrabold"
-        >
-          {s.skipToMain}
-        </a>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#A7E86B] focus:text-[#0D2016] focus:font-extrabold"
+      >
+        {s.skipToMain}
+      </a>
 
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <div className="flex-1 flex min-h-0">
+        {/* Desktop Forest-Green Left Sidebar */}
+        <aside
+          aria-label="Student sidebar navigation"
+          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between bg-gradient-to-b from-[#13281D] via-[#173124] to-[#1D3C2C] text-white border-r border-white/10 p-5"
+        >
+          <div className="space-y-6">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 font-extrabold text-xl tracking-tight text-[var(--text-primary)]"
+              className="flex items-center gap-3 text-left group"
             >
-              <BridgeLogo size={26} />
-              <span>BRIDGE</span>
+              <BridgeLogo size={32} />
+              <div>
+                <div className="font-extrabold text-xl tracking-tight text-white">BRIDGE</div>
+                <div className="text-[11px] font-semibold text-[#A7E86B]">
+                  {lang === 'hi' ? 'गलती सूक्ष्मदर्शी' : 'The Mistake Microscope'}
+                </div>
+              </div>
             </button>
-            <span className="hidden sm:inline-flex px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
-              {studentName}
-            </span>
-            <span
-              data-testid="network-mode-badge"
-              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
-                isOnline
-                  ? 'border-[var(--status-repaired-border)] bg-[var(--status-repaired-bg)] text-[var(--status-repaired-text)]'
-                  : 'border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]'
-              }`}
-            >
-              <span aria-hidden="true">{isOnline ? '●' : '○'}</span>
-              <span>
-                {isOnline
-                  ? (lang === 'hi' ? 'ऑनलाइन • लोकल OCR' : 'Online • Local OCR')
-                  : (lang === 'hi' ? 'ऑफलाइन • स्थानीय कतार' : 'Offline • Queued Locally')}
-              </span>
-            </span>
+
+            <nav aria-label="Primary navigation">
+              <ul className="space-y-1.5">
+                {desktopLinks.map((item) => {
+                  const active = page === item.id
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => onNavigate(item.id)}
+                        className={`w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-3 transition ${
+                          active
+                            ? 'bg-gradient-to-r from-[#2D5A40] to-[#234833] text-white border border-[#A7E86B]/40 shadow-[0_8px_20px_rgba(0,0,0,0.22)]'
+                            : 'text-[#D4E4D8] hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <span className={active ? 'text-[#A7E86B]' : 'text-[#A6C0B0]'}>{item.icon}</span>
+                        <span>{item.label}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Honest Bottom Status & Voice Card */}
+          <div className="rounded-2xl border border-white/15 bg-black/20 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold text-[#A7E86B]">
+                {isOnline
+                  ? (lang === 'hi' ? '● ऑनलाइन • लोकल OCR' : '● Online • Local OCR')
+                  : (lang === 'hi' ? '○ ऑफलाइन • स्थानीय कतार' : '○ Offline • Queued')}
+              </span>
+            </div>
+            <p className="text-xs text-[#D4E4D8] leading-relaxed">
+              {lang === 'hi'
+                ? 'आपका सारा अभ्यास और गलती विश्लेषण सुरक्षित रूप से सहेजा जाता है।'
+                : 'Your step checks, spaced retests & Science Lab work offline too.'}
+            </p>
             <button
               type="button"
               aria-label={s.navVoice}
               aria-pressed={mode === 'voice'}
               onClick={onToggleMode}
-              className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold border inline-flex items-center gap-1.5 ${
+              className={`w-full min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition ${
                 mode === 'voice'
-                  ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white border-transparent'
-                  : 'border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]'
+                  ? 'bg-[#A7E86B] text-[#0D2016]'
+                  : 'bg-white/10 text-white hover:bg-white/15 border border-white/15'
               }`}
             >
               <IconVolume size={15} />
-              <span className="hidden sm:inline">{s.navVoice}</span>
-            </button>
-            <ThemeAndLangControls lang={lang} theme={theme} onToggleLang={onToggleLang} onToggleTheme={onToggleTheme} />
-            <button
-              type="button"
-              onClick={() => onNavigate('privacy')}
-              className="hidden md:inline-flex min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] items-center"
-            >
-              {sh.settings}
-            </button>
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-[var(--status-active-border)] bg-[var(--status-active-bg)] text-[var(--status-active-text)]"
-            >
-              {s.signOut}
+              <span>{s.navVoice}</span>
             </button>
           </div>
+        </aside>
+
+        {/* Main Content Column */}
+        <div className="flex-1 min-w-0 flex flex-col">
+          <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--surface-glass-strong)] backdrop-blur-xl">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('home')}
+                  className="md:hidden flex items-center gap-2 font-extrabold text-lg text-[var(--text-primary)]"
+                >
+                  <BridgeLogo size={24} />
+                  <span>BRIDGE</span>
+                </button>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]">
+                  <span className="w-5 h-5 rounded-full bg-[#2D6A4F] text-white text-[11px] font-black inline-flex items-center justify-center">
+                    {studentName.slice(0, 1).toUpperCase()}
+                  </span>
+                  <span>{studentName}</span>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <ThemeAndLangControls lang={lang} theme={theme} onToggleLang={onToggleLang} onToggleTheme={onToggleTheme} />
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-[var(--status-active-border)] bg-[var(--status-active-bg)] text-[var(--status-active-text)]"
+                >
+                  {s.signOut}
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div className="flex-1 flex flex-col pb-20 md:pb-0">
+            {children}
+          </div>
+          <BridgeFooter lang={lang} onOpenLegal={onOpenLegal} onOpenDatabase={onOpenDatabase} />
         </div>
-
-        {/* Desktop uncluttered sub-nav */}
-        <nav aria-label="Primary navigation" className="hidden md:block border-t border-[var(--border-subtle)]">
-          <ul className="max-w-[1360px] mx-auto px-4 sm:px-8 py-2 flex flex-wrap gap-1.5">
-            {desktopLinks.map((item) => {
-              const active = page === item.id
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => onNavigate(item.id)}
-                    className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-bold transition ${
-                      active
-                        ? 'bg-gradient-to-r from-[#5B52F5] to-[#4338CA] text-white shadow-[0_6px_18px_rgba(79,70,229,0.35)]'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-      </header>
-
-      <div className="flex-1 flex flex-col">
-        {children}
       </div>
 
       {/* Mobile Bottom Tab Bar (md:hidden) */}
@@ -312,7 +338,7 @@ export function StudentShell({
                   onClick={() => onNavigate(tab.id)}
                   className={`w-full min-h-[48px] px-1 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
                     active
-                      ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white'
+                      ? 'bg-[#1B4332] text-[#A7E86B]'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >
@@ -324,8 +350,6 @@ export function StudentShell({
           })}
         </ul>
       </nav>
-
-      <BridgeFooter lang={lang} onOpenLegal={onOpenLegal} onOpenDatabase={onOpenDatabase} />
     </>
   )
 }

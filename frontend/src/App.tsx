@@ -18,6 +18,7 @@ import {
 } from './firebase/config'
 import { syncUserProfileToFirestore } from './firebase/sync'
 import { t } from './i18n/translations'
+import { HomeDashboardPage } from './pages/HomeDashboardPage'
 import { HomePage } from './pages/HomePage'
 
 const DiagnosticPage = lazy(() =>
@@ -513,28 +514,47 @@ export default function App() {
           ) : (
             <>
               {page === 'home' && (
-            <HomePage
-              studentId={selectedStudentId}
-              students={students}
-              selectedStudentId={selectedStudentId}
-              onSelectStudent={handleSelectStudent}
-              lang={lang}
-              onChangeLang={setLang}
-              mode={mode}
-              onChangeMode={setMode}
-              topic={topic}
-              onChangeTopic={setTopic}
-              onStartDiagnostic={() => setPage('diagnostic')}
-              onOpenStudy={() => setPage('study')}
-              onOpenSyllabus={() => setPage('syllabus')}
-              onRunSeededDiagnosis={() => setPage('diagnosis')}
-              onOpenVoice={() => setPage('voice')}
-              onAnnounce={setLiveMessage}
-              firebaseUser={firebaseUser}
-              onSignInGoogle={handleSignInGoogle}
-              autoOpenSession={openDailyOnLogin}
-            />
-          )}
+                <div className="space-y-8">
+                  <HomeDashboardPage
+                    studentId={selectedStudentId}
+                    studentName={currentStudent?.name || 'Student'}
+                    lang={lang}
+                    onNavigate={(targetPage, nextTopic, nextBugId) => {
+                      if (nextTopic) setTopic(nextTopic)
+                      if (nextBugId) setActiveBugId(nextBugId)
+                      setPage(targetPage)
+                    }}
+                    onStartDailyPlan={() => {
+                      setOpenDailyOnLogin(true)
+                      const el = document.getElementById('daily-plan-section')
+                      el?.scrollIntoView({ behavior: 'smooth' })
+                    }}
+                  />
+                  <div id="daily-plan-section">
+                    <HomePage
+                      studentId={selectedStudentId}
+                      students={students}
+                      selectedStudentId={selectedStudentId}
+                      onSelectStudent={handleSelectStudent}
+                      lang={lang}
+                      onChangeLang={setLang}
+                      mode={mode}
+                      onChangeMode={setMode}
+                      topic={topic}
+                      onChangeTopic={setTopic}
+                      onStartDiagnostic={() => setPage('diagnostic')}
+                      onOpenStudy={() => setPage('study')}
+                      onOpenSyllabus={() => setPage('syllabus')}
+                      onRunSeededDiagnosis={() => setPage('diagnosis')}
+                      onOpenVoice={() => setPage('voice')}
+                      onAnnounce={setLiveMessage}
+                      firebaseUser={firebaseUser}
+                      onSignInGoogle={handleSignInGoogle}
+                      autoOpenSession={openDailyOnLogin}
+                    />
+                  </div>
+                </div>
+              )}
 
           {page === 'diagnostic' && (
             <DiagnosticPage
