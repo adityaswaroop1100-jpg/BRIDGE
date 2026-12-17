@@ -189,6 +189,7 @@ export function StudentShell({
     { id: 'home', label: sh.bottomToday, icon: <IconClock size={18} /> },
     { id: 'dna', label: sh.bottomBugs, icon: <IconTrendUp size={18} /> },
     { id: 'diagnostic', label: sh.bottomPractice, icon: <IconSearchAlert size={18} /> },
+    { id: 'science', label: lang === 'hi' ? 'लैब' : 'Lab', icon: <IconLayers size={18} /> },
     { id: 'privacy', label: sh.bottomSettings, icon: <IconUser size={18} /> },
   ]
 
@@ -278,7 +279,7 @@ export function StudentShell({
                     onClick={() => onNavigate(item.id)}
                     className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-bold transition ${
                       active
-                        ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white shadow'
+                        ? 'bg-gradient-to-r from-[#5B52F5] to-[#4338CA] text-white shadow-[0_6px_18px_rgba(79,70,229,0.35)]'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
                     }`}
                   >
@@ -300,7 +301,7 @@ export function StudentShell({
         aria-label="Mobile student tabs"
         className="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--border-glass)] bg-[var(--surface-glass-strong)] backdrop-blur-xl px-2 py-1.5"
       >
-        <ul className="grid grid-cols-4 gap-1">
+        <ul className="grid grid-cols-5 gap-1">
           {mobileTabs.map((tab) => {
             const active = page === tab.id
             return (

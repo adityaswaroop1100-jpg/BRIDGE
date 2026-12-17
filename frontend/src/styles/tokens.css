@@ -2,27 +2,27 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-gradient-start: #070B28;
-  --bg-gradient-mid: #0B1033;
-  --bg-gradient-end: #1A1F6B;
-  --bg-glow-violet: rgba(109, 74, 255, 0.28);
-  --bg-glow-indigo: rgba(91, 75, 255, 0.3);
+  --bg-gradient-start: #05081F;
+  --bg-gradient-mid: #0A1038;
+  --bg-gradient-end: #161E5C;
+  --bg-glow-violet: rgba(124, 58, 237, 0.24);
+  --bg-glow-indigo: rgba(14, 165, 233, 0.16);
 
-  --surface-glass: rgba(20, 26, 78, 0.75);
-  --surface-glass-strong: rgba(14, 19, 62, 0.9);
-  --surface-input: rgba(12, 17, 58, 0.8);
-  --surface-pill: rgba(20, 26, 84, 0.8);
-  --surface-subtle: rgba(18, 24, 74, 0.65);
+  --surface-glass: rgba(15, 22, 66, 0.78);
+  --surface-glass-strong: rgba(11, 16, 52, 0.92);
+  --surface-input: rgba(10, 15, 48, 0.84);
+  --surface-pill: rgba(22, 30, 86, 0.84);
+  --surface-subtle: rgba(18, 25, 76, 0.68);
 
-  --border-glass: rgba(147, 168, 255, 0.3);
-  --border-subtle: rgba(199, 210, 254, 0.16);
-  --border-input: rgba(147, 168, 255, 0.34);
+  --border-glass: rgba(148, 163, 255, 0.28);
+  --border-subtle: rgba(199, 210, 254, 0.14);
+  --border-input: rgba(148, 163, 255, 0.34);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #D6DCFF;
-  --text-muted: #C8D0FA;
-  --text-placeholder: #B8C4F0;
-  --text-on-amber: #0B1033;
+  --text-primary: #F8FAFF;
+  --text-secondary: #DCE4FF;
+  --text-muted: #C4D0FA;
+  --text-placeholder: #B4C2F0;
+  --text-on-amber: #090E2C;
 
   --accent-amber-from: #FFC83D;
   --accent-amber-to: #F5A623;
@@ -68,27 +68,27 @@
 }
 
 [data-theme="light"] {
-  --bg-gradient-start: #F4F2FF;
-  --bg-gradient-mid: #EEF2FF;
+  --bg-gradient-start: #F6F7FF;
+  --bg-gradient-mid: #EDF1FF;
   --bg-gradient-end: #FFFFFF;
-  --bg-glow-violet: rgba(109, 74, 255, 0.14);
-  --bg-glow-indigo: rgba(99, 102, 241, 0.16);
+  --bg-glow-violet: rgba(99, 102, 241, 0.14);
+  --bg-glow-indigo: rgba(14, 165, 233, 0.12);
 
-  --surface-glass: rgba(255, 255, 255, 0.9);
-  --surface-glass-strong: rgba(255, 255, 255, 0.96);
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --surface-glass-strong: rgba(255, 255, 255, 0.98);
   --surface-input: #F8FAFC;
   --surface-pill: #FFFFFF;
   --surface-subtle: #EEF2FF;
 
-  --border-glass: rgba(30, 27, 75, 0.18);
-  --border-subtle: rgba(30, 27, 75, 0.14);
+  --border-glass: rgba(55, 48, 163, 0.16);
+  --border-subtle: rgba(30, 27, 75, 0.12);
   --border-input: #94A3B8;
 
-  --text-primary: #0B1033;
-  --text-secondary: #312E81;
+  --text-primary: #090E2C;
+  --text-secondary: #2A2E75;
   --text-muted: #334155;
   --text-placeholder: #475569;
-  --text-on-amber: #0B1033;
+  --text-on-amber: #090E2C;
 
   --accent-amber-from: #FFC83D;
   --accent-amber-to: #F5A623;
@@ -160,7 +160,10 @@
 }
 
 .bridge-canvas {
-  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+  background:
+    radial-gradient(circle at 12% 18%, var(--bg-glow-violet) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, var(--bg-glow-indigo) 0%, transparent 44%),
+    linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
   color: var(--text-primary);
 }
 
@@ -169,5 +172,7 @@
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
 }
