@@ -207,7 +207,7 @@ export function StudentShell({
         {/* Desktop Forest-Green Left Sidebar */}
         <aside
           aria-label="Student sidebar navigation"
-          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between bg-gradient-to-b from-[#13281D] via-[#173124] to-[#1D3C2C] text-white border-r border-white/10 p-5"
+          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between bg-gradient-to-b from-[#0F2419]/84 via-[#142D20]/80 to-[#1B3A2B]/84 backdrop-blur-2xl backdrop-saturate-150 text-white border-r border-white/15 shadow-[8px_0_32px_rgba(0,0,0,0.22),inset_-1px_0_0_rgba(255,255,255,0.08)] p-5"
         >
           <div className="space-y-6">
             <button
@@ -251,7 +251,7 @@ export function StudentShell({
           </div>
 
           {/* Honest Bottom Status & Voice Card */}
-          <div className="rounded-2xl border border-white/15 bg-black/20 p-4 space-y-3">
+          <div className="rounded-2xl border border-white/20 bg-black/25 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-[#A7E86B]">
                 {isOnline
@@ -283,7 +283,7 @@ export function StudentShell({
 
         {/* Main Content Column */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--surface-glass-strong)] backdrop-blur-xl">
+          <header className="sticky top-0 z-20 border-b border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-2xl backdrop-saturate-150 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <button

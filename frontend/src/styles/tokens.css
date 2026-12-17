@@ -8,17 +8,17 @@
   --bg-glow-violet: rgba(110, 196, 104, 0.16);
   --bg-glow-indigo: rgba(52, 168, 120, 0.14);
 
-  --surface-glass: rgba(20, 40, 30, 0.84);
-  --surface-glass-strong: rgba(14, 29, 22, 0.94);
-  --surface-input: rgba(13, 26, 20, 0.88);
-  --surface-pill: rgba(26, 51, 39, 0.88);
-  --surface-subtle: rgba(23, 46, 35, 0.72);
+  --surface-glass: rgba(14, 30, 22, 0.64);
+  --surface-glass-strong: rgba(10, 23, 17, 0.78);
+  --surface-input: rgba(9, 20, 15, 0.66);
+  --surface-pill: rgba(22, 46, 34, 0.68);
+  --surface-subtle: rgba(19, 40, 30, 0.52);
   --surface-forest: #12261C;
   --surface-forest-end: #1E3B2C;
 
-  --border-glass: rgba(163, 230, 109, 0.24);
-  --border-subtle: rgba(212, 228, 216, 0.14);
-  --border-input: rgba(163, 230, 109, 0.34);
+  --border-glass: rgba(182, 238, 134, 0.28);
+  --border-subtle: rgba(212, 228, 216, 0.16);
+  --border-input: rgba(163, 230, 109, 0.36);
 
   --text-primary: #F6F8F4;
   --text-secondary: #D4E4D8;
@@ -58,8 +58,8 @@
   --status-unverified-border: rgba(203, 213, 225, 0.45);
   --status-unverified-text: #F1F5F9;
 
-  --shadow-glass: 0 24px 60px rgba(4, 12, 8, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --shadow-card: 0 16px 40px rgba(4, 12, 8, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-glass: 0 28px 68px rgba(3, 10, 6, 0.56), 0 8px 24px rgba(3, 10, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 18px 44px rgba(3, 10, 6, 0.44), 0 4px 14px rgba(3, 10, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --shadow-violet: rgba(45, 106, 79, 0.35);
   --shadow-amber: rgba(130, 204, 78, 0.28);
   --surface-accent: rgba(167, 232, 107, 0.14);
@@ -76,16 +76,16 @@
   --bg-glow-violet: rgba(130, 204, 78, 0.14);
   --bg-glow-indigo: rgba(45, 106, 79, 0.1);
 
-  --surface-glass: rgba(250, 248, 242, 0.88);
-  --surface-glass-strong: rgba(250, 248, 242, 0.96);
-  --surface-input: #F2EFE6;
-  --surface-pill: #FFFFFF;
-  --surface-subtle: #E9EFE3;
+  --surface-glass: rgba(252, 250, 245, 0.68);
+  --surface-glass-strong: rgba(252, 250, 245, 0.84);
+  --surface-input: rgba(246, 243, 234, 0.74);
+  --surface-pill: rgba(255, 255, 255, 0.78);
+  --surface-subtle: rgba(233, 239, 227, 0.62);
   --surface-forest: #172E22;
   --surface-forest-end: #224332;
 
-  --border-glass: rgba(23, 46, 34, 0.14);
-  --border-subtle: rgba(23, 46, 34, 0.1);
+  --border-glass: rgba(255, 255, 255, 0.72);
+  --border-subtle: rgba(23, 46, 34, 0.12);
   --border-input: #8A9A8E;
 
   --text-primary: #13241B;
@@ -126,8 +126,8 @@
   --status-unverified-border: #94A3B8;
   --status-unverified-text: #1E293B;
 
-  --shadow-glass: 0 20px 50px rgba(22, 44, 33, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  --shadow-card: 0 4px 12px rgba(22, 44, 33, 0.06), 0 14px 32px rgba(22, 44, 33, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-glass: 0 24px 60px rgba(18, 38, 28, 0.16), 0 6px 18px rgba(18, 38, 28, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(23, 46, 34, 0.06);
+  --shadow-card: 0 14px 36px rgba(18, 38, 28, 0.11), 0 3px 10px rgba(18, 38, 28, 0.06), inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
   --shadow-violet: rgba(45, 106, 79, 0.22);
   --shadow-amber: rgba(130, 204, 78, 0.25);
   --surface-accent: #E8F3DE;
@@ -165,23 +165,37 @@
 
 .bridge-canvas {
   background:
-    linear-gradient(135deg, rgba(11, 23, 17, 0.74) 0%, rgba(16, 33, 25, 0.66) 50%, rgba(24, 48, 36, 0.72) 100%),
+    radial-gradient(circle at 82% 12%, rgba(167, 232, 107, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(11, 23, 17, 0.64) 0%, rgba(16, 33, 25, 0.56) 50%, rgba(24, 48, 36, 0.62) 100%),
     url('/study-bg.jpg') center / cover fixed no-repeat;
   color: var(--text-primary);
 }
 
 [data-theme="light"].bridge-canvas {
   background:
-    linear-gradient(135deg, rgba(246, 243, 235, 0.42) 0%, rgba(239, 242, 232, 0.36) 50%, rgba(230, 237, 226, 0.46) 100%),
+    radial-gradient(circle at 80% 10%, rgba(255, 244, 214, 0.36) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(246, 243, 235, 0.28) 0%, rgba(239, 242, 232, 0.22) 50%, rgba(230, 237, 226, 0.34) 100%),
     url('/study-bg.jpg') center / cover fixed no-repeat;
 }
 
 .bridge-glass {
   background-color: var(--surface-glass);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 42%,
+    rgba(255, 255, 255, 0) 100%
+  );
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  transition: transform var(--duration-base) ease, border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+}
+
+.bridge-glass-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  box-shadow: 0 28px 64px rgba(18, 38, 28, 0.18), 0 8px 20px rgba(18, 38, 28, 0.1), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
 }

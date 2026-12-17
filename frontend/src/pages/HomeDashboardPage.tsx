@@ -49,7 +49,7 @@ export function HomeDashboardPage({
   return (
     <div className="space-y-6 min-w-0">
       {/* Greeting */}
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-xl px-6 py-4 shadow-[var(--shadow-card)]">
+      <header className="bridge-glass flex flex-wrap items-center justify-between gap-4 rounded-[24px] px-6 py-4">
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
             {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
@@ -62,10 +62,10 @@ export function HomeDashboardPage({
           </p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-bold">
-          <span className="px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]">
+          <span className="px-3.5 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-sm">
             {lang === 'hi' ? 'बीजगणित • 49 कौशल' : 'Algebra • 49 Skills'}
           </span>
-          <span className="px-3 py-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--accent-violet-text)]">
+          <span className="px-3.5 py-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] backdrop-blur-md text-[var(--accent-violet-text)] shadow-sm">
             {lang === 'hi' ? 'विज्ञान लैब • 34 दृश्य' : 'Science Lab • 34 Visuals'}
           </span>
         </div>
@@ -76,7 +76,7 @@ export function HomeDashboardPage({
         {/* Hero Card: Analyze Your Solution */}
         <section
           aria-label={lang === 'hi' ? 'अपना हल जाँचें' : 'Analyze Your Solution'}
-          className="lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#152B20] via-[#1C382A] to-[#234735] text-white p-6 sm:p-8 shadow-[0_20px_50px_rgba(16,38,27,0.28)] border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+          className="lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#13291E]/88 via-[#1A3728]/84 to-[#224634]/88 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 sm:p-8 shadow-[0_24px_56px_rgba(8,22,15,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
         >
           <div className="md:col-span-5 space-y-4">
             <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
@@ -99,24 +99,39 @@ export function HomeDashboardPage({
 
           {/* Center Notebook Illustration */}
           <div className="md:col-span-4 flex justify-center" aria-hidden="true">
-            <svg viewBox="0 0 220 210" className="w-48 sm:w-52 h-auto drop-shadow-xl">
-              <rect x="20" y="14" width="176" height="182" rx="14" fill="#FCF9F0" stroke="#D6D0C0" strokeWidth="2" />
+            <svg viewBox="0 0 220 210" className="w-48 sm:w-52 h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]">
+              <defs>
+                <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#FFFDF7" />
+                  <stop offset="100%" stopColor="#F3EDE0" />
+                </linearGradient>
+                <linearGradient id="pencilGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#FBBF24" />
+                  <stop offset="100%" stopColor="#D97706" />
+                </linearGradient>
+              </defs>
+              {/* Soft page stack shadow */}
+              <rect x="25" y="18" width="174" height="180" rx="14" fill="rgba(0,0,0,0.22)" />
+              <rect x="20" y="14" width="176" height="182" rx="14" fill="url(#paperGrad)" stroke="#E5DEC9" strokeWidth="2" />
+              {/* Margin line */}
+              <line x1="44" y1="16" x2="44" y2="194" stroke="#FCA5A5" strokeWidth="1.2" opacity="0.6" />
               {/* Spiral rings */}
               {[36, 62, 88, 114, 140, 166].map((y) => (
-                <circle key={y} cx="20" cy={y} r="5" fill="#152B20" stroke="#9CA3AF" strokeWidth="1.5" />
+                <circle key={y} cx="20" cy={y} r="5.5" fill="#152B20" stroke="#CBD5E1" strokeWidth="1.8" />
               ))}
               {/* Notebook ruled lines */}
               {[58, 96, 134, 170].map((y) => (
-                <line key={y} x1="36" y1={y} x2="184" y2={y} stroke="#E5E7EB" strokeWidth="1.5" />
+                <line key={y} x1="36" y1={y} x2="184" y2={y} stroke="#E2E8F0" strokeWidth="1.4" />
               ))}
-              <text x="108" y="48" textAnchor="middle" fill="#1E293B" fontSize="20" fontWeight="800">(x + 3)²</text>
-              <rect x="52" y="70" width="108" height="34" rx="6" fill="#FEE2E2" stroke="#EF4444" strokeWidth="2" />
+              <text x="112" y="48" textAnchor="middle" fill="#1E293B" fontSize="20" fontWeight="800">(x + 3)²</text>
+              <rect x="52" y="70" width="108" height="34" rx="7" fill="#FEE2E2" stroke="#EF4444" strokeWidth="2" />
               <text x="106" y="94" textAnchor="middle" fill="#991B1B" fontSize="18" fontWeight="800">= x² + 3²</text>
               <circle cx="168" cy="87" r="11" fill="#EF4444" />
               <text x="168" y="92" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">✕</text>
-              <text x="108" y="130" textAnchor="middle" fill="#334155" fontSize="18" fontWeight="700">= x² + 9</text>
-              {/* Pencil */}
-              <polygon points="154,186 184,116 196,122 166,192" fill="#F59E0B" stroke="#78350F" strokeWidth="1.5" />
+              <text x="112" y="130" textAnchor="middle" fill="#334155" fontSize="18" fontWeight="700">= x² + 9</text>
+              {/* Pencil + soft cast shadow */}
+              <polygon points="158,190 188,120 200,126 170,196" fill="rgba(0,0,0,0.18)" />
+              <polygon points="154,186 184,116 196,122 166,192" fill="url(#pencilGrad)" stroke="#78350F" strokeWidth="1.5" />
               <polygon points="154,186 166,192 152,198" fill="#1E293B" />
             </svg>
           </div>
@@ -131,7 +146,7 @@ export function HomeDashboardPage({
             ].map((item) => (
               <li
                 key={item.text}
-                className="flex items-center gap-2.5 rounded-xl bg-white/10 border border-white/10 px-3 py-2"
+                className="flex items-center gap-2.5 rounded-xl bg-white/12 backdrop-blur-md border border-white/15 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
               >
                 <span className="text-[#A7E86B] shrink-0">{item.icon}</span>
                 <span>{item.text}</span>
@@ -244,7 +259,7 @@ export function HomeDashboardPage({
               key={card.title}
               type="button"
               onClick={card.onClick}
-              className="group bridge-glass p-4 rounded-[22px] text-left flex items-center gap-3.5 hover:-translate-y-0.5 hover:border-[var(--border-accent)] transition cursor-pointer"
+              className="group bridge-glass bridge-glass-interactive p-4 rounded-[22px] text-left flex items-center gap-3.5 cursor-pointer"
             >
               <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${card.tint}`}>
                 {card.icon}
@@ -324,12 +339,30 @@ export function HomeDashboardPage({
 
             {/* Stacked Books Spot Illustration */}
             <div className="sm:col-span-4 flex justify-center" aria-hidden="true">
-              <svg viewBox="0 0 180 140" className="w-40 h-auto">
-                <rect x="20" y="92" width="140" height="28" rx="6" fill="#5C3A21" />
+              <svg viewBox="0 0 180 140" className="w-40 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.28)]">
+                <defs>
+                  <linearGradient id="book1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#1B4332" />
+                    <stop offset="50%" stopColor="#2D6A4F" />
+                    <stop offset="100%" stopColor="#1B4332" />
+                  </linearGradient>
+                  <linearGradient id="book2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#B45309" />
+                    <stop offset="50%" stopColor="#F59E0B" />
+                    <stop offset="100%" stopColor="#B45309" />
+                  </linearGradient>
+                  <linearGradient id="book3" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#452714" />
+                    <stop offset="50%" stopColor="#6D4126" />
+                    <stop offset="100%" stopColor="#452714" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="90" cy="126" rx="68" ry="7" fill="rgba(0,0,0,0.22)" />
+                <rect x="20" y="92" width="140" height="28" rx="6" fill="url(#book3)" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
                 <text x="90" y="111" textAnchor="middle" fill="#FDE68A" fontSize="12" fontWeight="800">Science Lab</text>
-                <rect x="28" y="62" width="128" height="28" rx="6" fill="#D97706" />
+                <rect x="28" y="62" width="128" height="28" rx="6" fill="url(#book2)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
                 <text x="92" y="81" textAnchor="middle" fill="#0D2016" fontSize="12" fontWeight="800">Geometry</text>
-                <rect x="24" y="32" width="132" height="28" rx="6" fill="#2D6A4F" />
+                <rect x="24" y="32" width="132" height="28" rx="6" fill="url(#book1)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
                 <text x="90" y="51" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="800">Algebra</text>
               </svg>
             </div>
