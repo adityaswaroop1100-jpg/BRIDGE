@@ -57,10 +57,10 @@ export function Stage({
               type="button"
               onClick={onToggleStepPlay}
               disabled={stepMode}
-              className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold border transition disabled:opacity-45 ${
+              className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold border transition disabled:opacity-45 cursor-pointer ${
                 stepPlaying
-                  ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
-                  : 'bg-[var(--surface-pill)] text-[var(--text-primary)] border-[var(--border-glass)]'
+                  ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]'
+                  : 'bg-[var(--surface-pill)] text-[var(--text-primary)] border-[var(--border-glass)] hover:border-[var(--border-accent)]'
               }`}
             >
               {stepPlaying
@@ -73,10 +73,10 @@ export function Stage({
               type="button"
               onClick={onToggleLiveDemo}
               disabled={stepMode}
-              className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold border transition disabled:opacity-45 ${
+              className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold border transition disabled:opacity-45 cursor-pointer ${
                 liveDemoActive
                   ? 'bg-[#047857] text-white border-[#047857]'
-                  : 'bg-[#FFC83D] text-[#0B1033] border-[#FFC83D]'
+                  : 'bg-gradient-to-r from-[#A7E86B] to-[#82CC4E] text-[#0D2016] border-transparent'
               }`}
             >
               {liveDemoActive
@@ -93,7 +93,7 @@ export function Stage({
       </div>
 
       <div
-        className={`rounded-2xl border border-[#2D387A] bg-[#0D133D] p-3 sm:p-4 text-white overflow-hidden ${
+        className={`rounded-2xl border border-[#A7E86B]/30 bg-[#0A1912]/90 backdrop-blur-md p-3 sm:p-4 text-white overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${
           stepMode ? 'science-lab-reduced-motion' : ''
         }`}
       >

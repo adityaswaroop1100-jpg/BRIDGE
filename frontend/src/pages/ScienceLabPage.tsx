@@ -7,6 +7,7 @@ import { QUICK_CHECKS } from '../components/science-lab/quickChecks'
 import { Stage } from '../components/science-lab/Stage'
 import { STEP_DEMO_PARAMS } from '../components/science-lab/stepDemoChoreography'
 import { StepPlayer } from '../components/science-lab/StepPlayer'
+import { TeachingGuideColumn } from '../components/science-lab/TeachingGuideColumn'
 import { StatePanel } from '../components/ui/FeedbackAndData'
 import { GlassCard } from '../components/ui/Primitives'
 import type { VisualSpec } from '../types/visualSpec'
@@ -193,10 +194,10 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
                 key={v.id}
                 type="button"
                 onClick={() => handleSelectVisual(v)}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold border ${
+                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
                   v.id === activeSpec.id
-                    ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white border-transparent'
-                    : 'border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]'
+                    ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/70 font-extrabold shadow-sm'
+                    : 'border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)]'
                 }`}
               >
                 {lang === 'hi' ? v.title_hi : v.title_en}
@@ -228,8 +229,8 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
         )}
       </GlassCard>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-        <div className="lg:col-span-2 space-y-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-7 space-y-5">
           <Stage
             spec={activeSpec}
             params={params}
@@ -291,6 +292,28 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
             onToggleStepMode={() => setStepMode((s) => !s)}
           />
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+            <ControlPanel
+              parameters={activeSpec.parameters}
+              values={params}
+              lang={lang}
+              onChange={(pid, val) => setParams((prev) => ({ ...prev, [pid]: val }))}
+              onReset={handleResetParams}
+            />
+
+            <PartsList
+              parts={activeSpec.parts}
+              selectedPartId={selectedPartId}
+              highlightedPartIds={highlightedPartIds}
+              lang={lang}
+              onSelectPart={(pid) => {
+                setSelectedPartId(pid)
+                const p = activeSpec.parts.find((item) => item.id === pid)
+                if (p) onAnnounce(lang === 'hi' ? p.label_hi : p.label_en)
+              }}
+            />
+          </div>
+
           {QUICK_CHECKS[activeSpec.id] && (
             <GlassCard className="p-4 sm:p-5 space-y-3">
               <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-amber-text)]">
@@ -339,20 +362,37 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
           />
         </div>
 
-        <div className="space-y-5">
-          <ControlPanel
-            parameters={activeSpec.parameters}
-            values={params}
-            lang={lang}
-            onChange={(pid, val) => setParams((prev) => ({ ...prev, [pid]: val }))}
-            onReset={handleResetParams}
-          />
-
-          <PartsList
-            parts={activeSpec.parts}
+        <div className="lg:col-span-5">
+          <TeachingGuideColumn
+            spec={activeSpec}
+            stepIdx={stepIdx}
+            stepPlaying={stepPlaying}
+            stepMode={stepMode}
             selectedPartId={selectedPartId}
-            highlightedPartIds={highlightedPartIds}
             lang={lang}
+            onSelectStep={(nextIdx) => {
+              setStepPlaying(false)
+              setLiveDemo(false)
+              setStepIdx(nextIdx)
+              const demoState = STEP_DEMO_PARAMS[activeSpec.id]?.[nextIdx]
+              if (demoState) {
+                setParams((prev) => ({ ...prev, ...demoState }))
+              }
+              const firstPart = activeSpec.steps[nextIdx]?.highlight_part_ids?.[0]
+              if (firstPart) setSelectedPartId(firstPart)
+            }}
+            onToggleStepPlay={() => {
+              if (!stepPlaying) {
+                const startIdx = stepIdx >= activeSpec.steps.length - 1 ? 0 : stepIdx
+                setStepIdx(startIdx)
+                setLiveDemo(false)
+                const demoState = STEP_DEMO_PARAMS[activeSpec.id]?.[startIdx]
+                if (demoState) setParams((prev) => ({ ...prev, ...demoState }))
+                setStepPlaying(true)
+              } else {
+                setStepPlaying(false)
+              }
+            }}
             onSelectPart={(pid) => {
               setSelectedPartId(pid)
               const p = activeSpec.parts.find((item) => item.id === pid)
