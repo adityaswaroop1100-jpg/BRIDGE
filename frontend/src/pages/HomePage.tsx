@@ -235,34 +235,34 @@ export function HomePage({
     <div className="space-y-6">
       {/* Live Student Quick Stats */}
       {summary && (
-        <section aria-label="Study summary" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-2xl bg-white border-2 border-slate-200 p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase text-slate-600">
+        <section aria-label="Study summary" className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div className="bridge-glass p-4 rounded-2xl">
+            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'हल किए गए प्रश्न' : 'Checks Done'}
             </p>
-            <p className="text-2xl font-extrabold text-slate-950 mt-1">{summary.total_attempts}</p>
+            <p className="text-2xl font-extrabold text-[var(--text-primary)] mt-1">{summary.total_attempts}</p>
           </div>
-          <div className="rounded-2xl bg-white border-2 border-slate-200 p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase text-slate-600">
+          <div className="bridge-glass p-4 rounded-2xl">
+            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'सटीकता' : 'Accuracy'}
             </p>
-            <p className="text-2xl font-extrabold text-indigo-800 mt-1">{summary.accuracy_pct}%</p>
+            <p className="text-2xl font-extrabold text-[var(--accent-amber-text)] mt-1">{summary.accuracy_pct}%</p>
           </div>
-          <div className="rounded-2xl bg-white border-2 border-slate-200 p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase text-slate-600">
+          <div className="bridge-glass p-4 rounded-2xl">
+            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'कक्षा जुड़ाव' : 'Classrooms'}
             </p>
-            <p className="text-sm font-extrabold text-emerald-800 mt-1.5">
+            <p className="text-sm font-extrabold text-[var(--accent-violet-text)] mt-1.5">
               {summary.enrolled_classes.length > 0
                 ? summary.enrolled_classes.map((c) => c.class_code).join(', ')
                 : lang === 'hi' ? 'व्यक्तिगत मोड' : 'Personal Study'}
             </p>
           </div>
-          <div className="rounded-2xl bg-white border-2 border-slate-200 p-4 shadow-sm flex flex-col justify-between">
-            <p className="text-xs font-bold uppercase text-slate-600">
+          <div className="bridge-glass p-4 rounded-2xl flex flex-col justify-between">
+            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'बैकअप स्थिति' : 'Sync Status'}
             </p>
-            <p className="text-xs font-bold text-slate-900 mt-1">
+            <p className="text-xs font-bold text-[var(--text-primary)] mt-1">
               {firebaseUser ? '☁️ Cloud + Local Active' : '💾 Local Saved'}
             </p>
           </div>
@@ -270,13 +270,16 @@ export function HomePage({
       )}
 
       {/* M2: Single Primary Daily 10-Minute Plan CTA & Interactive Runner */}
-      <section aria-labelledby="daily-plan-heading" className="bg-indigo-950 text-white p-6 rounded-2xl border-4 border-amber-400 shadow-sm space-y-4">
+      <section
+        aria-labelledby="daily-plan-heading"
+        className="rounded-[24px] bg-gradient-to-br from-[#13291E]/86 via-[#1A3728]/82 to-[#224634]/86 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 border border-[#A7E86B]/45 shadow-[0_20px_50px_rgba(8,22,15,0.34),inset_0_1px_0_rgba(255,255,255,0.2)] space-y-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 id="daily-plan-heading" className="text-xl sm:text-2xl font-extrabold text-amber-300">
+            <h2 id="daily-plan-heading" className="text-xl sm:text-2xl font-extrabold text-[#A7E86B]">
               {lang === 'hi' ? 'आज की 10-मिनट की योजना' : "Start Today's 10-Minute Plan"}
             </h2>
-            <p className="text-sm text-indigo-100">
+            <p className="text-sm text-[#D4E4D8]">
               {lang === 'hi'
                 ? 'आज के देय पुनरीक्षण + मुख्य नियम अभ्यास + 2-चरण संकेत सीढ़ी (बिना किसी रैंकिंग दबाव के)'
                 : 'Due spaced retests + active misconception repair + 2-step Hint Ladder (calm, no leaderboards).'}
@@ -286,7 +289,7 @@ export function HomePage({
             type="button"
             data-testid="start-daily-session-btn"
             onClick={() => void handleOpenDailySession()}
-            className="min-h-[48px] px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow"
+            className="min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-r from-[#A7E86B] to-[#82CC4E] hover:brightness-105 text-[#0D2016] font-extrabold text-sm sm:text-base shadow-[0_8px_22px_rgba(130,204,78,0.32)] transition cursor-pointer"
           >
             {sessionOpen
               ? lang === 'hi' ? 'योजना ताज़ा करें' : 'Refresh Today’s Plan'
@@ -295,29 +298,29 @@ export function HomePage({
         </div>
 
         {sessionErr && (
-          <p role="alert" className="p-3 rounded-xl bg-rose-900 text-white text-xs font-bold">
+          <p role="alert" className="p-3 rounded-xl bg-rose-950/90 border border-rose-400/50 text-white text-xs font-bold">
             {sessionErr}
           </p>
         )}
 
         {sessionOpen && dailySession && activeDailyItem && (
-          <div className="bg-white text-slate-900 p-5 rounded-xl border-2 border-indigo-300 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
+          <div className="bridge-glass text-[var(--text-primary)] p-5 rounded-2xl space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)]">
               <span>
                 Item {itemIdx + 1} of {dailySession.items.length} · Type: {activeDailyItem.item_type}
               </span>
               <button
                 type="button"
                 onClick={handleNextDailyItem}
-                className="min-h-[36px] px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold"
+                className="min-h-[36px] px-3.5 py-1 rounded-full bg-[var(--surface-pill)] border border-[var(--border-glass)] hover:border-[var(--border-accent)] text-[var(--text-primary)] font-bold cursor-pointer"
               >
                 Next Item →
               </button>
             </div>
 
-            <div className="space-y-1">
-              <p className="text-base font-extrabold text-slate-950">{activeDailyItem.prompt}</p>
-              <p className="font-mono text-lg font-bold text-indigo-900 bg-indigo-50 px-3 py-2 rounded-lg border border-indigo-200">
+            <div className="space-y-1.5">
+              <p className="text-base font-extrabold text-[var(--text-primary)]">{activeDailyItem.prompt}</p>
+              <p className="font-mono text-lg font-bold text-[var(--accent-violet-text)] bg-[var(--surface-input)] px-3.5 py-2.5 rounded-xl border border-[var(--border-glass)]">
                 {activeDailyItem.expr}
               </p>
             </div>
@@ -327,14 +330,14 @@ export function HomePage({
                 type="button"
                 disabled={sessionBusy}
                 onClick={() => void handleRequestHint()}
-                className="min-h-[42px] px-4 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-500 text-amber-950 text-xs font-extrabold"
+                className="min-h-[42px] px-4 py-2 rounded-full bg-[var(--surface-accent)] hover:brightness-105 border border-[var(--border-accent)] text-[var(--accent-violet-text)] text-xs font-extrabold cursor-pointer"
               >
                 💡 Get Hint ({hintsShown.length}/3){workedUnlocked ? ' · Worked Solution Unlocked' : ''}
               </button>
             </div>
 
             {hintsShown.length > 0 && (
-              <ul className="space-y-1.5 bg-amber-50 p-3 rounded-xl border border-amber-300 text-xs text-slate-900">
+              <ul className="space-y-1.5 bg-[var(--surface-accent)] p-3.5 rounded-xl border border-[var(--border-accent)] text-xs text-[var(--text-primary)]">
                 {hintsShown.map((ht, i) => (
                   <li key={i} className="font-semibold">
                     {ht}
@@ -343,8 +346,8 @@ export function HomePage({
               </ul>
             )}
 
-            <form onSubmit={handleAnswerDailyItem} className="space-y-2">
-              <label htmlFor="daily-steps-input" className="block text-xs font-extrabold text-slate-900">
+            <form onSubmit={handleAnswerDailyItem} className="space-y-2.5">
+              <label htmlFor="daily-steps-input" className="block text-xs font-extrabold text-[var(--text-secondary)]">
                 {lang === 'hi' ? 'अपना हल चरणबद्ध लिखें:' : 'Write your working steps line by line:'}
               </label>
               <textarea
@@ -352,45 +355,51 @@ export function HomePage({
                 rows={3}
                 value={sessionInput}
                 onChange={(e) => setSessionInput(e.target.value)}
-                className="w-full p-3 rounded-lg border-2 border-slate-400 font-mono text-sm text-slate-950 bg-white"
+                className="w-full p-3 rounded-xl border border-[var(--border-input)] font-mono text-sm text-[var(--text-primary)] bg-[var(--surface-input)]"
               />
               <button
                 type="submit"
                 disabled={sessionBusy}
-                className="min-h-[44px] px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm"
+                className="min-h-[44px] px-5 py-2 rounded-full bg-gradient-to-r from-[#A7E86B] to-[#82CC4E] text-[#0D2016] font-extrabold text-sm shadow-sm cursor-pointer"
               >
                 Check My Answer
               </button>
             </form>
 
             {sessionFeedback && (
-              <div className={`p-4 rounded-xl border-2 space-y-3 ${sessionFeedback.is_correct ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400'}`}>
+              <div
+                className={`p-4 rounded-xl border space-y-3 ${
+                  sessionFeedback.is_correct
+                    ? 'bg-[var(--status-repaired-bg)] border-[var(--status-repaired-border)] text-[var(--status-repaired-text)]'
+                    : 'bg-[var(--status-active-bg)] border-[var(--status-active-border)] text-[var(--status-active-text)]'
+                }`}
+              >
                 {sessionFeedback.is_correct ? (
-                  <p className="text-sm font-extrabold text-emerald-950">
+                  <p className="text-sm font-extrabold">
                     ✓ Verified correct! Expected: <span className="font-mono">{sessionFeedback.correct_answer}</span>
                   </p>
                 ) : (
                   <>
-                    <p className="text-sm font-extrabold text-rose-950">
+                    <p className="text-sm font-extrabold">
                       {sessionFeedback.matched_bug?.proof_sentence || sessionFeedback.message}
                     </p>
                     {sessionFeedback.auto_fix && (
-                      <div className="p-3.5 rounded-xl bg-white border border-amber-400 space-y-1.5 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[var(--surface-glass-strong)] border border-[var(--border-glass)] text-[var(--text-primary)] space-y-1.5 text-xs">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <strong className="text-sm text-slate-950">60-Second Fix: {sessionFeedback.auto_fix.title}</strong>
-                          <span className="px-2 py-0.5 rounded bg-amber-100 border border-amber-500 text-amber-950 font-bold">
+                          <strong className="text-sm">60-Second Fix: {sessionFeedback.auto_fix.title}</strong>
+                          <span className="px-2 py-0.5 rounded-full bg-[var(--surface-accent)] border border-[var(--border-accent)] text-[var(--accent-violet-text)] font-bold">
                             {sessionFeedback.auto_fix.review_badge}
                           </span>
                         </div>
-                        <p className="text-slate-800">{sessionFeedback.auto_fix.body}</p>
+                        <p className="text-[var(--text-secondary)]">{sessionFeedback.auto_fix.body}</p>
                         {sessionFeedback.auto_fix.example && (
-                          <p className="font-mono font-semibold text-indigo-900">Example: {sessionFeedback.auto_fix.example}</p>
+                          <p className="font-mono font-semibold text-[var(--accent-amber-text)]">Example: {sessionFeedback.auto_fix.example}</p>
                         )}
                       </div>
                     )}
                     {sessionFeedback.redo_question && (
-                      <form onSubmit={handleCompleteRedo} className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-300 space-y-2">
-                        <p className="text-xs font-extrabold text-indigo-950">
+                      <form onSubmit={handleCompleteRedo} className="p-3.5 rounded-xl bg-[var(--surface-input)] border border-[var(--border-glass)] text-[var(--text-primary)] space-y-2">
+                        <p className="text-xs font-extrabold">
                           Immediate Twin Redo: {sessionFeedback.redo_question.prompt}
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -400,17 +409,17 @@ export function HomePage({
                             value={redoInput}
                             onChange={(e) => setRedoInput(e.target.value)}
                             placeholder="Enter final answer for twin problem"
-                            className="flex-1 min-w-[180px] min-h-[42px] px-3 py-1.5 rounded-lg border-2 border-indigo-400 font-mono text-sm bg-white"
+                            className="flex-1 min-w-[180px] min-h-[42px] px-3 py-1.5 rounded-xl border border-[var(--border-input)] font-mono text-sm bg-[var(--surface-pill)] text-[var(--text-primary)]"
                           />
                           <button
                             type="submit"
                             disabled={sessionBusy}
-                            className="min-h-[42px] px-4 py-1.5 rounded-lg bg-indigo-800 text-white font-bold text-xs"
+                            className="min-h-[42px] px-4 py-1.5 rounded-full bg-[#2D6A4F] hover:bg-[#1B4332] text-white font-bold text-xs cursor-pointer"
                           >
                             Verify Redo &amp; Schedule 3d Retest
                           </button>
                         </div>
-                        {redoResult && <p className="text-xs font-extrabold text-emerald-900">{redoResult}</p>}
+                        {redoResult && <p className="text-xs font-extrabold text-[var(--status-success)]">{redoResult}</p>}
                       </form>
                     )}
                   </>
@@ -422,23 +431,23 @@ export function HomePage({
       </section>
 
       {/* Real SymPy Homework Step Checker */}
-      <section aria-labelledby="hero-heading" className="bg-white p-6 sm:p-8 rounded-2xl border-2 border-slate-300 shadow-sm space-y-5">
+      <section aria-labelledby="hero-heading" className="bridge-glass p-6 sm:p-8 rounded-[28px] space-y-5">
         <div className="space-y-2">
-          <h1 id="hero-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-950">
+          <h1 id="hero-heading" className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
             {lang === 'hi'
               ? 'बीजगणित के हल में छिपी सटीक गलती पकड़ें'
               : 'Spot the exact algebra rule that broke in your steps'}
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 max-w-2xl">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
             {lang === 'hi'
               ? 'अपना कोई भी गृहकार्य प्रश्न और हर चरण लिखें — SymPy हर पंक्ति की जाँच कर सही उत्तर और छूटा नियम तुरंत बताता है।'
               : 'Paste or type ANY Class 8–10 homework working line by line. BRIDGE checks every step with SymPy, proves where an equation broke, and shows the right answer.'}
           </p>
         </div>
 
-        <form onSubmit={handleQuickCheck} className="p-4 sm:p-5 rounded-xl bg-slate-50 border-2 border-slate-300 space-y-3">
+        <form onSubmit={handleQuickCheck} className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="quick-check-steps" className="text-sm font-extrabold text-slate-950">
+            <label htmlFor="quick-check-steps" className="text-sm font-extrabold text-[var(--text-primary)]">
               {lang === 'hi' ? 'तुरंत होमवर्क चरण जाँचें' : 'Instant Homework Step Checker (Any Equation or Expression)'}
             </label>
             <div className="flex flex-wrap gap-3 text-xs font-bold">
@@ -448,7 +457,7 @@ export function HomePage({
                   setQuickExpr('3*x + 5 = 17\n3*x = 17 + 5\nx = 22/3')
                   setQuickResult(null)
                 }}
-                className="text-indigo-800 hover:underline"
+                className="text-[var(--accent-amber-text)] hover:underline cursor-pointer"
               >
                 {lang === 'hi' ? 'समीकरण उदाहरण' : 'Try linear equation'}
               </button>
@@ -458,7 +467,7 @@ export function HomePage({
                   setQuickExpr('(2*x + 3)^2\n4*x^2 + 9')
                   setQuickResult(null)
                 }}
-                className="text-indigo-800 hover:underline"
+                className="text-[var(--accent-amber-text)] hover:underline cursor-pointer"
               >
                 {lang === 'hi' ? 'विस्तार उदाहरण' : 'Try expansion'}
               </button>
@@ -468,7 +477,7 @@ export function HomePage({
                   setQuickExpr('(x - 2)*(x - 3) = 6\nx = 2 or x = 3')
                   setQuickResult(null)
                 }}
-                className="text-indigo-800 hover:underline"
+                className="text-[var(--accent-amber-text)] hover:underline cursor-pointer"
               >
                 {lang === 'hi' ? 'द्विघात उदाहरण' : 'Try quadratic'}
               </button>
@@ -481,14 +490,14 @@ export function HomePage({
             value={quickExpr}
             onChange={(e) => setQuickExpr(e.target.value)}
             placeholder={'(x + 3)^2\nx^2 + 9'}
-            className="w-full p-3 rounded-lg border-2 border-slate-400 font-mono text-sm text-slate-950 bg-white"
+            className="w-full p-3 rounded-xl border border-[var(--border-input)] font-mono text-sm text-[var(--text-primary)] bg-[var(--surface-pill)]"
           />
 
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="submit"
               disabled={checking}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm disabled:opacity-50"
+              className="min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-r from-[#A7E86B] to-[#82CC4E] text-[#0D2016] font-extrabold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {checking
                 ? (lang === 'hi' ? 'SymPy जाँच रहा है…' : 'Verifying Steps…')
@@ -497,7 +506,7 @@ export function HomePage({
             <button
               type="button"
               onClick={onStartDiagnostic}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-400 text-slate-950 font-bold text-sm"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface-pill)] hover:border-[var(--border-accent)] border border-[var(--border-glass)] text-[var(--text-primary)] font-bold text-sm cursor-pointer"
             >
               📷 {lang === 'hi' ? 'फ़ोटो अपलोड / पूर्ण हल' : 'Snap Photo / Full Solver'}
             </button>
@@ -506,10 +515,10 @@ export function HomePage({
           {quickResult && (
             <div
               role="status"
-              className={`p-4 rounded-xl border-2 space-y-3 ${
+              className={`p-4 rounded-xl border space-y-3 ${
                 quickResult.is_valid
-                  ? 'bg-emerald-50 border-emerald-500 text-emerald-950'
-                  : 'bg-amber-50 border-amber-500 text-slate-950'
+                  ? 'bg-[var(--status-repaired-bg)] border-[var(--status-repaired-border)] text-[var(--status-repaired-text)]'
+                  : 'bg-[var(--status-relapsed-bg)] border-[var(--status-relapsed-border)] text-[var(--status-relapsed-text)]'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -519,7 +528,7 @@ export function HomePage({
                     : `⚠ ${s.savedBroken} ${(quickResult.broken_step_index ?? 0) + 1}: ${lang === 'hi' ? quickResult.feedback_hi : quickResult.feedback_en}`}
                 </p>
                 {quickResult.expected_answer && (
-                  <span className="rounded-lg bg-slate-900 text-white font-mono text-xs font-bold px-3 py-1">
+                  <span className="rounded-full bg-[#13291E] text-[#A7E86B] font-mono text-xs font-bold px-3 py-1">
                     {lang === 'hi' ? 'सही परिणाम:' : 'Expected:'} {quickResult.expected_answer}
                   </span>
                 )}
@@ -529,12 +538,12 @@ export function HomePage({
                 {quickResult.line_checks.map((lc) => (
                   <li
                     key={lc.line_no}
-                    className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-1.5 border ${
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-1.5 border ${
                       lc.status === 'broken'
-                        ? 'bg-rose-100 border-rose-500 text-rose-950 font-bold'
+                        ? 'bg-[var(--status-active-bg)] border-[var(--status-active-border)] text-[var(--status-active-text)] font-bold'
                         : lc.status === 'valid'
-                          ? 'bg-emerald-100/70 border-emerald-400 text-emerald-950'
-                          : 'bg-white border-slate-300 text-slate-900'
+                          ? 'bg-[var(--status-repaired-bg)] border-[var(--status-repaired-border)] text-[var(--status-repaired-text)]'
+                          : 'bg-[var(--surface-pill)] border-[var(--border-glass)] text-[var(--text-primary)]'
                     }`}
                   >
                     <span>Step {lc.line_no}: {lc.normalized}</span>
@@ -552,12 +561,12 @@ export function HomePage({
               </ol>
 
               {quickResult.matched_bugs.length > 0 && (
-                <div className="rounded-lg bg-white p-3 border border-amber-300 space-y-1">
-                  <p className="text-xs font-extrabold text-indigo-900 uppercase">
+                <div className="rounded-xl bg-[var(--surface-glass-strong)] p-3 border border-[var(--border-glass)] text-[var(--text-primary)] space-y-1">
+                  <p className="text-xs font-extrabold text-[var(--accent-amber-text)] uppercase">
                     {lang === 'hi' ? 'पकड़ा गया नियम' : 'Rule to Fix'}:{' '}
                     {lang === 'hi' ? quickResult.matched_bugs[0].name_hi : quickResult.matched_bugs[0].name_en}
                   </p>
-                  <p className="text-xs text-slate-800">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     {lang === 'hi' ? quickResult.matched_bugs[0].prerequisite_hi : quickResult.matched_bugs[0].prerequisite_en}
                   </p>
                 </div>
@@ -567,7 +576,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={onRunSeededDiagnosis}
-                  className="min-h-[40px] px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold"
+                  className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#1B4332] hover:bg-[#13291E] text-white text-xs font-bold cursor-pointer"
                 >
                   {lang === 'hi' ? 'लक्षित अभ्यास और 60-सेकंड पाठ →' : 'Open Proof & Confusion-Buster Drill →'}
                 </button>
