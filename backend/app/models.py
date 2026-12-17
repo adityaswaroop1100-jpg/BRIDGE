@@ -515,3 +515,23 @@ class ContentReview(Base):
     decision = Column(String(20), nullable=False)  # approved | needs_changes | draft
     notes = Column(Text, nullable=False, default="")
     reviewed_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+
+class VisualSpecRecord(Base):
+    __tablename__ = "visual_specs"
+
+    id = Column(String(64), primary_key=True)
+    type = Column(String(20), nullable=False, index=True)  # computed | curated
+    chapter_code = Column(String(40), nullable=False, index=True)
+    title_en = Column(String(200), nullable=False)
+    title_hi = Column(String(240), nullable=False)
+    spec_json = Column(Text, nullable=False)
+    source = Column(String(200), nullable=False)
+    licence = Column(String(64), nullable=False, default="pending_check")
+    status = Column(String(20), nullable=False, default="draft")  # draft | reviewed | live
+    reviewed_by = Column(String(120), nullable=True)
+    reviewed_at = Column(DateTime(timezone=True), nullable=True)
+    has_unit_tests = Column(Boolean, nullable=False, default=False)
+    version = Column(String(16), nullable=False, default="1.0")
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)

@@ -68,6 +68,7 @@ function resolveReturnPage(fallback: PageId): { page: PageId; openDaily: boolean
       '/': 'home',
       '/session': 'home',
       '/course': 'course',
+      '/science': 'science',
       '/study': 'study',
       '/syllabus': 'syllabus',
       '/diagnostic': 'diagnostic',
@@ -101,6 +102,9 @@ const SyllabusHubPage = lazy(() =>
 )
 const CoursePathwayPage = lazy(() =>
   import('./pages/CoursePathwayPage').then((m) => ({ default: m.CoursePathwayPage })),
+)
+const ScienceLabPage = lazy(() =>
+  import('./pages/ScienceLabPage').then((m) => ({ default: m.ScienceLabPage })),
 )
 
 export default function App() {
@@ -211,6 +215,7 @@ export default function App() {
     const pageTitleMap: Record<PageId, string> = {
       home: 'Home',
       course: 'Algebra Course Pathway',
+      science: 'Visual Science Lab',
       study: 'Class 8–10 Study & Videos',
       syllabus: 'CBSE & ICSE Syllabus',
       diagnostic: 'Diagnostic',
@@ -570,6 +575,13 @@ export default function App() {
           {page === 'course' && (
             <CoursePathwayPage
               studentId={selectedStudentId}
+              lang={lang}
+              onAnnounce={setLiveMessage}
+            />
+          )}
+
+          {page === 'science' && (
+            <ScienceLabPage
               lang={lang}
               onAnnounce={setLiveMessage}
             />

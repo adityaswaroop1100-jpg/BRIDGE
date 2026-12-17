@@ -1,3 +1,5 @@
+import type { VisualSpec } from '../types/visualSpec'
+
 export type Language = 'hi' | 'en'
 export type Mode = 'universal' | 'voice'
 export type Topic = 'brackets_and_signs' | 'quadratics' | 'all'
@@ -1101,6 +1103,21 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   getCourseBugs: () => request<{ total: number; bugs: CourseBugItem[] }>('/api/course/bugs'),
+
+  // Visual Science Lab (CBSE Class 10, 086)
+  listScienceVisuals: (includeDrafts = true) =>
+    request<{ count: number; visuals: VisualSpec[] }>(
+      `/api/science-lab/visuals${includeDrafts ? '?include_drafts=true' : ''}`,
+    ),
+  explainScienceVisual: (visualId: string, question: string, lang: Language) =>
+    request<{ in_diagram: boolean; answer: string; matched_part_ids: string[] }>(
+      `/api/science-lab/visuals/${encodeURIComponent(visualId)}/explain`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, lang }),
+      },
+    ),
 }
 
 export interface CourseOutcomeItem {

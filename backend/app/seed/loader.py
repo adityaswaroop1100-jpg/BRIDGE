@@ -8,7 +8,10 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
+from app.engine.biology_visuals import BIOLOGY_STAR_VISUALS
 from app.engine.bugs import BUG_RULES
+from app.engine.chemistry_visuals import CHEMISTRY_STAR_VISUALS
+from app.engine.physics_visuals import PHYSICS_STAR_VISUALS
 from app.models import (
     Attempt,
     AuthCredential,
@@ -24,6 +27,7 @@ from app.models import (
     RetestResult,
     SchoolClass,
     Student,
+    VisualSpecRecord,
 )
 
 SEED_DIR = Path(__file__).resolve().parent
@@ -56,6 +60,58 @@ def load_lessons() -> list[dict[str, Any]]:
     return _read_json("lessons.json")
 
 
+def ensure_visual_specs_seeded(db: Session) -> None:
+    """Idempotently seed CBSE Class 10 VisualSpecs and remove the old V1 placeholder."""
+    changed = False
+    deleted_spec = db.query(VisualSpecRecord).filter(VisualSpecRecord.id == "v1-beam-balance-ref").delete()
+    deleted_src = (
+        db.query(ContentSource)
+        .filter(ContentSource.item_type == "visual", ContentSource.item_id == "v1-beam-balance-ref")
+        .delete()
+    )
+    if deleted_spec or deleted_src:
+        changed = True
+
+    for spec in [*CHEMISTRY_STAR_VISUALS, *BIOLOGY_STAR_VISUALS, *PHYSICS_STAR_VISUALS]:
+        existing = db.query(VisualSpecRecord).filter(VisualSpecRecord.id == spec.id).first()
+        if existing is None:
+            db.add(
+                VisualSpecRecord(
+                    id=spec.id,
+                    type=spec.type,
+                    chapter_code=spec.chapter_code,
+                    title_en=spec.title_en,
+                    title_hi=spec.title_hi,
+                    spec_json=spec.model_dump_json(),
+                    source=spec.source,
+                    licence=spec.licence,
+                    status=spec.status,
+                    reviewed_by=spec.reviewed_by,
+                    has_unit_tests=spec.has_unit_tests,
+                )
+            )
+            changed = True
+        src = (
+            db.query(ContentSource)
+            .filter(ContentSource.item_type == "visual", ContentSource.item_id == spec.id)
+            .first()
+        )
+        if src is None:
+            db.add(
+                ContentSource(
+                    item_type="visual",
+                    item_id=spec.id,
+                    source_name=spec.source,
+                    licence_status="pending_check",
+                    credit_text=f"Original BRIDGE VisualSpec ({spec.chapter_code}, needs science-teacher review)",
+                )
+            )
+            changed = True
+
+    if changed:
+        db.commit()
+
+
 def seed_db(db: Session, force_demo: bool | None = None) -> dict[str, int]:
     """Populate database with curriculum & (in dev/demo mode) demo/class data.
 
@@ -65,6 +121,7 @@ def seed_db(db: Session, force_demo: bool | None = None) -> dict[str, int]:
     include_demo = settings.demo_mode if force_demo is None else force_demo
 
     if db.query(Question).first() is not None:
+        ensure_visual_specs_seeded(db)
         return {
             "students": db.query(Student).filter(Student.role == "student", Student.deleted_at.is_(None)).count(),
             "questions": db.query(Question).count(),
@@ -203,6 +260,7 @@ def seed_db(db: Session, force_demo: bool | None = None) -> dict[str, int]:
                 )
 
     if not include_demo:
+        ensure_visual_specs_seeded(db)
         db.commit()
         return {
             "students": db.query(Student).filter(Student.role == "student", Student.deleted_at.is_(None)).count(),
@@ -431,6 +489,7 @@ def seed_db(db: Session, force_demo: bool | None = None) -> dict[str, int]:
                 )
             )
 
+    ensure_visual_specs_seeded(db)
     db.commit()
 
     return {
@@ -457,6 +516,7 @@ def reset_db(db: Session) -> dict[str, int]:
         Question,
         LessonRecord,
         BugDefinition,
+        VisualSpecRecord,
         ContentSource,
         Student,
     ):

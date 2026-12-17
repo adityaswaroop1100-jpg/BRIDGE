@@ -21,6 +21,7 @@ from app.routes.health import router as health_router
 from app.routes.learning import router as learning_router
 from app.routes.ops_cms import router as ops_cms_router
 from app.routes.privacy import router as privacy_router
+from app.routes.science_lab import router as science_lab_router
 from app.routes.sessions import router as sessions_router
 from app.routes.students import router as students_router
 from app.routes.support import router as support_router
@@ -77,6 +78,7 @@ app.include_router(teacher_router)
 app.include_router(database_router)
 app.include_router(sessions_router)
 app.include_router(course_router)
+app.include_router(science_lab_router)
 app.include_router(ops_cms_router)
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"

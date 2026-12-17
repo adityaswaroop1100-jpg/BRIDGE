@@ -182,6 +182,7 @@ export function StudentShell({
     { id: 'diagnostic', label: s.navPractice },
     { id: 'dna', label: s.navDna },
     { id: 'course', label: lang === 'hi' ? 'पाठ्यक्रम' : 'Course' },
+    { id: 'science', label: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab' },
   ]
 
   const mobileTabs: { id: PageId; label: string; icon: ReactNode }[] = [

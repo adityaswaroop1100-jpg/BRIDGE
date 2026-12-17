@@ -21,6 +21,7 @@ from app.db import get_db
 from app.engine.bugs import BUG_BY_ID, BUG_RULES
 from app.engine.pdf_notes import pdf_safe
 from app.engine.templates import ALL_TEMPLATES, TEMPLATE_BY_ID, generate_variant, list_templates_for_bug
+from app.engine.visual_spec import VisualSpec, validate_visual_spec
 from app.models import (
     Attempt,
     BugDefinition,
@@ -41,6 +42,7 @@ from app.models import (
     SchoolClass,
     UsageCount,
     User,
+    VisualSpecRecord,
     Worksheet,
 )
 
@@ -264,6 +266,7 @@ def list_cms_items(
 ):
     bugs = db.query(BugDefinition).order_by(BugDefinition.number.asc()).all()
     lessons = db.query(LessonRecord).all()
+    visuals = db.query(VisualSpecRecord).order_by(VisualSpecRecord.chapter_code.asc()).all()
     sources = {s.item_id: s.licence_status for s in db.query(ContentSource).all()}
     return {
         "bugs": [
@@ -282,6 +285,22 @@ def list_cms_items(
                 "licence_status": sources.get(l.id.rsplit("_", 1)[0], "pending_check"),
             }
             for l in lessons
+        ],
+        "visuals": [
+            {
+                "id": v.id,
+                "type": v.type,
+                "chapter_code": v.chapter_code,
+                "title_en": v.title_en,
+                "title_hi": v.title_hi,
+                "status": v.status,
+                "reviewed_by": v.reviewed_by,
+                "has_unit_tests": v.has_unit_tests,
+                "source": v.source,
+                "licence": v.licence,
+                "licence_status": sources.get(v.id, "pending_check"),
+            }
+            for v in visuals
         ],
         "templates_count": len(ALL_TEMPLATES),
     }
@@ -330,6 +349,24 @@ def cms_publish_item(
         row.reviewed_at = now
         if payload.target_status in ("reviewed", "live"):
             row.review_badge = f"REVIEWED BY {reviewer}"
+    elif payload.item_type == "visual":
+        row = db.query(VisualSpecRecord).filter(VisualSpecRecord.id == payload.item_id).first()
+        if not row:
+            raise HTTPException(status_code=404, detail="VisualSpec not found.")
+        spec = VisualSpec.model_validate_json(row.spec_json)
+        spec.status = payload.target_status  # type: ignore[assignment]
+        spec.reviewed_by = reviewer or row.reviewed_by
+        if src and src.licence_status == "approved" and spec.licence == "pending_check":
+            spec.licence = "approved_verified"
+        errs = validate_visual_spec(spec, target_status=payload.target_status)
+        if errs:
+            raise HTTPException(status_code=400, detail="; ".join(errs))
+        row.status = payload.target_status
+        row.reviewed_by = spec.reviewed_by
+        row.reviewed_at = now
+        row.licence = spec.licence
+        row.spec_json = spec.model_dump_json()
+        row.updated_at = now
     else:
         raise HTTPException(status_code=400, detail="Unsupported CMS item_type.")
 
