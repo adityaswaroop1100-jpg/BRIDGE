@@ -234,12 +234,18 @@ export function StudentShell({
                         type="button"
                         aria-current={active ? 'page' : undefined}
                         onClick={() => onNavigate(item.id)}
-                        className={`w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-3 transition ${
+                        className={`relative w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-3 transition cursor-pointer ${
                           active
-                            ? 'bg-white/15 backdrop-blur-md text-white border border-[#A7E86B]/55 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.24)]'
+                            ? 'bg-white/16 backdrop-blur-md text-white border border-[#A7E86B]/55 shadow-[0_10px_26px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.26)]'
                             : 'text-[#ECFDF5]/90 hover:bg-white/10 hover:text-white'
                         }`}
                       >
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-1.5 top-2.5 bottom-2.5 w-1 rounded-full bg-[#A7E86B] shadow-[0_0_8px_rgba(167,232,107,0.8)]"
+                          />
+                        )}
                         <span className={active ? 'text-[#A7E86B]' : 'text-[#A6C0B0]'}>{item.icon}</span>
                         <span>{item.label}</span>
                       </button>

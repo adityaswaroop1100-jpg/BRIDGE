@@ -78,8 +78,12 @@ export function HomeDashboardPage({
         {/* Hero Card: Analyze Your Solution */}
         <section
           aria-label={lang === 'hi' ? 'अपना हल जाँचें' : 'Analyze Your Solution'}
-          className="lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#13291E]/88 via-[#1A3728]/84 to-[#224634]/88 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 sm:p-8 shadow-[0_24px_56px_rgba(8,22,15,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+          className="relative overflow-hidden lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#11261B]/90 via-[#193627]/86 to-[#214634]/90 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 sm:p-8 shadow-[0_26px_60px_rgba(8,22,15,0.42),inset_0_1px_0_rgba(255,255,255,0.24)] border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#A7E86B]/15 blur-3xl"
+          />
           <div className="md:col-span-5 space-y-4">
             <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
               {lang === 'hi' ? 'अपना ' : 'Analyze Your '}
@@ -263,7 +267,7 @@ export function HomeDashboardPage({
               onClick={card.onClick}
               className="group bridge-glass bridge-glass-interactive p-4 rounded-[22px] text-left flex items-center gap-3.5 cursor-pointer"
             >
-              <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${card.tint}`}>
+              <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ring-1 ring-black/5 dark:ring-white/15 shadow-sm transition-transform group-hover:scale-105 ${card.tint}`}>
                 {card.icon}
               </span>
               <div className="min-w-0 flex-1">

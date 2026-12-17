@@ -48,9 +48,9 @@ export function BridgeButton({
     'min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-60 cursor-pointer'
   const styles: Record<typeof variant, string> = {
     primary:
-      'bg-gradient-to-r from-[#A7E86B] to-[#82CC4E] text-[#0D2016] font-extrabold shadow-[0_8px_22px_rgba(130,204,78,0.3)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0',
+      'bg-gradient-to-r from-[#B8F27C] via-[#A7E86B] to-[#7DC946] text-[#0D2016] font-extrabold shadow-[0_10px_26px_rgba(130,204,78,0.34),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0',
     secondary:
-      'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
+      'border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-[0_2px_10px_rgba(16,36,25,0.06),inset_0_1px_0_rgba(255,255,255,0.55)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)] hover:-translate-y-0.5',
     ghost:
       'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]',
     danger:
