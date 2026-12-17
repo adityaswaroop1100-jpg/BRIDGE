@@ -179,13 +179,9 @@ export function StudentShell({
 
   const desktopLinks: { id: PageId; label: string }[] = [
     { id: 'home', label: sh.todaySession },
-    { id: 'course', label: lang === 'hi' ? 'पाठ्यक्रम' : 'Course' },
-    { id: 'dna', label: s.navDna },
     { id: 'diagnostic', label: s.navPractice },
-    { id: 'study', label: s.navStudy },
-    { id: 'syllabus', label: s.navSyllabus },
-    { id: 'diagnosis', label: s.navDiagnosis },
-    { id: 'heatmap', label: s.navHeatmap },
+    { id: 'dna', label: s.navDna },
+    { id: 'course', label: lang === 'hi' ? 'पाठ्यक्रम' : 'Course' },
   ]
 
   const mobileTabs: { id: PageId; label: string; icon: ReactNode }[] = [
@@ -236,13 +232,6 @@ export function StudentShell({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hidden sm:inline-flex min-h-[44px] px-4 py-1.5 rounded-full bg-gradient-to-r from-[#FFC83D] to-[#F5A623] text-[#0B1033] text-xs font-extrabold items-center gap-1.5"
-            >
-              {sh.todaySession}
-            </button>
             <button
               type="button"
               aria-label={s.navVoice}

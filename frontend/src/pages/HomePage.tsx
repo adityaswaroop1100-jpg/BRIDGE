@@ -499,28 +499,7 @@ export function HomePage({
               onClick={onStartDiagnostic}
               className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-400 text-slate-950 font-bold text-sm"
             >
-              📷 {lang === 'hi' ? 'फ़ोटो अपलोड / पूर्ण हल' : 'Upload Photo / Full Solver'}
-            </button>
-            <button
-              type="button"
-              onClick={onOpenStudy}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 font-bold text-sm"
-            >
-              🎬 {lang === 'hi' ? 'कक्षा 8–10 पाठ और वीडियो' : 'Class 8–10 Study & Videos'}
-            </button>
-            <button
-              type="button"
-              onClick={onOpenSyllabus}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-400 text-indigo-950 font-bold text-sm"
-            >
-              📚 {lang === 'hi' ? 'CBSE व ICSE पाठ्यक्रम व PDF' : 'CBSE & ICSE Syllabus + PDFs'}
-            </button>
-            <button
-              type="button"
-              onClick={onOpenVoice}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-400 text-slate-950 font-bold text-sm"
-            >
-              🎙 {s.openVoiceMode}
+              📷 {lang === 'hi' ? 'फ़ोटो अपलोड / पूर्ण हल' : 'Snap Photo / Full Solver'}
             </button>
           </div>
 
@@ -595,77 +574,6 @@ export function HomePage({
               )}
             </div>
           )}
-        </form>
-      </section>
-
-      {/* Topic Practice + Classroom Connect */}
-      <section aria-labelledby="topics-heading" className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-slate-300 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="topics-heading" className="text-lg font-extrabold text-slate-950">
-            {s.chooseTopic}
-          </h2>
-          {!firebaseUser && (
-            <button
-              type="button"
-              onClick={onSignInGoogle}
-              className="text-xs font-bold text-indigo-800 hover:underline"
-            >
-              ☁️ {s.googleSignIn} (Sync Across Devices)
-            </button>
-          )}
-        </div>
-
-        <div className="grid sm:grid-cols-3 gap-3">
-          {(
-            [
-              { id: 'brackets_and_signs', title: s.topicBrackets, desc: 'FOIL, minus distribution, transposition, cancellation' },
-              { id: 'quadratics', title: s.topicQuadratics, desc: 'Roots, zero-product property, formula & square roots' },
-              { id: 'all', title: s.topicAll, desc: 'Full 15-rule NCERT/CBSE/ICSE Class 8–10 algebra drill' },
-            ] as const
-          ).map((item) => {
-            const active = topic === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  onChangeTopic(item.id)
-                  onStartDiagnostic()
-                }}
-                className={`p-4 rounded-xl border-2 text-left transition ${
-                  active
-                    ? 'bg-indigo-50 border-indigo-700 text-slate-950'
-                    : 'bg-slate-50 border-slate-300 hover:bg-slate-100 text-slate-900'
-                }`}
-              >
-                <p className="font-extrabold text-base">{item.title}</p>
-                <p className="text-xs text-slate-700 mt-1">{item.desc}</p>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Real Join Classroom Bar */}
-        <form onSubmit={handleJoinClass} className="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-3">
-          <label htmlFor="home-class-code" className="text-xs font-extrabold uppercase text-slate-700">
-            {lang === 'hi' ? 'शिक्षक की कक्षा से जुड़ें:' : 'Join Teacher Classroom:'}
-          </label>
-          <input
-            id="home-class-code"
-            type="text"
-            value={classCodeInput}
-            onChange={(e) => setClassCodeInput(e.target.value.toUpperCase())}
-            placeholder="e.g. BRDG9A"
-            className="min-h-[38px] px-3 py-1 rounded-lg border-2 border-slate-300 font-mono text-xs uppercase text-slate-950 bg-white w-36"
-          />
-          <button
-            type="submit"
-            disabled={!classCodeInput.trim()}
-            className="min-h-[38px] px-3.5 py-1 rounded-lg bg-slate-900 disabled:opacity-40 text-white text-xs font-bold"
-          >
-            {lang === 'hi' ? 'कक्षा जोड़ें' : 'Connect Class'}
-          </button>
-          {joinMsg && <span className="text-xs font-bold text-indigo-900">{joinMsg}</span>}
         </form>
       </section>
     </div>
