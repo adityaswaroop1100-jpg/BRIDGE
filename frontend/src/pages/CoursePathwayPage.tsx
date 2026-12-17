@@ -79,35 +79,35 @@ const UI = {
     retry: 'Retry',
   },
   hi: {
-    eyebrow: 'संरचित बीजगणित पाठ्यक्रम • कक्षा 8–10 (NEEDS REVIEW)',
-    title: 'BRIDGE संपूर्ण बीजगणित पाठ्यक्रम (NEEDS REVIEW)',
-    subtitle: '9 इकाइयाँ, 49 मुख्य कौशल + 4 मिश्रित दक्षता सेट, और 31 SymPy-सत्यापित त्रुटि नियम। (NEEDS REVIEW)',
+    eyebrow: 'संरचित बीजगणित पाठ्यक्रम • कक्षा 8–10',
+    title: 'BRIDGE संपूर्ण बीजगणित पाठ्यक्रम',
+    subtitle: '9 इकाइयाँ, 49 मुख्य कौशल + 4 मिश्रित दक्षता सेट, और 31 SymPy-सत्यापित त्रुटि नियम।',
     coreSkills: 'मुख्य कौशल',
     masterySets: 'दक्षता सेट',
     bugRules: 'SymPy त्रुटि नियम',
     mastered: 'पूर्ण कौशल',
     placementBtn: 'स्तर जाँच (Placement) लें',
-    placementTitle: 'त्वरित स्तर जाँच (6 प्रश्न) (NEEDS REVIEW)',
-    placementDesc: 'यह जाँचता है कि क्या इकाई 0 (आधारभूत गणित) स्वतः खोली जानी चाहिए। (NEEDS REVIEW)',
+    placementTitle: 'त्वरित स्तर जाँच (6 प्रश्न)',
+    placementDesc: 'यह जाँचता है कि क्या इकाई 0 (आधारभूत गणित) स्वतः खोली जानी चाहिए।',
     placementSubmit: 'स्तर जाँचें और सही कौशल चुनें',
     placementHide: 'स्तर जाँच छिपाएँ',
     showUnit0: 'इकाई 0 (आधारभूत) दिखाएँ',
     hideUnit0: 'इकाई 0 छिपाएँ',
-    unit0AutoNotice: 'आपके उत्तर के आधार पर इकाई 0 (आधारभूत गणित) खोली गई है। (NEEDS REVIEW)',
+    unit0AutoNotice: 'आपके उत्तर के आधार पर इकाई 0 (आधारभूत गणित) खोली गई है।',
     bugLibraryBtn: '31-त्रुटि पुस्तकालय देखें',
-    bugLibraryTitle: 'त्रुटि पुस्तकालय v2 (B1–B15 व N1–N16) (NEEDS REVIEW)',
-    cloHeading: 'पाठ्यक्रम लक्ष्य (CLO1–CLO8) (NEEDS REVIEW)',
+    bugLibraryTitle: 'त्रुटि पुस्तकालय v2 (B1–B15 व N1–N16)',
+    cloHeading: 'पाठ्यक्रम लक्ष्य (CLO1–CLO8)',
     unitsHeading: 'इकाइयाँ और कौशल',
-    termBridgeHeading: 'द्विभाषी शब्द सेतु (English ↔ हिन्दी) (NEEDS REVIEW)',
-    syllabusHeading: 'प्रस्तावित बोर्ड संरेखण (CBSE / ICSE) (NEEDS REVIEW)',
-    verifyTag: 'पाठ्यक्रम जाँचें (Verify)',
+    termBridgeHeading: 'द्विभाषी शब्द सेतु (English ↔ हिन्दी)',
+    syllabusHeading: 'बोर्ड संरेखण (CBSE / ICSE)',
+    verifyTag: 'पाठ्यक्रम जाँचें',
     statusNotStarted: 'शुरू नहीं',
     statusInProgress: 'अभ्यास जारी',
     statusMastered: 'पूर्ण',
     openSkill: 'पाठ खोलें →',
     backToCourse: '← पाठ्यक्रम पर लौटें',
     prereqs: 'पूर्व-आवश्यक कौशल:',
-    microLesson: '60–120 सेकंड सूक्ष्म-पाठ (NEEDS REVIEW)',
+    microLesson: '60–120 सेकंड सूक्ष्म-पाठ',
     workedEx: 'हल किया गया उदाहरण',
     fadedEx: 'अधूरा उदाहरण (अंतिम चरण लिखें)',
     practiceTitle: 'SymPy-सत्यापित अभ्यास (3 प्रश्न)',
@@ -117,8 +117,8 @@ const UI = {
     stepsPlaceholder: 'जैसे:\nx^2 + 8x + 16',
     checkBtn: 'SymPy से जाँचें',
     checking: 'जाँच हो रही है…',
-    correctMsg: 'सत्यापित! आपका हल बीजगणित के अनुसार सही है। (NEEDS REVIEW)',
-    notYetMsg: 'अभी नहीं — नीचे दी गई त्रुटि सुधारें और फिर प्रयास करें। (NEEDS REVIEW)',
+    correctMsg: 'सत्यापित! आपका हल बीजगणित के अनुसार सही है।',
+    notYetMsg: 'अभी नहीं — नीचे दी गई त्रुटि सुधारें और फिर प्रयास करें।',
     expectedLabel: 'अपेक्षित उत्तर:',
     reviewPrereq: 'पूर्व-आवश्यक कौशल का अभ्यास करें:',
     nextProblem: 'अगला प्रश्न →',
@@ -133,6 +133,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [showFoundations, setShowFoundations] = useState(false)
+  const [selectedUnitId, setSelectedUnitId] = useState<number | null>(null)
 
   // Placement diagnostic state
   const [showPlacement, setShowPlacement] = useState(false)
@@ -601,19 +602,23 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
   }
 
   // ---------------- MAIN COURSE PATHWAY OVERVIEW ----------------
+  const activeUnit =
+    pathway.units.find((u) => u.id === selectedUnitId) || pathway.units[0] || null
+
   return (
-    <div className="space-y-6 min-w-0">
-      <GlassCard className="p-5 sm:p-8 space-y-5">
+    <div className="space-y-5 min-w-0">
+      {/* 1. Clean Course Header & Progress */}
+      <GlassCard className="p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
+          <div className="space-y-1.5 max-w-2xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
-              <IconGraduation size={14} className="text-[var(--accent-amber)]" />
+              <IconGraduation size={14} className="text-[var(--accent-amber-text)]" />
               <span>{copy.eyebrow}</span>
             </span>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
               {copy.title}
             </h1>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)]">{copy.subtitle}</p>
+            <p className="text-sm text-[var(--text-secondary)]">{copy.subtitle}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -642,7 +647,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
         />
 
         {pathway.unit_0_unlocked && (
-          <div className="rounded-xl border border-amber-400/50 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-[var(--accent-amber)]">
+          <div className="rounded-xl border border-[var(--border-accent)] bg-[var(--surface-accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-violet-text)]">
             {copy.unit0AutoNotice}
           </div>
         )}
@@ -650,7 +655,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
 
       {/* Interactive Placement Diagnostic */}
       {showPlacement && (
-        <GlassCard className="p-5 sm:p-8 space-y-4">
+        <GlassCard className="p-5 sm:p-6 space-y-4">
           <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{copy.placementTitle}</h2>
           <p className="text-sm text-[var(--text-secondary)]">{copy.placementDesc}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -681,7 +686,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
                 <button
                   type="button"
                   onClick={() => void openSkill(placementResult.recommended_skill)}
-                  className="underline text-[var(--accent-amber)]"
+                  className="underline text-[var(--accent-amber-text)] cursor-pointer"
                 >
                   Start {placementResult.recommended_skill} →
                 </button>
@@ -691,40 +696,47 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
         </GlassCard>
       )}
 
-      {/* 8 Course-Level Outcomes */}
-      <GlassCard className="p-5 sm:p-8 space-y-3">
-        <h2 className="text-lg font-extrabold text-[var(--text-primary)] flex items-center gap-2">
-          <IconLayers size={18} />
-          <span>{copy.cloHeading}</span>
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {pathway.outcomes.map((clo) => (
-            <div key={clo.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 space-y-1">
-              <div className="text-xs font-extrabold text-[var(--accent-amber)]">{clo.id}</div>
-              <div className="text-sm font-bold text-[var(--text-primary)]">{clo.title}</div>
-              <p className="text-xs text-[var(--text-muted)]">{clo.description}</p>
-            </div>
-          ))}
+      {/* 2. Focused Unit-by-Unit Selector + Active Unit Skills */}
+      <GlassCard className="p-5 sm:p-6 space-y-5">
+        <div className="space-y-2">
+          <h2 className="text-lg font-extrabold text-[var(--text-primary)]">{copy.unitsHeading}</h2>
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label={copy.unitsHeading}>
+            {pathway.units.map((unit) => {
+              const isSelected = activeUnit?.id === unit.id
+              return (
+                <button
+                  key={unit.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedUnitId(unit.id)}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/70 font-extrabold shadow-sm'
+                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
+                  }`}
+                >
+                  {unit.title}
+                </button>
+              )
+            })}
+          </div>
         </div>
-      </GlassCard>
 
-      {/* Units 0-8 Skill Grid */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{copy.unitsHeading}</h2>
-        {pathway.units.map((unit) => (
-          <GlassCard key={unit.id} className="p-5 sm:p-8 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        {activeUnit && (
+          <div className="space-y-4 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
               <div>
-                <h3 className="text-lg font-extrabold text-[var(--text-primary)]">{unit.title}</h3>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{unit.summary}</p>
+                <h3 className="text-xl font-extrabold text-[var(--text-primary)]">{activeUnit.title}</h3>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{activeUnit.summary}</p>
               </div>
               <span className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
-                {unit.skills.length} {lang === 'hi' ? 'कौशल' : 'skills'}
+                {activeUnit.skills.length} {lang === 'hi' ? 'कौशल' : 'lessons'}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-              {unit.skills.map((sk) => {
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+              {activeUnit.skills.map((sk) => {
                 const statusLabel =
                   sk.status === 'mastered'
                     ? copy.statusMastered
@@ -744,18 +756,11 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
                     className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold text-[var(--text-primary)]">{sk.code}</span>
-                        <div className="flex items-center gap-1.5">
-                          {sk.verify_syllabus && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]">
-                              {copy.verifyTag}
-                            </span>
-                          )}
-                          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${statusTone}`}>
-                            {statusLabel}
-                          </span>
-                        </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-extrabold text-[var(--accent-amber-text)]">{sk.code}</span>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusTone}`}>
+                          {statusLabel}
+                        </span>
                       </div>
                       <h4 className="text-sm font-extrabold text-[var(--text-primary)]">{sk.title}</h4>
                       <p className="text-xs text-[var(--text-secondary)]">{sk.can_do}</p>
@@ -767,48 +772,68 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
                 )
               })}
             </div>
-          </GlassCard>
-        ))}
-      </div>
-
-      {/* Term Bridge + Provisional Syllabus Mapping */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <GlassCard className="p-5 sm:p-8 space-y-3">
-          <h2 className="text-lg font-extrabold text-[var(--text-primary)]">{copy.termBridgeHeading}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {Object.entries(pathway.term_bridge).map(([key, term]) => (
-              <div key={key} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 text-xs space-y-1">
-                <div className="font-extrabold text-[var(--text-primary)]">{term.en} ↔ {term.hi}</div>
-                <div className="font-mono text-[var(--accent-amber)]">{term.symbol}</div>
-                <p className="text-[var(--text-muted)]">{lang === 'hi' ? term.note_hi : term.note_en}</p>
-              </div>
-            ))}
           </div>
-        </GlassCard>
+        )}
+      </GlassCard>
 
-        <GlassCard className="p-5 sm:p-8 space-y-3">
-          <h2 className="text-lg font-extrabold text-[var(--text-primary)]">{copy.syllabusHeading}</h2>
-          <div className="space-y-2">
-            {pathway.syllabus_mapping.map((row) => (
-              <div
-                key={row.unit_id}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
-              >
-                <div>
-                  <span className="font-extrabold text-[var(--accent-amber)]">Unit {row.unit_id}</span>{' '}
-                  <span className="font-bold text-[var(--text-primary)]">({row.board} • Class {row.classes})</span>
-                  <div className="text-[var(--text-secondary)]">{row.topic}</div>
+      {/* 3. Collapsible Course Reference (Outcomes, Term Bridge & Syllabus) */}
+      <details className="bridge-glass rounded-[24px] p-5">
+        <summary className="cursor-pointer text-sm font-extrabold text-[var(--text-primary)] select-none">
+          {lang === 'hi'
+            ? 'पाठ्यक्रम संदर्भ: लक्ष्य, शब्द सेतु और बोर्ड संरेखण'
+            : 'Course Reference: Learning Outcomes, Bilingual Glossary & Board Alignment'}
+        </summary>
+        <div className="pt-5 space-y-5">
+          <div className="space-y-3">
+            <h2 className="text-base font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+              <IconLayers size={16} />
+              <span>{copy.cloHeading}</span>
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {pathway.outcomes.map((clo) => (
+                <div key={clo.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 space-y-1">
+                  <div className="text-xs font-extrabold text-[var(--accent-amber-text)]">{clo.id}</div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">{clo.title}</div>
+                  <p className="text-xs text-[var(--text-muted)]">{clo.description}</p>
                 </div>
-                {row.verify && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]">
-                    verify
-                  </span>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </GlassCard>
-      </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-2.5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)]">{copy.termBridgeHeading}</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {Object.entries(pathway.term_bridge).map(([key, term]) => (
+                  <div key={key} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 text-xs space-y-1">
+                    <div className="font-extrabold text-[var(--text-primary)]">{term.en} ↔ {term.hi}</div>
+                    <div className="font-mono text-[var(--accent-amber-text)]">{term.symbol}</div>
+                    <p className="text-[var(--text-muted)]">{lang === 'hi' ? term.note_hi : term.note_en}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)]">{copy.syllabusHeading}</h2>
+              <div className="space-y-2">
+                {pathway.syllabus_mapping.map((row) => (
+                  <div
+                    key={row.unit_id}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  >
+                    <div>
+                      <span className="font-extrabold text-[var(--accent-amber-text)]">Unit {row.unit_id}</span>{' '}
+                      <span className="font-bold text-[var(--text-primary)]">({row.board} • Class {row.classes})</span>
+                      <div className="text-[var(--text-secondary)]">{row.topic}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
 
       {/* 31-Bug Library Dialog */}
       <DialogOverlay

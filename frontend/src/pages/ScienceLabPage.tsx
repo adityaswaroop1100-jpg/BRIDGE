@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react'
 import { api, type Language } from '../api/client'
 import { ControlPanel } from '../components/science-lab/ControlPanel'
-import { DescriptionPanel } from '../components/science-lab/DescriptionPanel'
-import { PartsList } from '../components/science-lab/PartsList'
 import { QUICK_CHECKS } from '../components/science-lab/quickChecks'
 import { Stage } from '../components/science-lab/Stage'
 import { STEP_DEMO_PARAMS } from '../components/science-lab/stepDemoChoreography'
-import { StepPlayer } from '../components/science-lab/StepPlayer'
 import { TeachingGuideColumn } from '../components/science-lab/TeachingGuideColumn'
 import { StatePanel } from '../components/ui/FeedbackAndData'
 import { GlassCard } from '../components/ui/Primitives'
@@ -44,7 +41,7 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
   const [stepPlaying, setStepPlaying] = useState(false)
   const [liveDemo, setLiveDemo] = useState(false)
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
-  const [stepMode, setStepMode] = useState(() =>
+  const [stepMode] = useState(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false,
@@ -262,6 +259,12 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
                 setStepPlaying(false)
               }
             }}
+            onChangeStepIdx={(nextIdx) => {
+              setStepIdx(nextIdx)
+              setLiveDemo(false)
+              const demoState = STEP_DEMO_PARAMS[activeSpec.id]?.[nextIdx]
+              if (demoState) setParams((prev) => ({ ...prev, ...demoState }))
+            }}
             liveDemoActive={liveDemo}
             onToggleLiveDemo={() => {
               setStepPlaying(false)
@@ -277,27 +280,6 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
               const p = activeSpec.parts.find((item) => item.id === pid)
               if (p) onAnnounce(lang === 'hi' ? p.label_hi : p.label_en)
             }}
-          />
-
-          <StepPlayer
-            steps={activeSpec.steps}
-            currentIdx={stepIdx}
-            stepMode={stepMode}
-            lang={lang}
-            playing={stepPlaying}
-            onPlayingChange={(p) => {
-              if (p) setLiveDemo(false)
-              setStepPlaying(p)
-            }}
-            onChangeIdx={(nextIdx) => {
-              setStepIdx(nextIdx)
-              setLiveDemo(false)
-              const demoState = STEP_DEMO_PARAMS[activeSpec.id]?.[nextIdx]
-              if (demoState) {
-                setParams((prev) => ({ ...prev, ...demoState }))
-              }
-            }}
-            onToggleStepMode={() => setStepMode((s) => !s)}
           />
 
           <ControlPanel
@@ -346,32 +328,6 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
               )}
             </GlassCard>
           )}
-
-          <details className="bridge-glass rounded-[24px] p-4 sm:p-5">
-            <summary className="cursor-pointer text-sm font-extrabold text-[var(--text-primary)] select-none">
-              {lang === 'hi' ? 'आरेख के भाग देखें व प्रश्न पूछें' : 'Explore Diagram Parts & Ask a Question'}
-            </summary>
-            <div className="pt-4 space-y-5">
-              <PartsList
-                parts={activeSpec.parts}
-                selectedPartId={selectedPartId}
-                highlightedPartIds={highlightedPartIds}
-                lang={lang}
-                onSelectPart={(pid) => {
-                  setSelectedPartId(pid)
-                  const p = activeSpec.parts.find((item) => item.id === pid)
-                  if (p) onAnnounce(lang === 'hi' ? p.label_hi : p.label_en)
-                }}
-              />
-              <DescriptionPanel
-                spec={activeSpec}
-                selectedPartId={selectedPartId}
-                lang={lang}
-                onSelectPart={setSelectedPartId}
-                onAskQuestion={(q) => api.explainScienceVisual(activeSpec.id, q, lang)}
-              />
-            </div>
-          </details>
         </div>
 
         <div className="lg:col-span-5">
