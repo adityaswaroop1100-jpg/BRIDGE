@@ -303,23 +303,20 @@ export function LoginPage({
   return (
     <div
       id="top"
-      className={`min-h-screen flex flex-col relative overflow-x-hidden ${
-        isDark
-          ? 'bg-gradient-to-br from-[#070B28] via-[#0B1033] to-[#1A1F6B] text-white'
-          : 'bg-gradient-to-br from-[#F4F2FF] via-[#EEF2FF] to-white text-[#0B1033]'
-      }`}
+      data-theme={theme}
+      className="bridge-canvas min-h-screen flex flex-col relative overflow-x-hidden text-[var(--text-primary)]"
     >
-      {/* Soft blurred violet radial glows matching screenshot */}
+      {/* Soft blurred emerald & mint ambient glows */}
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed -left-32 top-1/4 w-[420px] h-[420px] rounded-full blur-[110px] ${
-          isDark ? 'bg-[#6D4AFF]/28' : 'bg-[#6D4AFF]/15'
+          isDark ? 'bg-[#A7E86B]/14' : 'bg-[#A7E86B]/22'
         }`}
       />
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed -right-24 -bottom-24 w-[460px] h-[460px] rounded-full blur-[120px] ${
-          isDark ? 'bg-[#5B4BFF]/30' : 'bg-[#6366F1]/18'
+          isDark ? 'bg-[#2D6A4F]/28' : 'bg-[#2D6A4F]/16'
         }`}
       />
 
@@ -332,14 +329,10 @@ export function LoginPage({
       </a>
 
       {/* Top Navbar */}
-      <header
-        className={`relative z-20 border-b ${
-          isDark ? 'border-indigo-200/15' : 'border-indigo-900/15'
-        }`}
-      >
+      <header className="relative z-20 border-b border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-xl">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-[72px] flex items-center justify-between gap-3">
           {/* Logo */}
-          <a href="#top" className="flex items-center gap-2.5 shrink-0 font-extrabold text-xl tracking-tight">
+          <a href="#top" className="flex items-center gap-2.5 shrink-0 font-extrabold text-xl tracking-tight text-[var(--text-primary)]">
             <BridgeLogo size={30} />
             <span>BRIDGE</span>
           </a>
@@ -349,14 +342,14 @@ export function LoginPage({
             <a
               href="#top"
               onClick={() => setInfoDrawer('none')}
-              className={`py-2 hover:underline ${isDark ? 'text-[#E8ECFF] hover:text-white' : 'text-[#1E1B4B]'}`}
+              className="py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
             >
               {ui.navHome}
             </a>
             <a
               href="#features"
               onClick={() => setInfoDrawer('none')}
-              className={`py-2 hover:underline ${isDark ? 'text-[#E8ECFF] hover:text-white' : 'text-[#1E1B4B]'}`}
+              className="py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
             >
               {ui.navFeatures}
             </a>
@@ -364,7 +357,7 @@ export function LoginPage({
               type="button"
               onClick={() => setInfoDrawer((d) => (d === 'about' ? 'none' : 'about'))}
               aria-expanded={infoDrawer === 'about'}
-              className={`py-2 hover:underline ${isDark ? 'text-[#E8ECFF] hover:text-white' : 'text-[#1E1B4B]'}`}
+              className="py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
             >
               {ui.navAbout}
             </button>
@@ -372,7 +365,7 @@ export function LoginPage({
               type="button"
               onClick={() => setInfoDrawer((d) => (d === 'help' ? 'none' : 'help'))}
               aria-expanded={infoDrawer === 'help'}
-              className={`py-2 hover:underline ${isDark ? 'text-[#E8ECFF] hover:text-white' : 'text-[#1E1B4B]'}`}
+              className="py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
             >
               {ui.navHelp}
             </button>
@@ -469,32 +462,22 @@ export function LoginPage({
       >
         <div className="w-full grid lg:grid-cols-[minmax(0,1fr)_minmax(0,620px)] gap-8 xl:gap-14 items-center">
           {/* LEFT COLUMN: Hero + Features + Bottom SVG Illustration */}
-          <section className="space-y-5 lg:space-y-6 min-w-0">
+          <section className="bridge-glass p-6 sm:p-8 rounded-[28px] space-y-5 lg:space-y-6 min-w-0">
             {/* Pill Badge */}
-            <div
-              className={`inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border ${
-                isDark
-                  ? 'bg-[#141A54]/75 border-indigo-300/35 text-[#E8ECFF]'
-                  : 'bg-white/90 border-indigo-900/20 text-[#1E1B4B] shadow-xs'
-              }`}
-            >
+            <div className="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--accent-violet-text)]">
               {ui.badge}
             </div>
 
             {/* Two-Line Headline */}
-            <h1 className="text-[32px] sm:text-5xl xl:text-[62px] font-extrabold leading-[1.08] tracking-tight break-words">
+            <h1 className="text-[32px] sm:text-5xl xl:text-[56px] font-extrabold leading-[1.08] tracking-tight break-words text-[var(--text-primary)]">
               {ui.heroPre}
-              <span className={isDark ? 'text-[#FFC83D]' : 'text-[#B45309]'}>{ui.heroAccent}</span>
+              <span className="text-[var(--accent-amber-text)]">{ui.heroAccent}</span>
               <br />
               {ui.heroPost}
             </h1>
 
             {/* Subtitle */}
-            <p
-              className={`text-base sm:text-xl leading-relaxed max-w-xl ${
-                isDark ? 'text-[#D6DCFF]' : 'text-[#312E81]'
-              }`}
-            >
+            <p className="text-base sm:text-xl leading-relaxed max-w-xl text-[var(--text-secondary)]">
               {ui.heroSubtitle}
             </p>
 
@@ -504,21 +487,15 @@ export function LoginPage({
               className="grid grid-cols-3 sm:flex sm:items-start gap-2.5 sm:gap-5 pt-1"
             >
               <div className="flex-1 min-w-0 space-y-2">
-                <div
-                  className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center ${
-                    isDark
-                      ? 'border-indigo-300/35 bg-[#151C5B]/80 text-[#E8ECFF]'
-                      : 'border-indigo-900/20 bg-white text-indigo-900 shadow-xs'
-                  }`}
-                >
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--accent-violet-text)] flex items-center justify-center shadow-xs">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="11" cy="11" r="7" />
                     <path d="M21 21l-4.35-4.35" />
                     <path d="M11 8v3M11 14h.01" />
                   </svg>
                 </div>
-                <p className="text-xs sm:text-sm font-bold leading-snug">{ui.feat1Title}</p>
-                <p className={`hidden sm:block text-xs leading-snug ${isDark ? 'text-[#C8D0FA]' : 'text-slate-700'}`}>
+                <p className="text-xs sm:text-sm font-bold leading-snug text-[var(--text-primary)]">{ui.feat1Title}</p>
+                <p className="hidden sm:block text-xs leading-snug text-[var(--text-muted)]">
                   {ui.feat1Desc}
                 </p>
               </div>
@@ -655,18 +632,14 @@ export function LoginPage({
           <section
             id="login-form"
             aria-labelledby="auth-card-title"
-            className={`w-full max-w-[640px] mx-auto rounded-[28px] p-6 sm:p-10 xl:p-12 border backdrop-blur-xl relative ${
-              isDark
-                ? 'bg-[#141A4E]/75 border-[#93A8FF]/30 shadow-[0_24px_80px_rgba(6,8,35,0.68),inset_0_1px_0_rgba(199,210,254,0.35),inset_0_-1px_0_rgba(129,140,248,0.22)]'
-                : 'bg-white/90 border-indigo-900/20 shadow-[0_24px_60px_rgba(30,27,75,0.12)]'
-            }`}
+            className="bridge-glass w-full max-w-[640px] mx-auto rounded-[28px] p-6 sm:p-10 xl:p-12 relative"
           >
             {/* Card Header */}
             <div className="text-center space-y-1.5 mb-6">
-              <h2 id="auth-card-title" className="text-3xl sm:text-[38px] font-extrabold tracking-tight">
+              <h2 id="auth-card-title" className="text-3xl sm:text-[38px] font-extrabold tracking-tight text-[var(--text-primary)]">
                 {tab === 'student' ? ui.cardStudentTitle : ui.cardTeacherTitle}
               </h2>
-              <p className={`text-sm ${isDark ? 'text-[#C8D0FA]' : 'text-slate-700'}`}>
+              <p className="text-sm text-[var(--text-secondary)]">
                 {tab === 'student' ? ui.cardStudentSubtitle : ui.cardTeacherSubtitle}
               </p>
             </div>
@@ -675,11 +648,7 @@ export function LoginPage({
             <div
               role="tablist"
               aria-label="Sign-in role"
-              className={`grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl border mb-6 ${
-                isDark
-                  ? 'bg-[#0C113A]/75 border-indigo-300/25'
-                  : 'bg-indigo-50/90 border-indigo-900/15'
-              }`}
+              className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] mb-6"
             >
               <button
                 ref={studentTabRef}
@@ -691,12 +660,10 @@ export function LoginPage({
                 tabIndex={tab === 'student' ? 0 : -1}
                 onClick={() => switchRoleTab('student')}
                 onKeyDown={(e) => handleTabKeyDown(e, 'student')}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                   tab === 'student'
-                    ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white shadow-md'
-                    : isDark
-                      ? 'text-[#D6DCFF] hover:text-white'
-                      : 'text-slate-800 hover:text-indigo-950'
+                    ? 'bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-[#A7E86B] border border-[#A7E86B]/40 shadow-md'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -716,12 +683,10 @@ export function LoginPage({
                 tabIndex={tab === 'teacher' ? 0 : -1}
                 onClick={() => switchRoleTab('teacher')}
                 onKeyDown={(e) => handleTabKeyDown(e, 'teacher')}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                   tab === 'teacher'
-                    ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white shadow-md'
-                    : isDark
-                      ? 'text-[#D6DCFF] hover:text-white'
-                      : 'text-slate-800 hover:text-indigo-950'
+                    ? 'bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-[#A7E86B] border border-[#A7E86B]/40 shadow-md'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -1065,11 +1030,11 @@ export function LoginPage({
                       </button>
                     </div>
 
-                    {/* Full-Width Amber Gradient Sign In Button (56px tall, rounded-full) */}
+                    {/* Full-Width Mint-Lime Gradient Sign In Button (56px tall, rounded-full) */}
                     <button
                       type="submit"
                       disabled={busy}
-                      className="w-full h-[56px] rounded-full bg-gradient-to-r from-[#FFC83D] to-[#F5A623] hover:brightness-105 text-[#0B1033] font-extrabold text-base flex items-center justify-center gap-2 shadow-lg transition disabled:opacity-60"
+                      className="w-full h-[56px] rounded-full bg-gradient-to-r from-[#B8F27C] via-[#A7E86B] to-[#7DC946] hover:brightness-105 text-[#0D2016] font-extrabold text-base flex items-center justify-center gap-2 shadow-[0_10px_26px_rgba(130,204,78,0.34),inset_0_1px_0_rgba(255,255,255,0.65)] transition disabled:opacity-60 cursor-pointer"
                     >
                       {busy ? (
                         <>
