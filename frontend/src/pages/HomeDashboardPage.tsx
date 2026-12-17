@@ -78,7 +78,7 @@ export function HomeDashboardPage({
         {/* Hero Card: Analyze Your Solution */}
         <section
           aria-label={lang === 'hi' ? 'अपना हल जाँचें' : 'Analyze Your Solution'}
-          className="relative overflow-hidden lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#11261B]/90 via-[#193627]/86 to-[#214634]/90 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 sm:p-8 shadow-[0_26px_60px_rgba(8,22,15,0.42),inset_0_1px_0_rgba(255,255,255,0.24)] border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+          className="bridge-3d-stage bridge-3d-card relative overflow-hidden lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#11261B]/90 via-[#193627]/86 to-[#214634]/90 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 sm:p-8 border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
         >
           <div
             aria-hidden="true"
@@ -104,7 +104,7 @@ export function HomeDashboardPage({
           </div>
 
           {/* Center Notebook Illustration */}
-          <div className="md:col-span-4 flex justify-center" aria-hidden="true">
+          <div className="md:col-span-4 flex justify-center bridge-3d-float" aria-hidden="true">
             <svg viewBox="0 0 220 210" className="w-48 sm:w-52 h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]">
               <defs>
                 <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
@@ -265,7 +265,7 @@ export function HomeDashboardPage({
               key={card.title}
               type="button"
               onClick={card.onClick}
-              className="group bridge-glass bridge-glass-interactive p-4 rounded-[22px] text-left flex items-center gap-3.5 cursor-pointer"
+              className="group bridge-glass bridge-3d-card p-4 rounded-[22px] text-left flex items-center gap-3.5 cursor-pointer"
             >
               <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ring-1 ring-black/5 dark:ring-white/15 shadow-sm transition-transform group-hover:scale-105 ${card.tint}`}>
                 {card.icon}
@@ -344,7 +344,7 @@ export function HomeDashboardPage({
             </div>
 
             {/* Stacked Books Spot Illustration */}
-            <div className="sm:col-span-4 flex justify-center" aria-hidden="true">
+            <div className="sm:col-span-4 flex justify-center bridge-3d-float" aria-hidden="true">
               <svg viewBox="0 0 180 140" className="w-40 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.28)]">
                 <defs>
                   <linearGradient id="book1" x1="0" y1="0" x2="1" y2="0">
