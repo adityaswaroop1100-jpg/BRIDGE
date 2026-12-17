@@ -76,7 +76,7 @@
   --bg-glow-violet: rgba(130, 204, 78, 0.14);
   --bg-glow-indigo: rgba(45, 106, 79, 0.1);
 
-  --surface-glass: #FAF8F2;
+  --surface-glass: rgba(250, 248, 242, 0.88);
   --surface-glass-strong: rgba(250, 248, 242, 0.96);
   --surface-input: #F2EFE6;
   --surface-pill: #FFFFFF;
@@ -165,10 +165,15 @@
 
 .bridge-canvas {
   background:
-    radial-gradient(circle at 12% 18%, var(--bg-glow-violet) 0%, transparent 42%),
-    radial-gradient(circle at 88% 82%, var(--bg-glow-indigo) 0%, transparent 44%),
-    linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+    linear-gradient(135deg, rgba(11, 23, 17, 0.74) 0%, rgba(16, 33, 25, 0.66) 50%, rgba(24, 48, 36, 0.72) 100%),
+    url('/study-bg.jpg') center / cover fixed no-repeat;
   color: var(--text-primary);
+}
+
+[data-theme="light"].bridge-canvas {
+  background:
+    linear-gradient(135deg, rgba(246, 243, 235, 0.42) 0%, rgba(239, 242, 232, 0.36) 50%, rgba(230, 237, 226, 0.46) 100%),
+    url('/study-bg.jpg') center / cover fixed no-repeat;
 }
 
 .bridge-glass {
