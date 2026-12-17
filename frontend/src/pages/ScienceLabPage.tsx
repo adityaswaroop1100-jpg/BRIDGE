@@ -145,88 +145,96 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
     selectedChapter === 'ALL' ? visuals : visuals.filter((v) => v.chapter_code === selectedChapter)
   const highlightedPartIds = activeSpec.steps[stepIdx]?.highlight_part_ids ?? []
 
+  const currentFilteredIdx = filteredVisuals.findIndex((v) => v.id === activeSpec.id)
+
   return (
     <div className="space-y-5 min-w-0">
-      <GlassCard className="p-5 sm:p-6 space-y-4">
+      {/* 1. Clean 1-Row Topic Selector */}
+      <GlassCard className="p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-amber-text)]">
-              {lang === 'hi' ? 'CBSE कक्षा 10 विज्ञान • इंटरैक्टिव विज़ुअल लैब' : 'CBSE Class 10 Science • Interactive Visual Lab'}
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-amber-text)]">
+              {lang === 'hi' ? 'CBSE कक्षा 10 विज्ञान • विज़ुअल लैब' : 'CBSE Class 10 Science • Visual Lab'}
             </p>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
               {lang === 'hi' ? activeSpec.title_hi : activeSpec.title_en}
             </h1>
           </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={currentFilteredIdx <= 0}
+              onClick={() => currentFilteredIdx > 0 && handleSelectVisual(filteredVisuals[currentFilteredIdx - 1])}
+              className="min-h-[38px] px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)] disabled:opacity-40 cursor-pointer"
+            >
+              ← {lang === 'hi' ? 'पिछला' : 'Prev'}
+            </button>
+            <span className="text-xs font-bold text-[var(--text-muted)] px-1">
+              {currentFilteredIdx >= 0 ? `${currentFilteredIdx + 1} / ${filteredVisuals.length}` : ''}
+            </span>
+            <button
+              type="button"
+              disabled={currentFilteredIdx < 0 || currentFilteredIdx >= filteredVisuals.length - 1}
+              onClick={() =>
+                currentFilteredIdx >= 0 &&
+                currentFilteredIdx < filteredVisuals.length - 1 &&
+                handleSelectVisual(filteredVisuals[currentFilteredIdx + 1])
+              }
+              className="min-h-[38px] px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)] disabled:opacity-40 cursor-pointer"
+            >
+              {lang === 'hi' ? 'अगला' : 'Next'} →
+            </button>
+          </div>
         </div>
 
-        {chapters.length > 0 && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label={lang === 'hi' ? 'अध्याय फ़िल्टर' : 'Chapter filter'}>
-            {['ALL', ...chapters].map((ch) => {
-              const label = CHAPTER_LABELS[ch]?.[lang] ?? ch
-              return (
-                <button
-                  key={ch}
-                  type="button"
-                  onClick={() => {
-                    setSelectedChapter(ch)
-                    const list = ch === 'ALL' ? visuals : visuals.filter((v) => v.chapter_code === ch)
-                    if (list.length > 0 && !list.some((v) => v.id === activeSpec.id)) {
-                      handleSelectVisual(list[0])
-                    }
-                  }}
-                  className={`min-h-[36px] px-3 py-1 rounded-full text-xs font-bold border transition ${
-                    selectedChapter === ch
-                      ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-extrabold'
-                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
-                  }`}
-                >
-                  {label}
-                </button>
-              )
-            })}
-          </div>
-        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label className="block space-y-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              {lang === 'hi' ? '1. अध्याय चुनें' : '1. Choose Chapter'}
+            </span>
+            <select
+              aria-label={lang === 'hi' ? 'अध्याय चुनें' : 'Choose Chapter'}
+              value={selectedChapter}
+              onChange={(e) => {
+                const ch = e.target.value
+                setSelectedChapter(ch)
+                const list = ch === 'ALL' ? visuals : visuals.filter((v) => v.chapter_code === ch)
+                if (list.length > 0 && !list.some((v) => v.id === activeSpec.id)) {
+                  handleSelectVisual(list[0])
+                }
+              }}
+              className="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-[var(--border-input)] bg-[var(--surface-input)] text-sm font-bold text-[var(--text-primary)]"
+            >
+              {['ALL', ...chapters].map((ch) => (
+                <option key={ch} value={ch}>
+                  {CHAPTER_LABELS[ch]?.[lang] ?? ch}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        {filteredVisuals.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {filteredVisuals.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => handleSelectVisual(v)}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
-                  v.id === activeSpec.id
-                    ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/70 font-extrabold shadow-sm'
-                    : 'border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)]'
-                }`}
-              >
-                {lang === 'hi' ? v.title_hi : v.title_en}
-              </button>
-            ))}
-          </div>
-        )}
-      </GlassCard>
-
-      {/* Simple Student Summary ("How It Works") */}
-      <GlassCard className="p-4 sm:p-5 border-l-4 border-l-[#FFC83D] space-y-2">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-amber-text)]">
-          {lang === 'hi' ? 'सरल सारांश (यह कैसे काम करता है)' : 'Simple Summary — How It Works'}
-        </p>
-        <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
-          {lang === 'hi' ? activeSpec.long_desc_hi : activeSpec.long_desc_en}
-        </p>
-        {activeSpec.steps.length > 0 && (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-            {activeSpec.steps.map((st) => (
-              <li key={st.id} className="rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)] px-3 py-2">
-                <span className="font-extrabold text-[var(--text-primary)]">
-                  {lang === 'hi' ? st.title_hi : st.title_en}:{' '}
-                </span>
-                {lang === 'hi' ? st.narration_hi : st.narration_en}
-              </li>
-            ))}
-          </ul>
-        )}
+          <label className="block space-y-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              {lang === 'hi' ? '2. विषय चुनें' : '2. Choose Topic'}
+            </span>
+            <select
+              aria-label={lang === 'hi' ? 'विषय चुनें' : 'Choose Topic'}
+              value={activeSpec.id}
+              onChange={(e) => {
+                const found = filteredVisuals.find((v) => v.id === e.target.value)
+                if (found) handleSelectVisual(found)
+              }}
+              className="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-[var(--border-input)] bg-[var(--surface-input)] text-sm font-bold text-[var(--text-primary)]"
+            >
+              {filteredVisuals.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {lang === 'hi' ? v.title_hi : v.title_en}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </GlassCard>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -292,27 +300,13 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
             onToggleStepMode={() => setStepMode((s) => !s)}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
-            <ControlPanel
-              parameters={activeSpec.parameters}
-              values={params}
-              lang={lang}
-              onChange={(pid, val) => setParams((prev) => ({ ...prev, [pid]: val }))}
-              onReset={handleResetParams}
-            />
-
-            <PartsList
-              parts={activeSpec.parts}
-              selectedPartId={selectedPartId}
-              highlightedPartIds={highlightedPartIds}
-              lang={lang}
-              onSelectPart={(pid) => {
-                setSelectedPartId(pid)
-                const p = activeSpec.parts.find((item) => item.id === pid)
-                if (p) onAnnounce(lang === 'hi' ? p.label_hi : p.label_en)
-              }}
-            />
-          </div>
+          <ControlPanel
+            parameters={activeSpec.parameters}
+            values={params}
+            lang={lang}
+            onChange={(pid, val) => setParams((prev) => ({ ...prev, [pid]: val }))}
+            onReset={handleResetParams}
+          />
 
           {QUICK_CHECKS[activeSpec.id] && (
             <GlassCard className="p-4 sm:p-5 space-y-3">
@@ -331,7 +325,7 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
                       key={opt}
                       type="button"
                       onClick={() => setQuizChoice(idx)}
-                      className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                      className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
                         isPicked
                           ? isRight
                             ? 'bg-[#047857] text-white border-[#047857]'
@@ -353,13 +347,31 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
             </GlassCard>
           )}
 
-          <DescriptionPanel
-            spec={activeSpec}
-            selectedPartId={selectedPartId}
-            lang={lang}
-            onSelectPart={setSelectedPartId}
-            onAskQuestion={(q) => api.explainScienceVisual(activeSpec.id, q, lang)}
-          />
+          <details className="bridge-glass rounded-[24px] p-4 sm:p-5">
+            <summary className="cursor-pointer text-sm font-extrabold text-[var(--text-primary)] select-none">
+              {lang === 'hi' ? 'आरेख के भाग देखें व प्रश्न पूछें' : 'Explore Diagram Parts & Ask a Question'}
+            </summary>
+            <div className="pt-4 space-y-5">
+              <PartsList
+                parts={activeSpec.parts}
+                selectedPartId={selectedPartId}
+                highlightedPartIds={highlightedPartIds}
+                lang={lang}
+                onSelectPart={(pid) => {
+                  setSelectedPartId(pid)
+                  const p = activeSpec.parts.find((item) => item.id === pid)
+                  if (p) onAnnounce(lang === 'hi' ? p.label_hi : p.label_en)
+                }}
+              />
+              <DescriptionPanel
+                spec={activeSpec}
+                selectedPartId={selectedPartId}
+                lang={lang}
+                onSelectPart={setSelectedPartId}
+                onAskQuestion={(q) => api.explainScienceVisual(activeSpec.id, q, lang)}
+              />
+            </div>
+          </details>
         </div>
 
         <div className="lg:col-span-5">
