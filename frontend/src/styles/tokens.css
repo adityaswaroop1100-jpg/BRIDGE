@@ -8,22 +8,22 @@
   --bg-glow-violet: rgba(110, 196, 104, 0.16);
   --bg-glow-indigo: rgba(52, 168, 120, 0.14);
 
-  --surface-glass: rgba(14, 30, 22, 0.64);
-  --surface-glass-strong: rgba(10, 23, 17, 0.78);
-  --surface-input: rgba(9, 20, 15, 0.66);
-  --surface-pill: rgba(22, 46, 34, 0.68);
-  --surface-subtle: rgba(19, 40, 30, 0.52);
+  --surface-glass: rgba(12, 27, 19, 0.76);
+  --surface-glass-strong: rgba(10, 23, 17, 0.86);
+  --surface-input: rgba(9, 21, 15, 0.82);
+  --surface-pill: rgba(20, 43, 31, 0.82);
+  --surface-subtle: rgba(19, 40, 30, 0.64);
   --surface-forest: #12261C;
   --surface-forest-end: #1E3B2C;
 
-  --border-glass: rgba(182, 238, 134, 0.28);
-  --border-subtle: rgba(212, 228, 216, 0.16);
-  --border-input: rgba(163, 230, 109, 0.36);
+  --border-glass: rgba(182, 238, 134, 0.30);
+  --border-subtle: rgba(212, 228, 216, 0.18);
+  --border-input: rgba(163, 230, 109, 0.40);
 
-  --text-primary: #F6F8F4;
-  --text-secondary: #D4E4D8;
-  --text-muted: #B8CEBF;
-  --text-placeholder: #A6C0B0;
+  --text-primary: #F8FAF6;
+  --text-secondary: #E2EFE5;
+  --text-muted: #C6DACD;
+  --text-placeholder: #B2CBB9;
   --text-on-amber: #0D2016;
 
   --accent-amber-from: #A7E86B;
@@ -76,22 +76,22 @@
   --bg-glow-violet: rgba(130, 204, 78, 0.14);
   --bg-glow-indigo: rgba(45, 106, 79, 0.1);
 
-  --surface-glass: rgba(252, 250, 245, 0.68);
-  --surface-glass-strong: rgba(252, 250, 245, 0.84);
-  --surface-input: rgba(246, 243, 234, 0.74);
-  --surface-pill: rgba(255, 255, 255, 0.78);
-  --surface-subtle: rgba(233, 239, 227, 0.62);
+  --surface-glass: rgba(252, 250, 246, 0.80);
+  --surface-glass-strong: rgba(252, 250, 246, 0.90);
+  --surface-input: rgba(246, 244, 237, 0.86);
+  --surface-pill: rgba(255, 255, 255, 0.86);
+  --surface-subtle: rgba(233, 239, 227, 0.74);
   --surface-forest: #172E22;
   --surface-forest-end: #224332;
 
-  --border-glass: rgba(255, 255, 255, 0.72);
-  --border-subtle: rgba(23, 46, 34, 0.12);
-  --border-input: #8A9A8E;
+  --border-glass: rgba(255, 255, 255, 0.78);
+  --border-subtle: rgba(23, 46, 34, 0.14);
+  --border-input: #748779;
 
-  --text-primary: #13241B;
-  --text-secondary: #264032;
-  --text-muted: #42594C;
-  --text-placeholder: #566B5F;
+  --text-primary: #0F1F16;
+  --text-secondary: #1D3528;
+  --text-muted: #344C3E;
+  --text-placeholder: #4C6355;
   --text-on-amber: #0D2016;
 
   --accent-amber-from: #A7E86B;
@@ -145,8 +145,8 @@
   --text-h1: 2.5rem;
   --text-h2: 1.75rem;
   --text-h3: 1.375rem;
-  --text-body: 1rem;
-  --text-small: 0.875rem;
+  --text-body: 1.03125rem;
+  --text-small: 0.9375rem;
 
   --radius-card: 28px;
   --radius-control: 14px;
