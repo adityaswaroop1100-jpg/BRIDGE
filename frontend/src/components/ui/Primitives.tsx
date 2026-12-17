@@ -424,7 +424,7 @@ export function StatTile({
   icon?: ReactNode
 }) {
   return (
-    <div className="p-4 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] space-y-1">
+    <div className="p-4 rounded-[20px] border border-[var(--border-glass)] bg-[var(--surface-subtle)] backdrop-blur-md shadow-[0_6px_18px_rgba(16,36,25,0.06),inset_0_1px_0_rgba(255,255,255,0.25)] hover:border-[var(--border-accent)] transition space-y-1">
       <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)]">
         <span>{label}</span>
         {icon || <IconSearchAlert size={16} />}
@@ -449,10 +449,10 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={label}
-        className="w-full h-3 rounded-full bg-[var(--surface-input)] border border-[var(--border-subtle)] overflow-hidden"
+        className="w-full h-3 rounded-full bg-[var(--surface-input)] border border-[var(--border-glass)] overflow-hidden shadow-inner"
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#FFC83D] to-[#F5A623]"
+          className="h-full rounded-full bg-gradient-to-r from-[#2D6A4F] via-[#82CC4E] to-[#A7E86B] shadow-[0_0_12px_rgba(167,232,107,0.45)] transition-all duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -468,18 +468,25 @@ export function ProgressRing({ value, label }: { value: number; label: string })
   return (
     <div className="inline-flex items-center gap-3">
       <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label={`${label}: ${pct}%`}>
+        <defs>
+          <linearGradient id="bridgeRingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#A7E86B" />
+            <stop offset="100%" stopColor="#2D6A4F" />
+          </linearGradient>
+        </defs>
         <circle cx="42" cy="42" r={r} fill="none" stroke="var(--border-subtle)" strokeWidth="7" />
         <circle
           cx="42"
           cy="42"
           r={r}
           fill="none"
-          stroke="#FFC83D"
+          stroke="url(#bridgeRingGrad)"
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={offset}
           transform="rotate(-90 42 42)"
+          className="transition-all duration-500"
         />
         <text x="42" y="47" textAnchor="middle" fill="var(--text-primary)" fontSize="15" fontWeight="800">
           {pct}%

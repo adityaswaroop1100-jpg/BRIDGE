@@ -53,7 +53,9 @@ export function HomeDashboardPage({
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
             {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
-            <span className="text-[var(--accent-amber-text)]">{studentName.split(' ')[0]}</span>
+            <span className="bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] dark:from-[#A7E86B] dark:to-[#4ADE80] bg-clip-text text-transparent">
+              {studentName.split(' ')[0]}
+            </span>
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
             {lang === 'hi'
