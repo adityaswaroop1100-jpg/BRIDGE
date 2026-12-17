@@ -424,7 +424,7 @@ export function KnowledgeDnaPage({
             {dna.cards.map((card) => (
               <li
                 key={card.id}
-                className="p-5 rounded-2xl bg-white border-2 border-slate-300 flex flex-col justify-between space-y-3"
+                className="bridge-glass bridge-3d-card p-5 rounded-2xl flex flex-col justify-between space-y-3"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">

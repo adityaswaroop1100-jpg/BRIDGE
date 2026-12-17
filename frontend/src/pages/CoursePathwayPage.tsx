@@ -753,7 +753,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
                 return (
                   <div
                     key={sk.code}
-                    className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 flex flex-col justify-between gap-3"
+                    className="bridge-3d-card rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">

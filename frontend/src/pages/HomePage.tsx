@@ -236,19 +236,19 @@ export function HomePage({
       {/* Live Student Quick Stats */}
       {summary && (
         <section aria-label="Study summary" className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          <div className="bridge-glass p-4 rounded-2xl">
+          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl">
             <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'हल किए गए प्रश्न' : 'Checks Done'}
             </p>
             <p className="text-2xl font-extrabold text-[var(--text-primary)] mt-1">{summary.total_attempts}</p>
           </div>
-          <div className="bridge-glass p-4 rounded-2xl">
+          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl">
             <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'सटीकता' : 'Accuracy'}
             </p>
             <p className="text-2xl font-extrabold text-[var(--accent-amber-text)] mt-1">{summary.accuracy_pct}%</p>
           </div>
-          <div className="bridge-glass p-4 rounded-2xl">
+          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl">
             <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'कक्षा जुड़ाव' : 'Classrooms'}
             </p>
@@ -258,7 +258,7 @@ export function HomePage({
                 : lang === 'hi' ? 'व्यक्तिगत मोड' : 'Personal Study'}
             </p>
           </div>
-          <div className="bridge-glass p-4 rounded-2xl flex flex-col justify-between">
+          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl flex flex-col justify-between">
             <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
               {lang === 'hi' ? 'बैकअप स्थिति' : 'Sync Status'}
             </p>

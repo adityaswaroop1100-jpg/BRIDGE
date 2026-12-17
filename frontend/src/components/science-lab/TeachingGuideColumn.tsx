@@ -62,7 +62,7 @@ export function TeachingGuideColumn({
                   type="button"
                   onClick={() => onSelectStep(idx)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`w-full text-left rounded-xl border p-3 transition cursor-pointer space-y-1 ${
+                  className={`bridge-3d-card w-full text-left rounded-xl border p-3 cursor-pointer space-y-1 ${
                     isActive
                       ? 'bg-[var(--surface-accent)] border-[var(--border-accent)]'
                       : 'bg-[var(--surface-input)] border-[var(--border-glass)] hover:border-[var(--border-accent)]'
