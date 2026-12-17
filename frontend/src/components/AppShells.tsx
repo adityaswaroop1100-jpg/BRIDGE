@@ -41,7 +41,7 @@ function ThemeAndLangControls({
         type="button"
         data-testid="shell-lang-toggle"
         onClick={onToggleLang}
-        className="min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]"
+        className="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-[0_2px_8px_rgba(16,36,25,0.06),inset_0_1px_0_rgba(255,255,255,0.65)] hover:-translate-y-0.5 hover:border-[var(--border-accent)] transition cursor-pointer"
       >
         {s.langToggle}
       </button>
@@ -51,20 +51,20 @@ function ThemeAndLangControls({
         onClick={onToggleTheme}
         aria-label={isDark ? s.loginUi.themeToLight : s.loginUi.themeToDark}
         aria-pressed={!isDark}
-        className="h-[44px] px-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] flex items-center gap-1"
+        className="h-[40px] px-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md shadow-[0_2px_8px_rgba(16,36,25,0.06),inset_0_1px_0_rgba(255,255,255,0.65)] flex items-center gap-1 hover:border-[var(--border-accent)] transition cursor-pointer"
       >
         <span
           aria-hidden="true"
-          className={`w-7 h-7 rounded-full flex items-center justify-center ${
-            !isDark ? 'bg-[#FFC83D] text-[#0B1033]' : 'text-[#FFC83D]/80'
+          className={`w-7 h-7 rounded-full flex items-center justify-center transition ${
+            !isDark ? 'bg-gradient-to-br from-[#FCD34D] to-[#F59E0B] text-[#0D2016] shadow-sm' : 'text-[#FCD34D]/80'
           }`}
         >
           <IconSun size={15} />
         </span>
         <span
           aria-hidden="true"
-          className={`w-7 h-7 rounded-full flex items-center justify-center ${
-            isDark ? 'bg-[#363E8A] text-white' : 'text-slate-600'
+          className={`w-7 h-7 rounded-full flex items-center justify-center transition ${
+            isDark ? 'bg-gradient-to-br from-[#2D6A4F] to-[#1B4332] text-[#A7E86B] shadow-sm' : 'text-slate-600'
           }`}
         >
           <IconMoon size={14} />
@@ -283,8 +283,8 @@ export function StudentShell({
 
         {/* Main Content Column */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-20 border-b border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-2xl backdrop-saturate-150 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <header className="sticky top-0 z-20 px-4 sm:px-8 pt-3 pb-1">
+            <div className="max-w-[1280px] mx-auto rounded-2xl border border-[var(--border-glass)] bg-white/35 dark:bg-[#0D1E15]/50 backdrop-blur-2xl backdrop-saturate-180 shadow-[0_10px_30px_rgba(16,36,25,0.10),inset_0_1px_0_rgba(255,255,255,0.65)] px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -294,11 +294,15 @@ export function StudentShell({
                   <BridgeLogo size={24} />
                   <span>BRIDGE</span>
                 </button>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]">
-                  <span className="w-5 h-5 rounded-full bg-[#2D6A4F] text-white text-[11px] font-black inline-flex items-center justify-center">
+                <span className="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-[0_2px_8px_rgba(16,36,25,0.06),inset_0_1px_0_rgba(255,255,255,0.65)]">
+                  <span className="relative w-6 h-6 rounded-full bg-gradient-to-br from-[#2D6A4F] to-[#1B4332] text-white text-[11px] font-black inline-flex items-center justify-center shadow-sm">
                     {studentName.slice(0, 1).toUpperCase()}
+                    <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#4ADE80] ring-2 ring-white dark:ring-[#12261C]" />
                   </span>
                   <span>{studentName}</span>
+                </span>
+                <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[var(--surface-accent)] border border-[var(--border-accent)] text-[var(--accent-violet-text)] backdrop-blur-md">
+                  {lang === 'hi' ? 'कक्षा 8–10 • CBSE & ICSE' : 'Class 8–10 • CBSE & ICSE'}
                 </span>
               </div>
 
@@ -307,7 +311,7 @@ export function StudentShell({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-[var(--status-active-border)] bg-[var(--status-active-bg)] text-[var(--status-active-text)]"
+                  className="min-h-[40px] px-4 py-1.5 rounded-full text-xs font-extrabold border border-rose-400/45 bg-rose-500/12 hover:bg-rose-500/20 text-rose-800 dark:text-rose-200 backdrop-blur-md shadow-[0_2px_8px_rgba(190,18,60,0.08)] hover:-translate-y-0.5 transition cursor-pointer"
                 >
                   {s.signOut}
                 </button>
