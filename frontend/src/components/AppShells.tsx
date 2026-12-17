@@ -207,7 +207,7 @@ export function StudentShell({
         {/* Desktop Forest-Green Left Sidebar */}
         <aside
           aria-label="Student sidebar navigation"
-          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between bg-gradient-to-b from-[#0F2419]/84 via-[#142D20]/80 to-[#1B3A2B]/84 backdrop-blur-2xl backdrop-saturate-150 text-white border-r border-white/15 shadow-[8px_0_32px_rgba(0,0,0,0.22),inset_-1px_0_0_rgba(255,255,255,0.08)] p-5"
+          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between bg-gradient-to-b from-[#0C2016]/52 via-[#122B1E]/44 to-[#193A2A]/54 backdrop-blur-2xl backdrop-saturate-175 text-white border-r border-white/20 shadow-[12px_0_40px_rgba(0,0,0,0.24),inset_-1px_0_0_rgba(255,255,255,0.14)] p-5"
         >
           <div className="space-y-6">
             <button
@@ -236,8 +236,8 @@ export function StudentShell({
                         onClick={() => onNavigate(item.id)}
                         className={`w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-3 transition ${
                           active
-                            ? 'bg-gradient-to-r from-[#2D5A40] to-[#234833] text-white border border-[#A7E86B]/40 shadow-[0_8px_20px_rgba(0,0,0,0.22)]'
-                            : 'text-[#D4E4D8] hover:bg-white/10 hover:text-white'
+                            ? 'bg-white/15 backdrop-blur-md text-white border border-[#A7E86B]/55 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.24)]'
+                            : 'text-[#ECFDF5]/90 hover:bg-white/10 hover:text-white'
                         }`}
                       >
                         <span className={active ? 'text-[#A7E86B]' : 'text-[#A6C0B0]'}>{item.icon}</span>
@@ -251,7 +251,7 @@ export function StudentShell({
           </div>
 
           {/* Honest Bottom Status & Voice Card */}
-          <div className="rounded-2xl border border-white/20 bg-black/25 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] p-4 space-y-3">
+          <div className="rounded-2xl border border-white/20 bg-black/32 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-[#A7E86B]">
                 {isOnline
