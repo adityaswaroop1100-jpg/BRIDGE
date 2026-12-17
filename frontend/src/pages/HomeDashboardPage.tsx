@@ -49,16 +49,26 @@ export function HomeDashboardPage({
   return (
     <div className="space-y-6 min-w-0">
       {/* Greeting */}
-      <header className="space-y-1">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-          {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
-          <span className="text-[var(--accent-amber-text)]">{studentName.split(' ')[0]}</span>
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-muted)]">
-          {lang === 'hi'
-            ? 'आइए अपनी गलतियों को मजबूत अवधारणाओं में बदलें।'
-            : "Let's turn your mistakes into stronger concepts."}
-        </p>
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-xl px-6 py-4 shadow-[var(--shadow-card)]">
+        <div className="space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
+            <span className="text-[var(--accent-amber-text)]">{studentName.split(' ')[0]}</span>
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            {lang === 'hi'
+              ? 'आइए अपनी गलतियों को मजबूत अवधारणाओं में बदलें।'
+              : "Let's turn your mistakes into stronger concepts."}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2 text-xs font-bold">
+          <span className="px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)]">
+            {lang === 'hi' ? 'बीजगणित • 49 कौशल' : 'Algebra • 49 Skills'}
+          </span>
+          <span className="px-3 py-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--accent-violet-text)]">
+            {lang === 'hi' ? 'विज्ञान लैब • 34 दृश्य' : 'Science Lab • 34 Visuals'}
+          </span>
+        </div>
       </header>
 
       {/* Main Hero + Right Progress Rail */}
@@ -234,16 +244,16 @@ export function HomeDashboardPage({
               key={card.title}
               type="button"
               onClick={card.onClick}
-              className="bridge-glass p-4 rounded-[22px] text-left flex items-center gap-3.5 hover:-translate-y-0.5 transition cursor-pointer"
+              className="group bridge-glass p-4 rounded-[22px] text-left flex items-center gap-3.5 hover:-translate-y-0.5 hover:border-[var(--border-accent)] transition cursor-pointer"
             >
-              <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${card.tint}`}>
+              <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${card.tint}`}>
                 {card.icon}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-extrabold text-[var(--text-primary)] truncate">{card.title}</div>
                 <div className="text-xs text-[var(--text-muted)] line-clamp-1">{card.desc}</div>
               </div>
-              <span aria-hidden="true" className="text-[var(--text-muted)] font-bold">›</span>
+              <span aria-hidden="true" className="text-[var(--text-muted)] font-bold transition-transform group-hover:translate-x-1">›</span>
             </button>
           ))}
         </div>

@@ -175,8 +175,8 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
                   }}
                   className={`min-h-[36px] px-3 py-1 rounded-full text-xs font-bold border transition ${
                     selectedChapter === ch
-                      ? 'bg-[#FFC83D] text-[#0B1033] border-[#FFC83D]'
-                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)]'
+                      ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-extrabold'
+                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
                   }`}
                 >
                   {label}
