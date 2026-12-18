@@ -6,6 +6,7 @@ export type PageId =
   | 'home'
   | 'course'
   | 'science'
+  | 'pyq'
   | 'study'
   | 'syllabus'
   | 'diagnostic'

@@ -107,6 +107,9 @@ const CoursePathwayPage = lazy(() =>
 const ScienceLabPage = lazy(() =>
   import('./pages/ScienceLabPage').then((m) => ({ default: m.ScienceLabPage })),
 )
+const PreviousPapersPage = lazy(() =>
+  import('./pages/PreviousPapersPage').then((m) => ({ default: m.PreviousPapersPage })),
+)
 
 export default function App() {
   const [students, setStudents] = useState<Student[]>([])
@@ -230,6 +233,7 @@ export default function App() {
       home: 'Home',
       course: 'Algebra Course Pathway',
       science: 'Visual Science Lab',
+      pyq: 'CBSE Class 10 Previous Year Papers',
       study: 'Class 8–10 Study & Videos',
       syllabus: 'CBSE & ICSE Syllabus',
       diagnostic: 'Diagnostic',
@@ -622,6 +626,13 @@ export default function App() {
 
           {page === 'science' && (
             <ScienceLabPage
+              lang={lang}
+              onAnnounce={setLiveMessage}
+            />
+          )}
+
+          {page === 'pyq' && (
+            <PreviousPapersPage
               lang={lang}
               onAnnounce={setLiveMessage}
             />

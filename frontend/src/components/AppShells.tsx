@@ -182,6 +182,7 @@ export function StudentShell({
     { id: 'diagnostic', label: lang === 'hi' ? 'हल जाँचें' : 'Analyze Solution', icon: <IconSearchAlert size={18} /> },
     { id: 'course', label: lang === 'hi' ? 'मेरा पाठ्यक्रम' : 'My Learning', icon: <IconClock size={18} /> },
     { id: 'science', label: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab', icon: <IconLayers size={18} /> },
+    { id: 'pyq', label: lang === 'hi' ? 'पिछले प्रश्न-पत्र' : 'CBSE PYQs', icon: <IconCheckCircle size={18} /> },
     { id: 'dna', label: lang === 'hi' ? 'गलती प्रोफ़ाइल' : 'Mistake Profile', icon: <IconTrendUp size={18} /> },
     { id: 'privacy', label: sh.settings, icon: <IconUser size={18} /> },
   ]
