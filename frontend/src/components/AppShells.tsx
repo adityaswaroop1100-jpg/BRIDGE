@@ -205,18 +205,20 @@ export function StudentShell({
       </a>
 
       <div className="flex-1 flex min-h-0">
-        {/* Desktop Forest-Green Left Sidebar */}
+        {/* Desktop Floating 3D Frosted-Glass Sidebar */}
         <aside
           aria-label="Student sidebar navigation"
-          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between bg-gradient-to-b from-[#0C2016]/52 via-[#122B1E]/44 to-[#193A2A]/54 backdrop-blur-2xl backdrop-saturate-175 text-white border-r border-white/20 shadow-[12px_0_40px_rgba(0,0,0,0.24),inset_-1px_0_0_rgba(255,255,255,0.14)] p-5"
+          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between md:my-3 md:ml-3 md:rounded-[24px] bg-[#0A1A12]/28 bg-gradient-to-b from-white/[0.10] via-white/[0.03] to-black/[0.16] backdrop-blur-2xl backdrop-saturate-180 text-white border border-white/25 shadow-[0_24px_54px_-12px_rgba(0,0,0,0.45),inset_0_1.5px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.08)] p-4 lg:p-5"
         >
-          <div className="space-y-6">
+          <div className="space-y-5">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-3 text-left group"
+              className="w-full flex items-center gap-3 text-left group pb-4 border-b border-white/15 cursor-pointer"
             >
-              <BridgeLogo size={32} />
+              <span className="rounded-2xl shadow-[0_8px_18px_rgba(0,0,0,0.3)] transition-transform group-hover:scale-105">
+                <BridgeLogo size={36} />
+              </span>
               <div>
                 <div className="font-extrabold text-xl tracking-tight text-white">BRIDGE</div>
                 <div className="text-[11px] font-semibold text-[#A7E86B]">
@@ -235,19 +237,21 @@ export function StudentShell({
                         type="button"
                         aria-current={active ? 'page' : undefined}
                         onClick={() => onNavigate(item.id)}
-                        className={`relative w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-3 transition cursor-pointer ${
+                        className={`relative w-full min-h-[46px] px-3 py-2 rounded-2xl text-sm font-semibold flex items-center gap-3 transition duration-150 cursor-pointer ${
                           active
-                            ? 'bg-white/16 backdrop-blur-md text-white border border-[#A7E86B]/55 shadow-[0_10px_26px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.26)]'
-                            : 'text-[#ECFDF5]/90 hover:bg-white/10 hover:text-white'
+                            ? 'bg-white/[0.15] backdrop-blur-md text-white font-bold border border-[#A7E86B]/55 shadow-[0_10px_24px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.32)]'
+                            : 'text-[#ECFDF5]/90 hover:bg-white/[0.08] hover:text-white hover:translate-x-0.5'
                         }`}
                       >
-                        {active && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute left-1.5 top-2.5 bottom-2.5 w-1 rounded-full bg-[#A7E86B] shadow-[0_0_8px_rgba(167,232,107,0.8)]"
-                          />
-                        )}
-                        <span className={active ? 'text-[#A7E86B]' : 'text-[#A6C0B0]'}>{item.icon}</span>
+                        <span
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition ${
+                            active
+                              ? 'bg-gradient-to-br from-[#A7E86B] to-[#7DC946] text-[#0D2016] shadow-[0_4px_12px_rgba(167,232,107,0.38),inset_0_1px_0_rgba(255,255,255,0.6)]'
+                              : 'bg-white/[0.08] border border-white/10 text-[#C6DACD]'
+                          }`}
+                        >
+                          {item.icon}
+                        </span>
                         <span>{item.label}</span>
                       </button>
                     </li>
@@ -258,7 +262,7 @@ export function StudentShell({
           </div>
 
           {/* Honest Bottom Status & Voice Card */}
-          <div className="rounded-2xl border border-white/20 bg-black/32 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] p-4 space-y-3">
+          <div className="rounded-2xl border border-white/20 bg-black/22 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-[#A7E86B]">
                 {isOnline
