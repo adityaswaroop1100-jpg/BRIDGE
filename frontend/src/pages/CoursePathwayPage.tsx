@@ -22,7 +22,7 @@ import {
   IconGraduation,
   IconLayers,
 } from '../components/ui/Icons'
-import { BridgeButton, GlassCard, ProgressBar, StatTile } from '../components/ui/Primitives'
+import { BridgeButton, GlassCard, ProgressBar } from '../components/ui/Primitives'
 
 interface Props {
   studentId: string
@@ -32,90 +32,90 @@ interface Props {
 
 const UI = {
   en: {
-    eyebrow: 'Structured Algebra Pathway • Class 8–10',
-    title: 'BRIDGE Complete Algebra Course',
-    subtitle: '9 units, 49 core skills + 4 mixed mastery sets, and 31 SymPy-verified misconception rules.',
-    coreSkills: 'Core Skills',
-    masterySets: 'Mastery Sets',
-    bugRules: 'SymPy Bug Rules',
-    mastered: 'Mastered',
-    placementBtn: 'Take Placement Check',
-    placementTitle: 'Quick Placement Diagnostic (6 Questions)',
-    placementDesc: 'Checks whether Unit 0 Foundations (integers, fractions, BODMAS, substitution) should unlock automatically.',
-    placementSubmit: 'Check Placement & Route Me',
-    placementHide: 'Hide Placement',
-    showUnit0: 'Show Unit 0 Foundations',
-    hideUnit0: 'Hide Unit 0 Foundations',
-    unit0AutoNotice: 'Unit 0 Foundations unlocked based on your placement or prerequisite check.',
-    bugLibraryBtn: 'View 31-Bug Library',
-    bugLibraryTitle: 'Misconception Library v2 (B1–B15 & N1–N16)',
-    cloHeading: 'Course-Level Outcomes (CLO1–CLO8)',
-    unitsHeading: 'Units & Skills',
+    eyebrow: 'Class 8–10 • CBSE & ICSE Algebra',
+    title: 'Complete Algebra Course',
+    subtitle: '9 units, 49 guided lessons, 4 practice tests, and step-by-step mistake checking.',
+    coreSkills: 'Lessons',
+    masterySets: 'Practice Tests',
+    bugRules: 'Mistake Patterns',
+    mastered: 'Completed',
+    placementBtn: 'Quick Level Check',
+    placementTitle: 'Find Your Starting Level (6 Quick Questions)',
+    placementDesc: 'Answer 6 short questions to see which unit fits you best or if you should warm up with Unit 0 basics.',
+    placementSubmit: 'Find My Best Unit →',
+    placementHide: 'Close Level Check',
+    showUnit0: 'Basics Warm-Up (Unit 0)',
+    hideUnit0: 'Hide Basics Warm-Up',
+    unit0AutoNotice: 'Unit 0 Basics Warm-Up has been unlocked to strengthen your foundations first.',
+    bugLibraryBtn: 'Common Mistake Guide',
+    bugLibraryTitle: '31 Common Algebra Mistakes & How to Fix Them',
+    cloHeading: 'What You Will Master (Course Outcomes)',
+    unitsHeading: 'Choose a Unit',
     termBridgeHeading: 'Bilingual Term Bridge (English ↔ Hindi)',
-    syllabusHeading: 'Provisional Board Alignment (CBSE / ICSE)',
+    syllabusHeading: 'Board Alignment (CBSE / ICSE)',
     verifyTag: 'Verify syllabus',
     statusNotStarted: 'Not started',
     statusInProgress: 'In progress',
-    statusMastered: 'Mastered',
-    openSkill: 'Open Lesson →',
-    backToCourse: '← Back to Course Pathway',
-    prereqs: 'Prerequisites:',
-    microLesson: '60–120s Micro-Lesson',
+    statusMastered: 'Completed',
+    openSkill: 'Start Lesson →',
+    backToCourse: '← Back to All Units',
+    prereqs: 'Review first:',
+    microLesson: 'Quick Concept Lesson',
     workedEx: 'Worked Example',
-    fadedEx: 'Faded Example (Try the last step)',
-    practiceTitle: 'SymPy-Verified Practice (3 Problems)',
+    fadedEx: 'Try the Last Step',
+    practiceTitle: 'Guided Practice (3 Problems)',
     problemLabel: 'Problem',
     hintBtn: 'Show Next Hint',
-    stepsLabel: 'Write your steps or final answer (one step per line):',
+    stepsLabel: 'Write your working steps (one step per line):',
     stepsPlaceholder: 'e.g.\nx^2 + 8x + 16',
-    checkBtn: 'Check Steps with SymPy',
+    checkBtn: 'Check My Steps',
     checking: 'Checking…',
     correctMsg: 'Verified! Your working is algebraically sound.',
-    notYetMsg: 'Not yet — review the bug diagnosis below and try again.',
+    notYetMsg: 'Not yet — check the mistake explanation below and try again.',
     expectedLabel: 'Expected:',
-    reviewPrereq: 'Practise Prerequisite Skill:',
+    reviewPrereq: 'Review Prerequisite Lesson:',
     nextProblem: 'Next Problem →',
-    errorTitle: 'Could not load course pathway',
+    errorTitle: 'Could not load algebra course',
     retry: 'Retry',
   },
   hi: {
-    eyebrow: 'संरचित बीजगणित पाठ्यक्रम • कक्षा 8–10',
-    title: 'BRIDGE संपूर्ण बीजगणित पाठ्यक्रम',
-    subtitle: '9 इकाइयाँ, 49 मुख्य कौशल + 4 मिश्रित दक्षता सेट, और 31 SymPy-सत्यापित त्रुटि नियम।',
-    coreSkills: 'मुख्य कौशल',
-    masterySets: 'दक्षता सेट',
-    bugRules: 'SymPy त्रुटि नियम',
-    mastered: 'पूर्ण कौशल',
-    placementBtn: 'स्तर जाँच (Placement) लें',
-    placementTitle: 'त्वरित स्तर जाँच (6 प्रश्न)',
-    placementDesc: 'यह जाँचता है कि क्या इकाई 0 (आधारभूत गणित) स्वतः खोली जानी चाहिए।',
-    placementSubmit: 'स्तर जाँचें और सही कौशल चुनें',
-    placementHide: 'स्तर जाँच छिपाएँ',
-    showUnit0: 'इकाई 0 (आधारभूत) दिखाएँ',
+    eyebrow: 'कक्षा 8–10 • CBSE व ICSE बीजगणित',
+    title: 'संपूर्ण बीजगणित पाठ्यक्रम',
+    subtitle: '9 इकाइयाँ, 49 चरणबद्ध पाठ, 4 अभ्यास टेस्ट और सटीक गलती जाँच।',
+    coreSkills: 'पाठ',
+    masterySets: 'अभ्यास टेस्ट',
+    bugRules: 'गलती पैटर्न',
+    mastered: 'पूर्ण',
+    placementBtn: 'त्वरित स्तर जाँच',
+    placementTitle: 'अपना शुरुआती स्तर जानें (6 प्रश्न)',
+    placementDesc: '6 छोटे प्रश्न हल करें ताकि हम आपके लिए सही इकाई या बुनियादी अभ्यास (इकाई 0) चुन सकें।',
+    placementSubmit: 'मेरी सही इकाई चुनें →',
+    placementHide: 'स्तर जाँच बंद करें',
+    showUnit0: 'बुनियादी अभ्यास (इकाई 0)',
     hideUnit0: 'इकाई 0 छिपाएँ',
-    unit0AutoNotice: 'आपके उत्तर के आधार पर इकाई 0 (आधारभूत गणित) खोली गई है।',
-    bugLibraryBtn: '31-त्रुटि पुस्तकालय देखें',
-    bugLibraryTitle: 'त्रुटि पुस्तकालय v2 (B1–B15 व N1–N16)',
-    cloHeading: 'पाठ्यक्रम लक्ष्य (CLO1–CLO8)',
-    unitsHeading: 'इकाइयाँ और कौशल',
+    unit0AutoNotice: 'आपकी नींव मजबूत करने के लिए इकाई 0 (बुनियादी अभ्यास) खोली गई है।',
+    bugLibraryBtn: 'सामान्य गलतियाँ गाइड',
+    bugLibraryTitle: '31 सामान्य बीजगणित गलतियाँ और उन्हें सुधारने के तरीके',
+    cloHeading: 'पाठ्यक्रम के मुख्य लक्ष्य',
+    unitsHeading: 'इकाई चुनें',
     termBridgeHeading: 'द्विभाषी शब्द सेतु (English ↔ हिन्दी)',
     syllabusHeading: 'बोर्ड संरेखण (CBSE / ICSE)',
     verifyTag: 'पाठ्यक्रम जाँचें',
     statusNotStarted: 'शुरू नहीं',
-    statusInProgress: 'अभ्यास जारी',
+    statusInProgress: 'जारी है',
     statusMastered: 'पूर्ण',
-    openSkill: 'पाठ खोलें →',
-    backToCourse: '← पाठ्यक्रम पर लौटें',
-    prereqs: 'पूर्व-आवश्यक कौशल:',
-    microLesson: '60–120 सेकंड सूक्ष्म-पाठ',
+    openSkill: 'पाठ शुरू करें →',
+    backToCourse: '← सभी इकाइयों पर लौटें',
+    prereqs: 'पहले दोहराएँ:',
+    microLesson: 'संक्षिप्त अवधारणा पाठ',
     workedEx: 'हल किया गया उदाहरण',
-    fadedEx: 'अधूरा उदाहरण (अंतिम चरण लिखें)',
-    practiceTitle: 'SymPy-सत्यापित अभ्यास (3 प्रश्न)',
+    fadedEx: 'अंतिम चरण स्वयं लिखें',
+    practiceTitle: 'मार्गदर्शित अभ्यास (3 प्रश्न)',
     problemLabel: 'प्रश्न',
     hintBtn: 'अगला संकेत दिखाएँ',
-    stepsLabel: 'अपने चरण या अंतिम उत्तर लिखें (प्रति पंक्ति एक चरण):',
+    stepsLabel: 'अपने चरण लिखें (प्रति पंक्ति एक चरण):',
     stepsPlaceholder: 'जैसे:\nx^2 + 8x + 16',
-    checkBtn: 'SymPy से जाँचें',
+    checkBtn: 'मेरे चरण जाँचें',
     checking: 'जाँच हो रही है…',
     correctMsg: 'सत्यापित! आपका हल बीजगणित के अनुसार सही है।',
     notYetMsg: 'अभी नहीं — नीचे दी गई त्रुटि सुधारें और फिर प्रयास करें।',
@@ -607,47 +607,71 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
 
   return (
     <div className="space-y-5 min-w-0">
-      {/* 1. Clean Course Header & Progress */}
-      <GlassCard className="p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
-              <IconGraduation size={14} className="text-[var(--accent-amber-text)]" />
+      {/* 1. Compact Course Header & Inline Progress */}
+      <GlassCard className="p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">
+              <IconGraduation size={14} />
               <span>{copy.eyebrow}</span>
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
+            </p>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
               {copy.title}
             </h1>
-            <p className="text-sm text-[var(--text-secondary)]">{copy.subtitle}</p>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{copy.subtitle}</p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <BridgeButton onClick={() => setShowPlacement((v) => !v)}>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <BridgeButton onClick={() => setShowPlacement((v) => !v)} className="min-h-[40px] px-4 py-1.5 text-xs">
               {showPlacement ? copy.placementHide : copy.placementBtn}
             </BridgeButton>
-            <BridgeButton variant="secondary" onClick={() => setShowFoundations((v) => !v)}>
+            <BridgeButton
+              variant="secondary"
+              onClick={() => setShowFoundations((v) => !v)}
+              className="min-h-[40px] px-3.5 py-1.5 text-xs"
+            >
               {showFoundations || pathway.unit_0_unlocked ? copy.hideUnit0 : copy.showUnit0}
             </BridgeButton>
-            <BridgeButton variant="secondary" onClick={() => void handleOpenBugLibrary()}>
+            <BridgeButton
+              variant="secondary"
+              onClick={() => void handleOpenBugLibrary()}
+              className="min-h-[40px] px-3.5 py-1.5 text-xs"
+            >
               {copy.bugLibraryBtn}
             </BridgeButton>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <StatTile label={copy.coreSkills} value={pathway.core_skills_count} />
-          <StatTile label={copy.masterySets} value={pathway.mastery_sets_count} />
-          <StatTile label={copy.bugRules} value={pathway.total_bugs_count} />
-          <StatTile label={copy.mastered} value={pathway.mastered_count} />
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {[
+              { label: copy.coreSkills, val: pathway.core_skills_count },
+              { label: copy.masterySets, val: pathway.mastery_sets_count },
+              { label: copy.bugRules, val: pathway.total_bugs_count },
+              { label: copy.mastered, val: pathway.mastered_count },
+            ].map((m) => (
+              <span
+                key={m.label}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] font-semibold"
+              >
+                <strong className="text-[var(--text-primary)] tabular-nums font-extrabold">{m.val}</strong>
+                <span>{m.label}</span>
+              </span>
+            ))}
+          </div>
+
+          <div className="w-full md:w-64 shrink-0">
+            <ProgressBar
+              value={Math.round(
+                (pathway.mastered_count / Math.max(1, pathway.core_skills_count + pathway.mastery_sets_count)) * 100,
+              )}
+              label={lang === 'hi' ? 'पाठ्यक्रम प्रगति' : 'Course Progress'}
+            />
+          </div>
         </div>
 
-        <ProgressBar
-          value={Math.round((pathway.mastered_count / Math.max(1, pathway.core_skills_count + pathway.mastery_sets_count)) * 100)}
-          label={lang === 'hi' ? 'पाठ्यक्रम प्रगति' : 'Course Progress'}
-        />
-
         {pathway.unit_0_unlocked && (
-          <div className="rounded-xl border border-[var(--border-accent)] bg-[var(--surface-accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-violet-text)]">
+          <div className="rounded-xl border border-[var(--border-accent)] bg-[var(--surface-accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-violet-text)]">
             {copy.unit0AutoNotice}
           </div>
         )}
