@@ -79,9 +79,13 @@ def _call_gemini(system_prompt: str, user_payload: str) -> str | None:
         f"{settings.gemini_model}:generateContent?key={settings.gemini_api_key}"
     )
     body = {
-        "system_instruction": {"parts": [{"text": system_prompt}]},
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
-        "generationConfig": {"temperature": 0.35, "maxOutputTokens": 280},
+        "generationConfig": {
+            "temperature": 0.35,
+            "maxOutputTokens": 512,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }
     req = urllib.request.Request(
         url,
@@ -90,7 +94,8 @@ def _call_gemini(system_prompt: str, user_payload: str) -> str | None:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=settings.gemini_timeout_seconds) as resp:
+        timeout_sec = max(settings.gemini_timeout_seconds, 18.0)
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         candidates = data.get("candidates") or []
         parts = (candidates[0].get("content") or {}).get("parts") or [] if candidates else []
