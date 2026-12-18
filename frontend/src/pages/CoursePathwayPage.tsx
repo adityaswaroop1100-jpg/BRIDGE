@@ -23,11 +23,19 @@ import {
   IconLayers,
 } from '../components/ui/Icons'
 import { BridgeButton, GlassCard, ProgressBar } from '../components/ui/Primitives'
+import {
+  LEARNING_PROGRESS_EVENT,
+  loadLearningProgress,
+  setUnitCompleted,
+  toggleSkillCompleted,
+  type LearningProgressState,
+} from '../utils/learningProgress'
 
 interface Props {
   studentId: string
   lang: Language
   onAnnounce: (msg: string) => void
+  initialUnitId?: number | null
 }
 
 const UI = {
@@ -127,13 +135,33 @@ const UI = {
   },
 }
 
-export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
+export function CoursePathwayPage({ studentId, lang, onAnnounce, initialUnitId }: Props) {
   const copy = UI[lang]
   const [pathway, setPathway] = useState<CoursePathwayResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [showFoundations, setShowFoundations] = useState(false)
-  const [selectedUnitId, setSelectedUnitId] = useState<number | null>(null)
+  const [selectedUnitId, setSelectedUnitId] = useState<number | null>(initialUnitId ?? null)
+  const [progress, setProgress] = useState<LearningProgressState>(() =>
+    loadLearningProgress(studentId),
+  )
+
+  useEffect(() => {
+    if (initialUnitId != null) {
+      setSelectedUnitId(initialUnitId)
+    }
+  }, [initialUnitId])
+
+  useEffect(() => {
+    setProgress(loadLearningProgress(studentId))
+    const onSync = () => setProgress(loadLearningProgress(studentId))
+    window.addEventListener(LEARNING_PROGRESS_EVENT, onSync)
+    window.addEventListener('storage', onSync)
+    return () => {
+      window.removeEventListener(LEARNING_PROGRESS_EVENT, onSync)
+      window.removeEventListener('storage', onSync)
+    }
+  }, [studentId])
 
   // Placement diagnostic state
   const [showPlacement, setShowPlacement] = useState(false)
@@ -299,6 +327,46 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
             <span className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
               {activeSkill.code} • Unit {activeSkill.unit_id}
             </span>
+            {(() => {
+              const unitObj = pathway.units.find((u) => u.id === activeSkill.unit_id)
+              const unitCodes = unitObj ? unitObj.skills.map((s) => s.code) : []
+              const isDone = Boolean(progress.completedSkills[activeSkill.code])
+              return (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = toggleSkillCompleted(
+                      studentId,
+                      activeSkill.code,
+                      activeSkill.unit_id,
+                      unitCodes,
+                    )
+                    setProgress(next)
+                    onAnnounce(
+                      next.completedSkills[activeSkill.code]
+                        ? `${activeSkill.code} marked completed`
+                        : `${activeSkill.code} unmarked`,
+                    )
+                  }}
+                  className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+                    isDone
+                      ? 'bg-[#A7E86B] text-[#0A1F14] border-[#A7E86B] shadow-sm'
+                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-primary)] hover:border-[#A7E86B]/70'
+                  }`}
+                >
+                  <IconCheckCircle size={14} />
+                  <span>
+                    {isDone
+                      ? lang === 'hi'
+                        ? 'पूर्ण चिह्नित ✓'
+                        : 'Completed ✓'
+                      : lang === 'hi'
+                        ? 'पूर्ण चिह्नित करें'
+                        : 'Mark as Completed'}
+                  </span>
+                </button>
+              )
+            })()}
           </div>
         </div>
 
@@ -605,6 +673,50 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
   const activeUnit =
     pathway.units.find((u) => u.id === selectedUnitId) || pathway.units[0] || null
 
+  const isSkillDone = (code: string, status: string) =>
+    status === 'mastered' || Boolean(progress.completedSkills[code])
+
+  const totalSkillsInPathway = pathway.units.reduce((acc, u) => acc + u.skills.length, 0)
+  const totalCompletedSkills = pathway.units.reduce(
+    (acc, u) => acc + u.skills.filter((sk) => isSkillDone(sk.code, sk.status)).length,
+    0,
+  )
+  const completedUnitsCount = pathway.units.filter(
+    (u) => u.skills.length > 0 && u.skills.every((sk) => isSkillDone(sk.code, sk.status)),
+  ).length
+  const overallProgressPct = Math.round(
+    (totalCompletedSkills / Math.max(1, totalSkillsInPathway)) * 100,
+  )
+
+  const handleToggleSkill = (skillCode: string, unitId: number, unitSkillCodes: string[]) => {
+    const next = toggleSkillCompleted(studentId, skillCode, unitId, unitSkillCodes)
+    setProgress(next)
+    const nowDone = Boolean(next.completedSkills[skillCode])
+    onAnnounce(
+      nowDone
+        ? lang === 'hi'
+          ? `${skillCode} पूर्ण के रूप में चिह्नित`
+          : `${skillCode} marked as completed`
+        : lang === 'hi'
+          ? `${skillCode} अपूर्ण किया गया`
+          : `${skillCode} marked incomplete`,
+    )
+  }
+
+  const handleToggleUnit = (unitId: number, unitSkillCodes: string[], currentlyAllDone: boolean) => {
+    const next = setUnitCompleted(studentId, unitId, unitSkillCodes, !currentlyAllDone)
+    setProgress(next)
+    onAnnounce(
+      !currentlyAllDone
+        ? lang === 'hi'
+          ? `इकाई ${unitId} पूर्ण के रूप में चिह्नित`
+          : `Unit ${unitId} marked as completed`
+        : lang === 'hi'
+          ? `इकाई ${unitId} अपूर्ण की गई`
+          : `Unit ${unitId} unmarked`,
+    )
+  }
+
   return (
     <div className="space-y-5 min-w-0">
       {/* 1. Compact Course Header & Inline Progress */}
@@ -645,10 +757,10 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             {[
-              { label: copy.coreSkills, val: pathway.core_skills_count },
+              { label: copy.coreSkills, val: totalSkillsInPathway || pathway.core_skills_count },
               { label: copy.masterySets, val: pathway.mastery_sets_count },
-              { label: copy.bugRules, val: pathway.total_bugs_count },
-              { label: copy.mastered, val: pathway.mastered_count },
+              { label: lang === 'hi' ? 'पूर्ण इकाइयाँ' : 'Units Completed', val: `${completedUnitsCount}/${pathway.units.length}` },
+              { label: copy.mastered, val: totalCompletedSkills },
             ].map((m) => (
               <span
                 key={m.label}
@@ -662,9 +774,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
 
           <div className="w-full md:w-64 shrink-0">
             <ProgressBar
-              value={Math.round(
-                (pathway.mastered_count / Math.max(1, pathway.core_skills_count + pathway.mastery_sets_count)) * 100,
-              )}
+              value={overallProgressPct}
               label={lang === 'hi' ? 'पाठ्यक्रम प्रगति' : 'Course Progress'}
             />
           </div>
@@ -727,6 +837,8 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
           <div className="flex flex-wrap gap-2" role="tablist" aria-label={copy.unitsHeading}>
             {pathway.units.map((unit) => {
               const isSelected = activeUnit?.id === unit.id
+              const unitDoneCount = unit.skills.filter((sk) => isSkillDone(sk.code, sk.status)).length
+              const unitAllDone = unit.skills.length > 0 && unitDoneCount === unit.skills.length
               return (
                 <button
                   key={unit.id}
@@ -734,70 +846,140 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce }: Props) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedUnitId(unit.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/70 font-extrabold shadow-sm'
-                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
+                      : unitAllDone
+                        ? 'border-[#A7E86B]/45 bg-[#1B4332]/40 text-[#C8F59C] hover:border-[#A7E86B]'
+                        : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
                   }`}
                 >
-                  {unit.title}
+                  {unitAllDone && <span aria-hidden="true">✓</span>}
+                  <span>{unit.title}</span>
+                  {unitDoneCount > 0 && !unitAllDone && (
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#A7E86B]/20 text-[#A7E86B] tabular-nums">
+                      {unitDoneCount}/{unit.skills.length}
+                    </span>
+                  )}
                 </button>
               )
             })}
           </div>
         </div>
 
-        {activeUnit && (
+        {activeUnit && (() => {
+          const unitSkillCodes = activeUnit.skills.map((s) => s.code)
+          const unitDoneCount = activeUnit.skills.filter((sk) => isSkillDone(sk.code, sk.status)).length
+          const unitAllDone = activeUnit.skills.length > 0 && unitDoneCount === activeUnit.skills.length
+          return (
           <div className="space-y-4 pt-1">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
               <div>
                 <h3 className="text-xl font-extrabold text-[var(--text-primary)]">{activeUnit.title}</h3>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{activeUnit.summary}</p>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
-                {activeUnit.skills.length} {lang === 'hi' ? 'कौशल' : 'lessons'}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)] tabular-nums">
+                  {unitDoneCount}/{activeUnit.skills.length} {lang === 'hi' ? 'पूर्ण' : 'completed'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleToggleUnit(activeUnit.id, unitSkillCodes, unitAllDone)}
+                  className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+                    unitAllDone
+                      ? 'bg-[#A7E86B] text-[#0A1F14] border-[#A7E86B] shadow-sm'
+                      : 'border-[#A7E86B]/50 bg-[#1B4332]/60 text-[#A7E86B] hover:bg-[#1B4332]'
+                  }`}
+                >
+                  <IconCheckCircle size={14} />
+                  <span>
+                    {unitAllDone
+                      ? lang === 'hi'
+                        ? 'इकाई पूर्ण ✓'
+                        : 'Unit Completed ✓'
+                      : lang === 'hi'
+                        ? 'पूरी इकाई पूर्ण चिह्नित करें'
+                        : 'Mark Unit Completed'}
+                  </span>
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
               {activeUnit.skills.map((sk) => {
-                const statusLabel =
-                  sk.status === 'mastered'
-                    ? copy.statusMastered
-                    : sk.status === 'in_progress'
-                      ? copy.statusInProgress
-                      : copy.statusNotStarted
-                const statusTone =
-                  sk.status === 'mastered'
-                    ? 'border-[var(--status-repaired-border)] bg-[var(--status-repaired-bg)] text-[var(--status-repaired-text)]'
-                    : sk.status === 'in_progress'
-                      ? 'border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--surface-pill)] text-[var(--text-secondary)]'
+                const done = isSkillDone(sk.code, sk.status)
+                const statusLabel = done
+                  ? copy.statusMastered
+                  : sk.status === 'in_progress'
+                    ? copy.statusInProgress
+                    : copy.statusNotStarted
+                const statusTone = done
+                  ? 'border-[#A7E86B]/55 bg-[#1B4332]/70 text-[#A7E86B]'
+                  : sk.status === 'in_progress'
+                    ? 'border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--surface-pill)] text-[var(--text-secondary)]'
 
                 return (
                   <div
                     key={sk.code}
-                    className="bridge-3d-card rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 flex flex-col justify-between gap-3"
+                    className={`bridge-3d-card rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+                      done
+                        ? 'border-[#A7E86B]/45 bg-[#122E1E]/60'
+                        : 'border-[var(--border-glass)] bg-[var(--surface-input)]'
+                    }`}
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-extrabold text-[var(--accent-amber-text)]">{sk.code}</span>
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusTone}`}>
-                          {statusLabel}
+                          {done ? '✓ ' : ''}{statusLabel}
                         </span>
                       </div>
                       <h4 className="text-sm font-extrabold text-[var(--text-primary)]">{sk.title}</h4>
                       <p className="text-xs text-[var(--text-secondary)]">{sk.can_do}</p>
                     </div>
-                    <BridgeButton variant="secondary" className="w-full" onClick={() => void openSkill(sk.code)}>
-                      {copy.openSkill}
-                    </BridgeButton>
+                    <div className="flex items-center gap-2 pt-1">
+                      <BridgeButton variant="secondary" className="flex-1" onClick={() => void openSkill(sk.code)}>
+                        {copy.openSkill}
+                      </BridgeButton>
+                      <button
+                        type="button"
+                        aria-pressed={done}
+                        onClick={() => handleToggleSkill(sk.code, activeUnit.id, unitSkillCodes)}
+                        title={
+                          done
+                            ? lang === 'hi'
+                              ? 'अपूर्ण चिह्नित करें'
+                              : 'Unmark completed'
+                            : lang === 'hi'
+                              ? 'पूर्ण चिह्नित करें'
+                              : 'Mark as completed'
+                        }
+                        className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
+                          done
+                            ? 'bg-[#A7E86B] text-[#0A1F14] border-[#A7E86B] hover:bg-[#95dc58]'
+                            : 'border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[#A7E86B]/70 hover:text-[#A7E86B]'
+                        }`}
+                      >
+                        <IconCheckCircle size={14} />
+                        <span>
+                          {done
+                            ? lang === 'hi'
+                              ? 'पूर्ण'
+                              : 'Done'
+                            : lang === 'hi'
+                              ? 'पूर्ण करें'
+                              : 'Mark Done'}
+                        </span>
+                      </button>
+                    </div>
                   </div>
                 )
               })}
             </div>
           </div>
-        )}
+          )
+        })()}
       </GlassCard>
 
       {/* 3. Collapsible Course Reference (Outcomes, Term Bridge & Syllabus) */}

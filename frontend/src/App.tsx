@@ -140,6 +140,7 @@ export default function App() {
     setPageState(next)
   }
   const [activeBugId, setActiveBugId] = useState('square_of_sum')
+  const [selectedCourseUnitId, setSelectedCourseUnitId] = useState<number | null>(null)
   const [liveMessage, setLiveMessage] = useState('')
   useEffect(() => {
     if (!liveMessage) return
@@ -635,6 +636,11 @@ export default function App() {
                 setActiveBugId(bugId)
                 setPage('lesson')
               }}
+              onOpenLearningUnit={(unitId) => {
+                setSelectedCourseUnitId(unitId ?? null)
+                setPage('course')
+              }}
+              onOpenAnalyze={() => setPage('diagnostic')}
               onAnnounce={setLiveMessage}
               firebaseUser={firebaseUser}
               onPreferencesSaved={(prefs) => {
@@ -651,6 +657,7 @@ export default function App() {
               studentId={selectedStudentId}
               lang={lang}
               onAnnounce={setLiveMessage}
+              initialUnitId={selectedCourseUnitId}
             />
           )}
 
