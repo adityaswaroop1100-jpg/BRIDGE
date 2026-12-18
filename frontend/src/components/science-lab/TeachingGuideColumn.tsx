@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Language } from '../../api/client'
 import type { VisualSpec } from '../../types/visualSpec'
+import { GroundedAiTutorBox } from '../ui/GroundedAiTutorBox'
 import { GlassCard } from '../ui/Primitives'
 import { QUICK_CHECKS } from './quickChecks'
 import { TOPIC_STUDY_NOTES } from './topicStudyNotes'
@@ -192,6 +193,32 @@ export function TeachingGuideColumn({
                 </span>
               </button>
             )}
+
+            {/* Grounded AI Study Tutor (Gemini 2.5 Flash + VisualSpec) */}
+            <GroundedAiTutorBox
+              mode="science_visual"
+              lang={lang}
+              contextKey={spec.id}
+              titleEn="Ask AI Tutor About This Diagram"
+              titleHi="इस आरेख के बारे में AI ट्यूटर से पूछें"
+              suggestions={
+                isHi
+                  ? ['सरल भाषा में समझाएँ', 'मुख्य सूत्र क्या है?', 'बोर्ड परीक्षा में कौन-सी गलती से बचें?']
+                  : ['Explain simply', 'Key formula / rule?', 'Common board mistake?', 'Real-life example?']
+              }
+              context={{
+                title: isHi ? spec.title_hi : spec.title_en,
+                short_desc: isHi ? spec.short_desc_hi : spec.short_desc_en,
+                long_desc: isHi ? spec.long_desc_hi : spec.long_desc_en,
+                formula: note?.keyFormula ?? '',
+                common_mistake: note?.commonMistake ?? '',
+                real_life: note?.realLifeExample ?? '',
+                parts: spec.parts.map((p) => ({
+                  label: isHi ? p.label_hi : p.label_en,
+                  description: isHi ? p.description_hi : p.description_en,
+                })),
+              }}
+            />
           </div>
         )}
 

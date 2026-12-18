@@ -1118,6 +1118,24 @@ export const api = {
         body: JSON.stringify({ question, lang }),
       },
     ),
+
+  // Grounded Neuro-Symbolic AI Tutor (Gemini 2.5 Flash + deterministic offline fallback)
+  explainWithAi: (payload: {
+    mode: 'science_visual' | 'algebra_step'
+    question: string
+    lang: Language
+    context: Record<string, unknown>
+  }) =>
+    request<{
+      answer: string
+      engine: 'gemini-2.5-flash' | 'grounded-offline-engine'
+      grounded_in: string
+      guardrail_note: string
+    }>('/api/ai/explain', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
 }
 
 export interface CourseOutcomeItem {

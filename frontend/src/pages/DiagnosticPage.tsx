@@ -10,6 +10,7 @@ import {
   type Topic,
 } from '../api/client'
 import { StepConfirmEditor } from '../components/StepConfirmEditor'
+import { GroundedAiTutorBox } from '../components/ui/GroundedAiTutorBox'
 import { saveAttemptToFirestore } from '../firebase/sync'
 import { t } from '../i18n/translations'
 import { compressImageFile } from '../utils/imageCompress'
@@ -391,6 +392,33 @@ export function DiagnosticPage({
                     </p>
                   </div>
                 )}
+
+                <GroundedAiTutorBox
+                  mode="algebra_step"
+                  lang={lang}
+                  contextKey={`${homeworkText}-${hwResult.expected_answer}`}
+                  titleEn="Ask AI Tutor to Explain This Step"
+                  titleHi="इस चरण को सरल भाषा में समझने के लिए AI ट्यूटर से पूछें"
+                  suggestions={
+                    lang === 'hi'
+                      ? ['सरल भाषा में समझाएँ', 'दैनिक जीवन का उदाहरण दें', 'यह नियम क्यों काम करता है?']
+                      : ['Explain simply', 'Give a real-life analogy', 'Why does this rule work?']
+                  }
+                  context={{
+                    broken_line:
+                      hwResult.line_checks.find((lc) => lc.status === 'broken')?.normalized ?? '',
+                    expected_answer: hwResult.expected_answer,
+                    bug_name:
+                      hwResult.matched_bugs[0]
+                        ? (lang === 'hi' ? hwResult.matched_bugs[0].name_hi : hwResult.matched_bugs[0].name_en)
+                        : '',
+                    prerequisite:
+                      hwResult.matched_bugs[0]
+                        ? (lang === 'hi' ? hwResult.matched_bugs[0].prerequisite_hi : hwResult.matched_bugs[0].prerequisite_en)
+                        : '',
+                    feedback: lang === 'hi' ? hwResult.feedback_hi : hwResult.feedback_en,
+                  }}
+                />
               </div>
             )}
           </form>

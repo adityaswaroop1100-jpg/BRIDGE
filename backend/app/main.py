@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.db import SessionLocal, init_db
+from app.routes.ai_tutor import router as ai_tutor_router
 from app.routes.attempts import router as attempts_router
 from app.routes.auth import router as auth_router
 from app.routes.classes import router as classes_router
@@ -65,6 +66,7 @@ app.add_middleware(
 )
 
 app.include_router(health_router)
+app.include_router(ai_tutor_router)
 app.include_router(auth_router)
 app.include_router(privacy_router)
 app.include_router(classes_router)
