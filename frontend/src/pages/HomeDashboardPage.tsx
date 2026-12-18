@@ -49,9 +49,9 @@ export function HomeDashboardPage({
   return (
     <div className="space-y-6 min-w-0">
       {/* Greeting */}
-      <header className="bridge-glass flex flex-wrap items-center justify-between gap-4 rounded-[24px] px-6 py-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+      <header className="bridge-glass flex flex-wrap items-center justify-between gap-4 rounded-[20px] px-6 py-4">
+        <div className="space-y-0.5">
+          <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-primary)]">
             {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
             <span className="bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] dark:from-[#A7E86B] dark:to-[#4ADE80] bg-clip-text text-transparent">
               {studentName.split(' ')[0]}
@@ -63,11 +63,11 @@ export function HomeDashboardPage({
               : "Let's turn your mistakes into stronger concepts."}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 text-xs font-bold">
-          <span className="px-3.5 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-sm">
+        <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <span className="px-3 py-1 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
             {lang === 'hi' ? 'बीजगणित • 49 कौशल' : 'Algebra • 49 Skills'}
           </span>
-          <span className="px-3.5 py-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] backdrop-blur-md text-[var(--accent-violet-text)] shadow-sm">
+          <span className="px-3 py-1 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--accent-violet-text)]">
             {lang === 'hi' ? 'विज्ञान लैब • 34 दृश्य' : 'Science Lab • 34 Visuals'}
           </span>
         </div>
@@ -78,7 +78,7 @@ export function HomeDashboardPage({
         {/* Hero Card: Analyze Your Solution */}
         <section
           aria-label={lang === 'hi' ? 'अपना हल जाँचें' : 'Analyze Your Solution'}
-          className="bridge-3d-stage bridge-3d-card relative overflow-hidden lg:col-span-8 rounded-[28px] bg-gradient-to-br from-[#11261B]/90 via-[#193627]/86 to-[#214634]/90 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 sm:p-8 border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+          className="bridge-3d-stage bridge-3d-card relative overflow-hidden lg:col-span-8 rounded-[20px] bg-gradient-to-br from-[#12271C]/95 via-[#183325]/92 to-[#1F4130]/95 backdrop-blur-xl text-white p-6 sm:p-7 border border-white/15 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
         >
           <div
             aria-hidden="true"

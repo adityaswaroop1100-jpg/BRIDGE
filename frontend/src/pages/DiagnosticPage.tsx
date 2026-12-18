@@ -286,14 +286,14 @@ export function DiagnosticPage({
               </div>
 
               <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
-                <label htmlFor="photo-upload-free" className="block text-sm font-bold text-[var(--text-primary)]">
-                  📷 {s.uploadPhotoLabel}
+                <label htmlFor="photo-upload-free" className="block text-sm font-semibold text-[var(--text-primary)]">
+                  {s.uploadPhotoLabel}
                 </label>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   Snap your notebook page and SymPy will read the lines directly into the checker.
                 </p>
-                <label className="min-h-[44px] w-full px-3 py-2 rounded-full bg-[#1B4332] hover:bg-[#13291E] text-[#A7E86B] border border-[#A7E86B]/40 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer">
-                  <span>📸 {lang === 'hi' ? 'कैमरे से फोटो लें' : 'Snap with Camera'}</span>
+                <label className="min-h-[42px] w-full px-3.5 py-2 rounded-full bg-[#1B4332] hover:bg-[#13291E] text-[#A7E86B] border border-[#A7E86B]/35 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+                  <span>{lang === 'hi' ? 'कैमरे से फोटो लें' : 'Snap with Camera'}</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -449,8 +449,8 @@ export function DiagnosticPage({
 
             <div className="grid md:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
-                <label htmlFor="photo-upload" className="block text-sm font-bold text-[var(--text-primary)]">
-                  📷 {s.uploadPhotoLabel}
+                <label htmlFor="photo-upload" className="block text-sm font-semibold text-[var(--text-primary)]">
+                  {s.uploadPhotoLabel}
                 </label>
                 <input
                   id="photo-upload"
@@ -480,8 +480,8 @@ export function DiagnosticPage({
               </div>
 
               <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
-                <label htmlFor="typed-steps" className="block text-sm font-bold text-[var(--text-primary)]">
-                  ✏️ {s.typeStepsLabel}
+                <label htmlFor="typed-steps" className="block text-sm font-semibold text-[var(--text-primary)]">
+                  {s.typeStepsLabel}
                 </label>
                 <textarea
                   id="typed-steps"

@@ -45,12 +45,12 @@ export function BridgeButton({
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
 }) {
   const base =
-    'min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-60 cursor-pointer'
+    'min-h-[44px] px-5 py-2 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-55 cursor-pointer active:scale-[0.99]'
   const styles: Record<typeof variant, string> = {
     primary:
-      'bg-gradient-to-r from-[#B8F27C] via-[#A7E86B] to-[#7DC946] text-[#0D2016] font-extrabold shadow-[0_10px_26px_rgba(130,204,78,0.34),inset_0_1.5px_0_rgba(255,255,255,0.7),inset_0_-2px_0_rgba(13,32,22,0.18)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-[1.5px]',
+      'bg-gradient-to-b from-[#A7E86B] to-[#87D14E] text-[#0D2016] font-bold border border-[#72B83C]/40 shadow-[0_2px_8px_rgba(13,32,22,0.12),inset_0_1px_0_rgba(255,255,255,0.45)] hover:brightness-[1.03]',
     secondary:
-      'border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-[0_4px_12px_rgba(16,36,25,0.08),inset_0_1.5px_0_rgba(255,255,255,0.65),inset_0_-1.5px_0_rgba(16,36,25,0.06)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)] hover:-translate-y-0.5 active:translate-y-[1.5px]',
+      'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] shadow-[0_1px_3px_rgba(16,36,25,0.06)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
     ghost:
       'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]',
     danger:
@@ -424,12 +424,12 @@ export function StatTile({
   icon?: ReactNode
 }) {
   return (
-    <div className="bridge-3d-card p-4 rounded-[20px] border border-[var(--border-glass)] bg-[var(--surface-subtle)] backdrop-blur-md hover:border-[var(--border-accent)] space-y-1">
-      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)]">
+    <div className="bridge-3d-card p-4 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-subtle)] space-y-1">
+      <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
         <span>{label}</span>
-        {icon || <IconSearchAlert size={16} />}
+        {icon || <IconSearchAlert size={15} />}
       </div>
-      <p className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">{value}</p>
+      <p className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">{value}</p>
       {hint && <p className="text-xs text-[var(--text-secondary)]">{hint}</p>}
     </div>
   )

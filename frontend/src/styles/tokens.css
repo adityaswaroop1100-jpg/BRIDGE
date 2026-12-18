@@ -58,8 +58,8 @@
   --status-unverified-border: rgba(203, 213, 225, 0.45);
   --status-unverified-text: #F1F5F9;
 
-  --shadow-glass: 0 26px 60px -12px rgba(3, 10, 6, 0.56), 0 10px 24px -6px rgba(3, 10, 6, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.28);
-  --shadow-card: 0 18px 44px rgba(3, 10, 6, 0.44), 0 4px 14px rgba(3, 10, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-glass: 0 18px 42px -12px rgba(3, 10, 6, 0.48), 0 4px 12px -2px rgba(3, 10, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-card: 0 10px 28px -8px rgba(3, 10, 6, 0.36), 0 2px 8px -2px rgba(3, 10, 6, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   --shadow-violet: rgba(45, 106, 79, 0.35);
   --shadow-amber: rgba(130, 204, 78, 0.28);
   --surface-accent: rgba(167, 232, 107, 0.14);
@@ -126,8 +126,8 @@
   --status-unverified-border: #94A3B8;
   --status-unverified-text: #1E293B;
 
-  --shadow-glass: 0 24px 54px -12px rgba(18, 38, 28, 0.22), 0 8px 20px -6px rgba(18, 38, 28, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.94), inset 0 -2px 0 rgba(23, 46, 34, 0.08);
-  --shadow-card: 0 14px 36px rgba(18, 38, 28, 0.11), 0 3px 10px rgba(18, 38, 28, 0.06), inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
+  --shadow-glass: 0 16px 38px -12px rgba(18, 38, 28, 0.14), 0 4px 12px -2px rgba(18, 38, 28, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card: 0 8px 24px -6px rgba(18, 38, 28, 0.09), 0 2px 6px -1px rgba(18, 38, 28, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.82);
   --shadow-violet: rgba(45, 106, 79, 0.22);
   --shadow-amber: rgba(130, 204, 78, 0.25);
   --surface-accent: #E8F3DE;
@@ -182,48 +182,33 @@
 
 .bridge-glass {
   background-color: var(--surface-glass);
-  background-image: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.06) 40%,
-    rgba(255, 255, 255, 0.01) 100%
-  );
   border: 1px solid var(--border-glass);
-  border-radius: var(--radius-card);
+  border-radius: 20px;
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(30px) saturate(180%) contrast(102%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%) contrast(102%);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--duration-base) ease, box-shadow 240ms ease;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .bridge-glass-interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-1px);
   border-color: var(--border-accent);
-  box-shadow: 0 30px 70px rgba(16, 36, 25, 0.2), 0 10px 24px rgba(16, 36, 25, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 44px -12px rgba(16, 36, 25, 0.18), 0 6px 16px -4px rgba(16, 36, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .bridge-3d-stage {
   perspective: 1200px;
-  transform-style: preserve-3d;
 }
 
 .bridge-3d-card {
-  transform-style: preserve-3d;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, border-color 220ms ease;
-  box-shadow:
-    0 22px 46px -12px rgba(8, 22, 15, 0.24),
-    0 8px 18px -6px rgba(8, 22, 15, 0.14),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+  box-shadow: var(--shadow-card);
 }
 
 .bridge-3d-card:hover {
-  transform: perspective(1000px) rotateX(1.6deg) rotateY(-1.6deg) translateY(-4px);
-  box-shadow:
-    0 34px 68px -14px rgba(8, 22, 15, 0.32),
-    0 14px 28px -8px rgba(8, 22, 15, 0.18),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  box-shadow: 0 20px 44px -12px rgba(8, 22, 15, 0.22), 0 6px 16px -4px rgba(8, 22, 15, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 @keyframes bridge3dFloat {
