@@ -72,15 +72,14 @@ export function DiagnosticPage({
 
   const currentQ = questions[activeIdx]
 
-  const handleCheckHomework = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!homeworkText.trim()) return
+  const runHomeworkCheck = async (stepsToCheck: string) => {
+    if (!stepsToCheck.trim()) return
     setHwBusy(true)
     setError('')
     try {
       const res = await api.checkHomework({
         student_id: studentId || undefined,
-        steps_text: homeworkText,
+        steps_text: stepsToCheck,
         lang,
         save: true,
       })
@@ -91,6 +90,11 @@ export function DiagnosticPage({
     } finally {
       setHwBusy(false)
     }
+  }
+
+  const handleCheckHomework = async (e: React.FormEvent) => {
+    e.preventDefault()
+    await runHomeworkCheck(homeworkText)
   }
 
   const handleParseText = async () => {
@@ -240,76 +244,114 @@ export function DiagnosticPage({
         </div>
 
         {checkerMode === 'freeform' ? (
-          <form onSubmit={handleCheckHomework} className="space-y-4">
+          <form onSubmit={handleCheckHomework} className="space-y-5">
+            {/* 1-Click Presentation Demo Examples */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                {lang === 'hi' ? 'त्वरित उदाहरण आज़माएँ:' : 'Try a 1-Click Example:'}
+              </span>
+              {[
+                {
+                  label: lang === 'hi' ? 'सर्वसमिका त्रुटि (x+4)²' : 'Identity Trap: (x+4)²',
+                  steps: '(x + 4)^2\nx^2 + 16',
+                },
+                {
+                  label: lang === 'hi' ? 'कोष्ठक चिह्न त्रुटि' : 'Bracket Sign Error',
+                  steps: '2*(x - 3) + 4 = 10\n2*x - 3 + 4 = 10\n2*x = 9\nx = 9/2',
+                },
+                {
+                  label: lang === 'hi' ? 'पक्षांतरण चिह्न त्रुटि' : 'Transposition Flip',
+                  steps: '3*x - 7 = 14\n3*x = 14 - 7\nx = 7/3',
+                },
+                {
+                  label: lang === 'hi' ? 'सही हल ✓' : 'Correct Solution ✓',
+                  steps: '(x + 3)^2\nx^2 + 6*x + 9',
+                },
+              ].map((ex) => (
+                <button
+                  key={ex.label}
+                  type="button"
+                  disabled={hwBusy}
+                  onClick={() => {
+                    setHomeworkText(ex.steps)
+                    setPhotoPreviewUrl(null)
+                    void runHomeworkCheck(ex.steps)
+                  }}
+                  className="min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)] transition cursor-pointer disabled:opacity-50"
+                >
+                  {ex.label}
+                </button>
+              ))}
+            </div>
+
             <div className="grid md:grid-cols-3 gap-4">
               <div className="md:col-span-2 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label htmlFor="freeform-steps" className="text-sm font-bold text-[var(--text-primary)]">
-                    {lang === 'hi'
-                      ? 'अपने हल के सभी चरण (हर पंक्ति में एक चरण) लिखें:'
-                      : 'Write your problem + every working step (one line per step):'}
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setHomeworkText('2*(x - 3) + 4 = 10\n2*x - 3 + 4 = 10\n2*x = 9\nx = 9/2')
-                      setHwResult(null)
-                    }}
-                    className="text-xs font-bold text-[var(--accent-amber-text)] hover:underline cursor-pointer"
-                  >
-                    Load bracket mistake example
-                  </button>
-                </div>
+                <label htmlFor="freeform-steps" className="block text-sm font-bold text-[var(--text-primary)]">
+                  {lang === 'hi'
+                    ? 'अपने हल के सभी चरण (हर पंक्ति में एक चरण) लिखें:'
+                    : 'Write your problem + every working step (one line per step):'}
+                </label>
                 <textarea
                   id="freeform-steps"
                   rows={5}
                   value={homeworkText}
                   onChange={(e) => setHomeworkText(e.target.value)}
                   placeholder={'Line 1: (x + 4)^2\nLine 2: x^2 + 8*x + 16'}
-                  className="w-full p-3.5 rounded-2xl border border-[var(--border-input)] font-mono text-sm text-[var(--text-primary)] bg-[var(--surface-input)]"
+                  className="w-full p-3.5 rounded-2xl border border-[var(--border-input)] font-mono text-sm text-[var(--text-primary)] bg-[var(--surface-input)] leading-relaxed"
                 />
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="submit"
                     disabled={hwBusy || !homeworkText.trim()}
-                    className="min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-r from-[#B8F27C] via-[#A7E86B] to-[#7DC946] text-[#0D2016] font-extrabold text-sm shadow-[0_8px_22px_rgba(130,204,78,0.3)] hover:brightness-105 disabled:opacity-50 cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-b from-[#B3F078] via-[#A0E264] to-[#82CC4E] text-[#0B1E14] font-extrabold text-sm shadow-[0_6px_18px_-4px_rgba(130,204,78,0.45)] hover:brightness-105 disabled:opacity-50 cursor-pointer transition"
                   >
-                    {hwBusy ? 'Verifying with SymPy…' : 'Check Every Line & Solve'}
+                    {hwBusy
+                      ? (lang === 'hi' ? 'SymPy से जाँच हो रही है…' : 'Verifying with SymPy…')
+                      : (lang === 'hi' ? 'हर पंक्ति जाँचें व हल देखें →' : 'Check Every Line & Solve →')}
                   </button>
                   <button
                     type="button"
-                    onClick={() => setHomeworkText('')}
-                    className="min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface-pill)] border border-[var(--border-glass)] text-[var(--text-primary)] font-bold text-sm hover:border-[var(--border-accent)] cursor-pointer"
+                    onClick={() => {
+                      setHomeworkText('')
+                      setHwResult(null)
+                    }}
+                    className="min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface-pill)] border border-[var(--border-glass)] text-[var(--text-primary)] font-bold text-sm hover:border-[var(--border-accent)] cursor-pointer transition"
                   >
-                    Clear
+                    {lang === 'hi' ? 'साफ़ करें' : 'Clear'}
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
-                <label htmlFor="photo-upload-free" className="block text-sm font-semibold text-[var(--text-primary)]">
-                  {s.uploadPhotoLabel}
-                </label>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Snap your notebook page and SymPy will read the lines directly into the checker.
-                </p>
-                <label className="min-h-[42px] w-full px-3.5 py-2 rounded-full bg-[#1B4332] hover:bg-[#13291E] text-[#A7E86B] border border-[#A7E86B]/35 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
-                  <span>{lang === 'hi' ? 'कैमरे से फोटो लें' : 'Snap with Camera'}</span>
+              <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-dashed border-[var(--border-glass)] flex flex-col justify-between gap-3">
+                <div className="space-y-1.5">
+                  <label htmlFor="photo-upload-free" className="block text-sm font-bold text-[var(--text-primary)]">
+                    {s.uploadPhotoLabel}
+                  </label>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {lang === 'hi'
+                      ? 'अपनी कॉपी की फोटो लें — लोकल OCR हर पंक्ति पढ़कर जाँचेगा (फोटो सेव नहीं होती)।'
+                      : 'Snap your notebook page — local OCR reads your steps in memory (photo is never stored).'}
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <label className="min-h-[42px] w-full px-3.5 py-2 rounded-full bg-[#1B4332] hover:bg-[#13291E] text-[#A7E86B] border border-[#A7E86B]/40 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+                    <span>{busy ? (lang === 'hi' ? 'फोटो पढ़ी जा रही है…' : 'Reading photo…') : (lang === 'hi' ? 'कैमरे से फोटो लें' : 'Snap with Camera')}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      onChange={(e) => handleFileUpload(e.target.files?.[0])}
+                      className="sr-only"
+                    />
+                  </label>
                   <input
+                    id="photo-upload-free"
                     type="file"
                     accept="image/*"
-                    capture="environment"
                     onChange={(e) => handleFileUpload(e.target.files?.[0])}
-                    className="sr-only"
+                    className="block w-full text-xs text-[var(--text-secondary)] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[var(--border-glass)] file:bg-[var(--surface-pill)] file:text-[var(--text-primary)] file:font-semibold"
                   />
-                </label>
-                <input
-                  id="photo-upload-free"
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => handleFileUpload(e.target.files?.[0])}
-                  className="block w-full text-xs text-[var(--text-secondary)] file:mr-3 file:py-2 file:px-3 file:rounded-full file:border file:border-[var(--border-glass)] file:bg-[var(--surface-pill)] file:text-[var(--text-primary)] file:font-semibold"
-                />
+                </div>
               </div>
             </div>
 
@@ -317,77 +359,111 @@ export function DiagnosticPage({
               <div
                 role="status"
                 aria-live="polite"
-                className={`p-4 sm:p-5 rounded-2xl border-2 space-y-3 ${
-                  hwResult.is_valid
-                    ? 'bg-emerald-50 border-emerald-500 text-emerald-950'
-                    : 'bg-rose-50 border-rose-500 text-rose-950'
-                }`}
+                className="bridge-blueprint-plate p-4 sm:p-5 rounded-2xl space-y-4 text-white"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-extrabold text-base">
-                    {hwResult.is_valid ? '✓ ' : '⚠ '}
-                    {lang === 'hi' ? hwResult.feedback_hi : hwResult.feedback_en}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
+                {/* Verdict Header + SymPy Verified Answer */}
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-white/12">
+                  <div className="space-y-1">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border ${
+                        hwResult.is_valid
+                          ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                          : 'bg-rose-500/20 border-rose-400/50 text-rose-200'
+                      }`}
+                    >
+                      {hwResult.is_valid
+                        ? (lang === 'hi' ? '✓ सभी चरण सत्यापित' : '✓ All Steps Verified')
+                        : (lang === 'hi' ? '⚠ चरण में गलती मिली' : '⚠ Mistake Pinpointed')}
+                    </span>
+                    <p className="font-bold text-sm sm:text-base text-[#FAF8F2] leading-snug">
+                      {lang === 'hi' ? hwResult.feedback_hi : hwResult.feedback_en}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 shrink-0">
                     {hwResult.expected_answer && (
-                      <span className="rounded-lg bg-slate-900 text-white font-mono text-xs font-bold px-3 py-1">
-                        Answer: {hwResult.expected_answer}
+                      <span className="rounded-xl bg-[#1B4332] border border-[#A7E86B]/50 text-[#A7E86B] font-mono text-xs font-extrabold px-3 py-1.5">
+                        SymPy Answer: {hwResult.expected_answer}
                       </span>
                     )}
                     {hwResult.factored_form && hwResult.factored_form !== hwResult.expected_answer && (
-                      <span className="rounded-lg bg-indigo-800 text-white font-mono text-xs font-bold px-3 py-1">
+                      <span className="rounded-xl bg-white/10 border border-white/20 text-[#E2EFE5] font-mono text-xs font-bold px-3 py-1.5">
                         Factored: {hwResult.factored_form}
                       </span>
                     )}
                   </div>
                 </div>
 
+                {/* Line-by-Line Microscope Timeline + Optional Photo Preview */}
                 <div className={`grid gap-4 ${photoPreviewUrl ? 'md:grid-cols-2 items-start' : ''}`}>
                   {photoPreviewUrl && (
-                    <div className="rounded-xl border-2 border-slate-300 bg-white p-2 space-y-1.5">
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                        {lang === 'hi' ? 'स्कैन की गई कॉपी' : 'Snapped Notebook Page'}
-                      </p>
+                    <div className="rounded-xl border border-white/15 bg-black/35 p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#A7E86B]">
+                          {lang === 'hi' ? 'स्कैन की गई कॉपी' : 'Snapped Notebook Page'}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setPhotoPreviewUrl(null)}
+                          className="text-[11px] font-bold text-white/65 hover:text-white cursor-pointer"
+                        >
+                          {lang === 'hi' ? 'हटाएँ' : 'Remove'}
+                        </button>
+                      </div>
                       <img
                         src={photoPreviewUrl}
                         alt={lang === 'hi' ? 'छात्र द्वारा अपलोड किया गया हल' : 'Uploaded student solution'}
-                        className="w-full max-h-64 object-contain rounded-lg"
+                        className="w-full max-h-64 object-contain rounded-lg bg-white/5"
                       />
                     </div>
                   )}
-                  <ol className="space-y-1.5 font-mono text-sm">
-                  {hwResult.line_checks.map((lc) => (
-                    <li
-                      key={lc.line_no}
-                      className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border ${
-                        lc.status === 'broken'
-                          ? 'bg-rose-200 border-rose-700 font-bold text-rose-950'
-                          : lc.status === 'valid'
-                            ? 'bg-white border-emerald-500 text-emerald-950'
-                            : 'bg-white border-slate-300 text-slate-900'
-                      }`}
-                    >
-                      <span>Line {lc.line_no}: {lc.normalized}</span>
-                      <span className="text-xs font-sans font-extrabold">
-                        {lc.status === 'start'
-                          ? 'Starting Line'
-                          : lc.status === 'valid'
-                            ? '✓ Valid Step'
-                            : lc.status === 'broken'
-                              ? '✗ Broken Step'
-                              : 'Unparsed'}
-                      </span>
-                    </li>
-                  ))}
+
+                  <ol className="space-y-2 font-mono text-xs sm:text-sm">
+                    {hwResult.line_checks.map((lc) => (
+                      <li
+                        key={lc.line_no}
+                        className={`flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border ${
+                          lc.status === 'broken'
+                            ? 'bg-rose-500/20 border-rose-400/60 font-bold text-rose-100'
+                            : lc.status === 'valid'
+                              ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-100'
+                              : 'bg-white/[0.06] border-white/12 text-[#E2EFE5]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <span className="px-2 py-0.5 rounded-md bg-black/35 text-[11px] font-sans font-bold text-white/75">
+                            L{lc.line_no}
+                          </span>
+                          <span>{lc.normalized}</span>
+                        </span>
+                        <span
+                          className={`text-[11px] font-sans font-extrabold px-2.5 py-0.5 rounded-full ${
+                            lc.status === 'broken'
+                              ? 'bg-rose-500/35 text-rose-100'
+                              : lc.status === 'valid'
+                                ? 'bg-emerald-500/30 text-emerald-200'
+                                : 'bg-white/10 text-white/75'
+                          }`}
+                        >
+                          {lc.status === 'start'
+                            ? 'Starting Line'
+                            : lc.status === 'valid'
+                              ? '✓ Valid Step'
+                              : lc.status === 'broken'
+                                ? '✗ Rule Broke Here'
+                                : 'Check Syntax'}
+                        </span>
+                      </li>
+                    ))}
                   </ol>
                 </div>
 
                 {hwResult.matched_bugs.length > 0 && (
-                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-1">
-                    <p className="text-xs font-extrabold uppercase text-indigo-900">
-                      Diagnosed Rule: {lang === 'hi' ? hwResult.matched_bugs[0].name_hi : hwResult.matched_bugs[0].name_en}
+                  <div className="p-3.5 rounded-xl bg-amber-500/12 border border-amber-400/35 space-y-1">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                      Diagnosed Mistake Pattern: {lang === 'hi' ? hwResult.matched_bugs[0].name_hi : hwResult.matched_bugs[0].name_en}
                     </p>
-                    <p className="text-sm text-slate-800">
+                    <p className="text-xs sm:text-sm text-[#FAF8F2]/90 leading-relaxed">
                       {lang === 'hi' ? hwResult.matched_bugs[0].prerequisite_hi : hwResult.matched_bugs[0].prerequisite_en}
                     </p>
                   </div>
