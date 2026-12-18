@@ -484,5 +484,276 @@ export function PyqDiagram({ id }: { id: ImportantBoardQuestion['diagramId'] }) 
           <text x="248" y="172" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">50% Probability</text>
         </svg>
       )
+
+    case 'sci_concave_mirror_ray':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Concave mirror forming real inverted magnified image beyond C">
+          <line x1="20" y1="105" x2="335" y2="105" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 4" />
+          <path d="M 285 30 Q 320 105 285 180" fill="none" stroke="#38BDF8" strokeWidth="3.5" />
+          <circle cx="299" cy="105" r="3.5" fill="#FAF8F2" />
+          <circle cx="220" cy="105" r="3.5" fill="#FBBF24" />
+          <circle cx="140" cy="105" r="3.5" fill="#93C5FD" />
+          {/* Object between C and F */}
+          <line x1="180" y1="105" x2="180" y2="70" stroke="#A7E86B" strokeWidth="3" />
+          <polygon points="180,65 175,74 185,74" fill="#A7E86B" />
+          {/* Rays */}
+          <line x1="180" y1="70" x2="294" y2="70" stroke="#FBBF24" strokeWidth="1.8" />
+          <line x1="294" y1="70" x2="72" y2="178" stroke="#FBBF24" strokeWidth="1.8" />
+          <line x1="180" y1="70" x2="299" y2="105" stroke="#FB7185" strokeWidth="1.6" />
+          <line x1="299" y1="105" x2="72" y2="178" stroke="#FB7185" strokeWidth="1.6" />
+          {/* Image beyond C */}
+          <line x1="92" y1="105" x2="92" y2="168" stroke="#FB7185" strokeWidth="3" />
+          <text x="140" y="96" textAnchor="middle" fill="#93C5FD" fontSize="11" fontWeight="800">C</text>
+          <text x="220" y="96" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">F (−10)</text>
+          <text x="312" y="102" fill="#FAF8F2" fontSize="11" fontWeight="800">P</text>
+          <text x="180" y="56" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Object (u=−15)</text>
+          <text x="92" y="190" textAnchor="middle" fill="#FB7185" fontSize="11" fontWeight="800">Image (v=−30, m=−2)</text>
+        </svg>
+      )
+
+    case 'sci_convex_lens_ray':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Convex lens forming real inverted magnified image beyond 2F2">
+          <line x1="20" y1="105" x2="340" y2="105" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 4" />
+          <path d="M 180 30 Q 204 105 180 180 Q 156 105 180 30 Z" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" strokeWidth="2.5" />
+          <circle cx="120" cy="105" r="3" fill="#FBBF24" />
+          <circle cx="240" cy="105" r="3" fill="#FBBF24" />
+          <line x1="92" y1="105" x2="92" y2="72" stroke="#A7E86B" strokeWidth="3" />
+          <line x1="92" y1="72" x2="180" y2="72" stroke="#FBBF24" strokeWidth="1.8" />
+          <line x1="180" y1="72" x2="300" y2="154" stroke="#FBBF24" strokeWidth="1.8" />
+          <line x1="92" y1="72" x2="300" y2="154" stroke="#93C5FD" strokeWidth="1.8" />
+          <line x1="292" y1="105" x2="292" y2="148" stroke="#FB7185" strokeWidth="3" />
+          <text x="120" y="122" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">F₁</text>
+          <text x="240" y="96" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">F₂ (+12)</text>
+          <text x="92" y="60" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">h=5 cm (u=−20)</text>
+          <text x="284" y="172" textAnchor="middle" fill="#FB7185" fontSize="11" fontWeight="800">v=+30, h′=−7.5 cm</text>
+        </svg>
+      )
+
+    case 'sci_hypermetropia_prism':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Hypermetropia convex lens correction and prism dispersion VIBGYOR">
+          {/* Top: Hypermetropia Correction */}
+          <ellipse cx="130" cy="58" rx="34" ry="28" fill="rgba(147,197,253,0.12)" stroke="#93C5FD" strokeWidth="2" />
+          <path d="M 78 36 Q 86 58 78 80 Q 70 58 78 36 Z" fill="rgba(167,232,107,0.3)" stroke="#A7E86B" strokeWidth="1.8" />
+          <line x1="30" y1="48" x2="78" y2="48" stroke="#FBBF24" strokeWidth="1.8" />
+          <line x1="30" y1="68" x2="78" y2="68" stroke="#FBBF24" strokeWidth="1.8" />
+          <line x1="78" y1="48" x2="164" y2="58" stroke="#A7E86B" strokeWidth="1.8" />
+          <line x1="78" y1="68" x2="164" y2="58" stroke="#A7E86B" strokeWidth="1.8" />
+          <text x="102" y="20" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Convex Lens → Retina Focus</text>
+          {/* Bottom: Prism */}
+          <polygon points="220,175 268,95 316,175" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" strokeWidth="2" />
+          <line x1="175" y1="150" x2="236" y2="142" stroke="#FAF8F2" strokeWidth="2.5" />
+          <line x1="236" y1="142" x2="335" y2="128" stroke="#EF4444" strokeWidth="2" />
+          <line x1="236" y1="142" x2="335" y2="166" stroke="#A855F7" strokeWidth="2" />
+          <text x="342" y="130" fill="#EF4444" fontSize="11" fontWeight="800">R (least)</text>
+          <text x="342" y="168" fill="#C084FC" fontSize="11" fontWeight="800">V (most)</text>
+        </svg>
+      )
+
+    case 'sci_series_parallel_combo':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="4 ohm resistor in series with parallel 6 ohm and 3 ohm resistors on 12V battery">
+          <line x1="40" y1="75" x2="90" y2="75" stroke="#93C5FD" strokeWidth="2" />
+          <rect x="90" y="63" width="54" height="24" rx="5" fill="#1B4332" stroke="#A7E86B" strokeWidth="2" />
+          <text x="117" y="79" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">4 Ω</text>
+          <line x1="144" y1="75" x2="185" y2="75" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="185" y1="48" x2="185" y2="102" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="295" y1="48" x2="295" y2="102" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="185" y1="48" x2="295" y2="48" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="185" y1="102" x2="295" y2="102" stroke="#93C5FD" strokeWidth="2" />
+          <rect x="212" y="37" width="56" height="22" rx="5" fill="#1B4332" stroke="#FBBF24" strokeWidth="2" />
+          <text x="240" y="52" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">6 Ω</text>
+          <rect x="212" y="91" width="56" height="22" rx="5" fill="#1B4332" stroke="#FBBF24" strokeWidth="2" />
+          <text x="240" y="106" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">3 Ω</text>
+          <line x1="295" y1="75" x2="325" y2="75" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="325" y1="75" x2="325" y2="150" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="40" y1="75" x2="40" y2="150" stroke="#93C5FD" strokeWidth="2" />
+          <line x1="40" y1="150" x2="325" y2="150" stroke="#93C5FD" strokeWidth="2" />
+          <rect x="145" y="138" width="76" height="24" rx="6" fill="#0D2016" stroke="#38BDF8" strokeWidth="2" />
+          <text x="183" y="154" textAnchor="middle" fill="#38BDF8" fontSize="11" fontWeight="800">12 V (I=2A)</text>
+          <text x="180" y="192" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="800">Rp = 2 Ω  |  Req = 6 Ω  |  V₄ = 8 V</text>
+        </svg>
+      )
+
+    case 'sci_domestic_circuit':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Domestic parallel circuit with Live, Neutral, Earth wires and 5A fuse">
+          <line x1="40" y1="48" x2="320" y2="48" stroke="#4ADE80" strokeWidth="2.5" strokeDasharray="6 3" />
+          <line x1="40" y1="88" x2="320" y2="88" stroke="#EF4444" strokeWidth="2.5" />
+          <line x1="40" y1="128" x2="320" y2="128" stroke="#93C5FD" strokeWidth="2.5" />
+          <rect x="70" y="76" width="54" height="24" rx="5" fill="#7F1D1D" stroke="#FBBF24" strokeWidth="2" />
+          <text x="97" y="92" textAnchor="middle" fill="#FBBF24" fontSize="10" fontWeight="800">5A Fuse</text>
+          <rect x="170" y="72" width="110" height="70" rx="10" fill="rgba(167,232,107,0.14)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="225" y="102" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="800">2 kW Oven (220V)</text>
+          <text x="225" y="122" textAnchor="middle" fill="#FB7185" fontSize="11" fontWeight="800">I = 9.09 A &gt; 5 A!</text>
+          <text x="42" y="40" fill="#4ADE80" fontSize="10" fontWeight="800">Earth (Green)</text>
+          <text x="42" y="72" fill="#EF4444" fontSize="10" fontWeight="800">Live (Red 220V)</text>
+          <text x="42" y="144" fill="#93C5FD" fontSize="10" fontWeight="800">Neutral (Black 0V)</text>
+          <text x="180" y="186" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">Parallel connection → 220 V to each appliance; 5A fuse blows</text>
+        </svg>
+      )
+
+    case 'sci_thermal_decomp':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Thermal decomposition of FeSO4 and Pb(NO3)2 plus BaSO4 precipitation">
+          <rect x="20" y="24" width="152" height="76" rx="10" fill="rgba(167,232,107,0.12)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="96" y="44" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">2FeSO₄ —(Δ)→</text>
+          <text x="96" y="64" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">Fe₂O₃ + SO₂ + SO₃</text>
+          <text x="96" y="84" textAnchor="middle" fill="#FBBF24" fontSize="10" fontWeight="700">Green → Red-brown</text>
+          <rect x="188" y="24" width="152" height="76" rx="10" fill="rgba(251,191,36,0.12)" stroke="#FBBF24" strokeWidth="2" />
+          <text x="264" y="44" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">2Pb(NO₃)₂ —(Δ)→</text>
+          <text x="264" y="64" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">2PbO + 4NO₂ + O₂</text>
+          <text x="264" y="84" textAnchor="middle" fill="#FB7185" fontSize="10" fontWeight="700">Brown NO₂ fumes</text>
+          <rect x="30" y="120" width="300" height="64" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" strokeWidth="2" />
+          <text x="180" y="144" textAnchor="middle" fill="#38BDF8" fontSize="11" fontWeight="800">Double Displacement (Precipitation)</text>
+          <text x="180" y="166" textAnchor="middle" fill="#FAF8F2" fontSize="12" fontWeight="800">BaCl₂ + Na₂SO₄ → BaSO₄↓ (White ppt) + 2NaCl</text>
+        </svg>
+      )
+
+    case 'sci_bleaching_washing_soda':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Bleaching powder and Washing soda preparation equations">
+          <rect x="24" y="24" width="312" height="52" rx="10" fill="rgba(167,232,107,0.12)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="180" y="44" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Bleaching Powder (CaOCl₂)</text>
+          <text x="180" y="64" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O</text>
+          <rect x="24" y="88" width="312" height="52" rx="10" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="2" />
+          <text x="180" y="108" textAnchor="middle" fill="#38BDF8" fontSize="11" fontWeight="800">Washing Soda (Na₂CO₃·10H₂O)</text>
+          <text x="180" y="128" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">Na₂CO₃ + 10H₂O → Na₂CO₃·10H₂O</text>
+          <rect x="24" y="152" width="312" height="38" rx="10" fill="rgba(251,191,36,0.12)" stroke="#FBBF24" strokeWidth="2" />
+          <text x="180" y="175" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">Dry HCl gas: No H⁺ ions without water → No litmus change</text>
+        </svg>
+      )
+
+    case 'sci_ionic_mgcl2':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Electron transfer from Mg to two Cl atoms forming MgCl2">
+          <circle cx="80" cy="82" r="26" fill="rgba(167,232,107,0.18)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="80" y="86" textAnchor="middle" fill="#A7E86B" fontSize="12" fontWeight="800">Mg (2,8,2)</text>
+          <circle cx="240" cy="52" r="22" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" strokeWidth="2" />
+          <text x="240" y="56" textAnchor="middle" fill="#38BDF8" fontSize="11" fontWeight="800">Cl (2,8,7)</text>
+          <circle cx="240" cy="112" r="22" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" strokeWidth="2" />
+          <text x="240" y="116" textAnchor="middle" fill="#38BDF8" fontSize="11" fontWeight="800">Cl (2,8,7)</text>
+          <line x1="108" y1="74" x2="214" y2="54" stroke="#FBBF24" strokeWidth="2" />
+          <line x1="108" y1="90" x2="214" y2="110" stroke="#FBBF24" strokeWidth="2" />
+          <text x="160" y="52" textAnchor="middle" fill="#FBBF24" fontSize="10" fontWeight="800">1e⁻</text>
+          <text x="160" y="118" textAnchor="middle" fill="#FBBF24" fontSize="10" fontWeight="800">1e⁻</text>
+          <rect x="44" y="150" width="272" height="42" rx="10" fill="rgba(167,232,107,0.14)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="180" y="175" textAnchor="middle" fill="#FAF8F2" fontSize="12" fontWeight="800">Mg²⁺ [ Cl⁻ ]₂  (Strong electrostatic force)</text>
+        </svg>
+      )
+
+    case 'sci_roasting_calcination':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Roasting vs Calcination of Zinc ores followed by carbon reduction">
+          <rect x="20" y="24" width="152" height="86" rx="10" fill="rgba(251,191,36,0.12)" stroke="#FBBF24" strokeWidth="2" />
+          <text x="96" y="46" textAnchor="middle" fill="#FBBF24" fontSize="12" fontWeight="800">Roasting (Air +)</text>
+          <text x="96" y="68" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">2ZnS + 3O₂ →</text>
+          <text x="96" y="88" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">2ZnO + 2SO₂↑</text>
+          <rect x="188" y="24" width="152" height="86" rx="10" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="2" />
+          <text x="264" y="46" textAnchor="middle" fill="#38BDF8" fontSize="12" fontWeight="800">Calcination (Limited)</text>
+          <text x="264" y="68" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">ZnCO₃ —(Δ)→</text>
+          <text x="264" y="88" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">ZnO + CO₂↑</text>
+          <rect x="40" y="132" width="280" height="52" rx="10" fill="rgba(167,232,107,0.14)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="180" y="154" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Reduction with Carbon (Coke)</text>
+          <text x="180" y="173" textAnchor="middle" fill="#FAF8F2" fontSize="12" fontWeight="800">ZnO(s) + C(s) —(Δ)→ Zn(s) + CO(g)</text>
+        </svg>
+      )
+
+    case 'sci_ethanol_reactions':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Ethanol reactions with Na and conc H2SO4 at 443 K">
+          <rect x="24" y="22" width="312" height="48" rx="10" fill="rgba(167,232,107,0.12)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="180" y="42" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">With Na: 2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑</text>
+          <text x="180" y="59" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontWeight="700">Homologous difference: −CH₂− (14 u)</text>
+          <rect x="24" y="82" width="312" height="48" rx="10" fill="rgba(251,191,36,0.12)" stroke="#FBBF24" strokeWidth="2" />
+          <text x="180" y="102" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">Dehydration (conc. H₂SO₄, 443 K)</text>
+          <text x="180" y="120" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">CH₃CH₂OH → CH₂=CH₂ (Ethene) + H₂O</text>
+          <rect x="24" y="142" width="312" height="48" rx="10" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="2" />
+          <text x="180" y="162" textAnchor="middle" fill="#38BDF8" fontSize="11" fontWeight="800">Ethanoic Acid + Baking Soda</text>
+          <text x="180" y="180" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="700">CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑</text>
+        </svg>
+      )
+
+    case 'sci_stomata_guard':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Open and closed stomatal pores regulated by guard cells">
+          {/* Open Stoma */}
+          <path d="M 96 48 C 66 58, 66 132, 96 142 C 84 115, 84 75, 96 48 Z" fill="rgba(167,232,107,0.35)" stroke="#A7E86B" strokeWidth="2.5" />
+          <path d="M 108 48 C 138 58, 138 132, 108 142 C 120 115, 120 75, 108 48 Z" fill="rgba(167,232,107,0.35)" stroke="#A7E86B" strokeWidth="2.5" />
+          <text x="102" y="100" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="800">Pore</text>
+          <text x="102" y="164" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Water IN → Turgid (Open)</text>
+          {/* Closed Stoma */}
+          <path d="M 254 48 C 228 58, 228 132, 254 142 Z" fill="rgba(147,197,253,0.22)" stroke="#93C5FD" strokeWidth="2.5" />
+          <path d="M 262 48 C 288 58, 288 132, 262 142 Z" fill="rgba(147,197,253,0.22)" stroke="#93C5FD" strokeWidth="2.5" />
+          <text x="258" y="164" textAnchor="middle" fill="#93C5FD" fontSize="11" fontWeight="800">Water OUT → Flaccid (Closed)</text>
+          <text x="180" y="194" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O</text>
+        </svg>
+      )
+
+    case 'sci_digestive_villi':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Stomach secretions, bile emulsification, and absorptive villi">
+          <rect x="20" y="24" width="146" height="80" rx="12" fill="rgba(251,113,133,0.14)" stroke="#FB7185" strokeWidth="2" />
+          <text x="93" y="44" textAnchor="middle" fill="#FB7185" fontSize="11" fontWeight="800">Stomach</text>
+          <text x="93" y="64" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="700">HCl (acidic) + Pepsin</text>
+          <text x="93" y="82" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontWeight="700">Mucus protects lining</text>
+          <rect x="194" y="24" width="146" height="80" rx="12" fill="rgba(251,191,36,0.14)" stroke="#FBBF24" strokeWidth="2" />
+          <text x="267" y="44" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">Bile Juice (Liver)</text>
+          <text x="267" y="64" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="700">Emulsifies large fats</text>
+          <text x="267" y="82" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontWeight="700">→ tiny droplets</text>
+          {/* Villi wave */}
+          <path d="M 40 172 Q 65 120 90 172 Q 115 120 140 172 Q 165 120 190 172 Q 215 120 240 172 Q 265 120 290 172 Q 315 120 330 172" fill="rgba(167,232,107,0.18)" stroke="#A7E86B" strokeWidth="2.5" />
+          <text x="180" y="196" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Villi: Increase Surface Area for Absorption</text>
+        </svg>
+      )
+
+    case 'sci_glucose_pathways':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Three pathways of glucose breakdown via pyruvate">
+          <rect x="20" y="76" width="96" height="54" rx="10" fill="rgba(167,232,107,0.16)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="68" y="98" textAnchor="middle" fill="#A7E86B" fontSize="11" fontWeight="800">Glucose (6C)</text>
+          <text x="68" y="116" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="700">→ Pyruvate (3C)</text>
+          <line x1="116" y1="88" x2="175" y2="42" stroke="#FBBF24" strokeWidth="2" />
+          <line x1="116" y1="103" x2="175" y2="103" stroke="#FB7185" strokeWidth="2" />
+          <line x1="116" y1="118" x2="175" y2="164" stroke="#38BDF8" strokeWidth="2" />
+          <rect x="175" y="20" width="166" height="42" rx="8" fill="rgba(251,191,36,0.12)" stroke="#FBBF24" strokeWidth="1.8" />
+          <text x="258" y="38" textAnchor="middle" fill="#FBBF24" fontSize="10" fontWeight="800">No O₂ (Yeast)</text>
+          <text x="258" y="54" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="700">Ethanol + CO₂ + Energy</text>
+          <rect x="175" y="82" width="166" height="42" rx="8" fill="rgba(251,113,133,0.12)" stroke="#FB7185" strokeWidth="1.8" />
+          <text x="258" y="100" textAnchor="middle" fill="#FB7185" fontSize="10" fontWeight="800">Lack of O₂ (Muscle)</text>
+          <text x="258" y="116" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="700">Lactic Acid (Cramps)</text>
+          <rect x="175" y="144" width="166" height="42" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="1.8" />
+          <text x="258" y="162" textAnchor="middle" fill="#38BDF8" fontSize="10" fontWeight="800">O₂ Present (Mitochondria)</text>
+          <text x="258" y="178" textAnchor="middle" fill="#FAF8F2" fontSize="10" fontWeight="700">CO₂ + H₂O + 38 ATP</text>
+        </svg>
+      )
+
+    case 'sci_phototropism_auxin':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="Phototropism showing auxin accumulation on shaded side bending stem toward light">
+          <circle cx="58" cy="46" r="18" fill="#FBBF24" />
+          <text x="58" y="80" textAnchor="middle" fill="#FBBF24" fontSize="11" fontWeight="800">Sunlight</text>
+          <line x1="82" y1="54" x2="145" y2="74" stroke="#FBBF24" strokeWidth="2" strokeDasharray="4 4" />
+          <path d="M 180 185 Q 182 110 135 55" fill="none" stroke="#A7E86B" strokeWidth="14" strokeLinecap="round" />
+          <text x="242" y="110" fill="#93C5FD" fontSize="11" fontWeight="800">Shaded Side:</text>
+          <text x="242" y="126" fill="#FAF8F2" fontSize="10" fontWeight="700">More Auxin →</text>
+          <text x="242" y="142" fill="#A7E86B" fontSize="10" fontWeight="700">Faster Elongation</text>
+          <text x="180" y="198" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontWeight="700">Insulin (Pancreas) | Adrenaline (Adrenal) | Thyroxine (Thyroid)</text>
+        </svg>
+      )
+
+    case 'sci_energy_pyramid_10':
+      return (
+        <svg viewBox="0 0 360 210" className="w-full h-auto" role="img" aria-label="10 percent energy pyramid from 20000 J sunlight to 2 J lion">
+          <polygon points="180,26 125,74 235,74" fill="rgba(251,113,133,0.28)" stroke="#FB7185" strokeWidth="2" />
+          <polygon points="125,74 88,122 272,122 235,74" fill="rgba(251,191,36,0.24)" stroke="#FBBF24" strokeWidth="2" />
+          <polygon points="88,122 50,170 310,170 272,122" fill="rgba(167,232,107,0.24)" stroke="#A7E86B" strokeWidth="2" />
+          <text x="180" y="64" textAnchor="middle" fill="#FAF8F2" fontSize="11" fontWeight="800">Lion: 2 J (10%)</text>
+          <text x="180" y="104" textAnchor="middle" fill="#FAF8F2" fontSize="12" fontWeight="800">Deer: 20 J (10%)</text>
+          <text x="180" y="152" textAnchor="middle" fill="#A7E86B" fontSize="12" fontWeight="800">Grass (Producers): 200 J (1% of 20,000 J)</text>
+          <text x="180" y="194" textAnchor="middle" fill="#93C5FD" fontSize="11" fontWeight="700">Unidirectional Energy Flow • CFCs deplete O₃</text>
+        </svg>
+      )
   }
 }

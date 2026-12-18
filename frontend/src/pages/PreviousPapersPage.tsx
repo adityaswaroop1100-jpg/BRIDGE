@@ -268,7 +268,7 @@ export function PreviousPapersPage({
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              {isHi ? 'महत्वपूर्ण प्रश्न व उत्तर (25)' : 'Important Questions (25)'}
+              {isHi ? 'महत्वपूर्ण प्रश्न व उत्तर (40)' : 'Important Questions (40)'}
             </button>
             <button
               type="button"
@@ -292,9 +292,9 @@ export function PreviousPapersPage({
               <div className="flex flex-wrap gap-1.5" role="group" aria-label={isHi ? 'विषय चुनें' : 'Filter by subject'}>
                 {(
                   [
-                    { id: 'all', label: isHi ? 'सभी (25: गणित + विज्ञान)' : 'All (25)' },
+                    { id: 'all', label: isHi ? 'सभी (40: गणित + विज्ञान)' : 'All (40)' },
                     { id: 'math', label: isHi ? 'गणित (10)' : 'Mathematics (10)' },
-                    { id: 'science', label: isHi ? 'विज्ञान (15)' : 'Science (15)' },
+                    { id: 'science', label: isHi ? 'विज्ञान (30)' : 'Science (30)' },
                   ] as const
                 ).map((opt) => (
                   <button
@@ -323,10 +323,10 @@ export function PreviousPapersPage({
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={isHi ? 'विज्ञान शाखा चुनें' : 'Filter Science branch'}>
                 {(
                   [
-                    { id: 'all', label: isHi ? 'सभी विज्ञान (15)' : 'All Science (15)' },
-                    { id: 'physics', label: isHi ? 'भौतिक विज्ञान / Physics (5)' : 'Physics (5)' },
-                    { id: 'chemistry', label: isHi ? 'रसायन विज्ञान / Chemistry (5)' : 'Chemistry (5)' },
-                    { id: 'biology', label: isHi ? 'जीव विज्ञान / Biology (5)' : 'Biology (5)' },
+                    { id: 'all', label: isHi ? 'सभी विज्ञान (30)' : 'All Science (30)' },
+                    { id: 'physics', label: isHi ? 'भौतिक विज्ञान / Physics (10)' : 'Physics (10)' },
+                    { id: 'chemistry', label: isHi ? 'रसायन विज्ञान / Chemistry (10)' : 'Chemistry (10)' },
+                    { id: 'biology', label: isHi ? 'जीव विज्ञान / Biology (10)' : 'Biology (10)' },
                   ] as const
                 ).map((b) => (
                   <button
@@ -402,17 +402,17 @@ export function PreviousPapersPage({
             },
             {
               key: 'physics',
-              title: isHi ? 'विज्ञान: भौतिक विज्ञान (Physics) — 5 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Physics — 5 Important Board Questions',
+              title: isHi ? 'विज्ञान: भौतिक विज्ञान (Physics) — 10 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Physics — 10 Important Board Questions',
               items: physicsQuestions,
             },
             {
               key: 'chemistry',
-              title: isHi ? 'विज्ञान: रसायन विज्ञान (Chemistry) — 5 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Chemistry — 5 Important Board Questions',
+              title: isHi ? 'विज्ञान: रसायन विज्ञान (Chemistry) — 10 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Chemistry — 10 Important Board Questions',
               items: chemistryQuestions,
             },
             {
               key: 'biology',
-              title: isHi ? 'विज्ञान: जीव विज्ञान (Biology) — 5 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Biology — 5 Important Board Questions',
+              title: isHi ? 'विज्ञान: जीव विज्ञान (Biology) — 10 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Biology — 10 Important Board Questions',
               items: biologyQuestions,
             },
           ]

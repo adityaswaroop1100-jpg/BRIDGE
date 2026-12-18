@@ -27,6 +27,21 @@ export type PyqDiagramId =
   | 'sci_nephron'
   | 'sci_reflex_arc'
   | 'sci_sex_determination'
+  | 'sci_concave_mirror_ray'
+  | 'sci_convex_lens_ray'
+  | 'sci_hypermetropia_prism'
+  | 'sci_series_parallel_combo'
+  | 'sci_domestic_circuit'
+  | 'sci_thermal_decomp'
+  | 'sci_bleaching_washing_soda'
+  | 'sci_ionic_mgcl2'
+  | 'sci_roasting_calcination'
+  | 'sci_ethanol_reactions'
+  | 'sci_stomata_guard'
+  | 'sci_digestive_villi'
+  | 'sci_glucose_pathways'
+  | 'sci_phototropism_auxin'
+  | 'sci_energy_pyramid_10'
 
 export interface ImportantBoardQuestion {
   id: string
@@ -804,5 +819,441 @@ export const IMPORTANT_BOARD_QUESTIONS: ImportantBoardQuestion[] = [
     ],
     finalAnswer: 'Dihybrid F₂ ratio = 9 : 3 : 3 : 1; Human sex probability = 50% XX (girl) : 50% XY (boy).',
     examinerTip: 'In sex determination, draw the cross showing gametes (X from mother; X and Y from father) for full marks.',
+  },
+
+  // ============================================================
+  // SCIENCE — PHYSICS (Questions 6–10)
+  // ============================================================
+  {
+    id: 'sci-phy-q6-concave-mirror',
+    subject: 'science',
+    scienceBranch: 'physics',
+    chapter: 'Ch 9: Light — Spherical Mirrors',
+    sourceTag: 'CBSE 2024 Science Q36 & 2023 Q29 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) An object is placed at 15 cm in front of a concave mirror of focal length 10 cm. Find the position, nature, and magnification of the image. (b) Draw a ray diagram when an object is placed between C and F.',
+    diagramId: 'sci_concave_mirror_ray',
+    diagramCaption: 'Concave mirror (f = −10 cm, u = −15 cm between F and C) forming a real, inverted, magnified image beyond C at v = −30 cm.',
+    answerSteps: [
+      {
+        label: 'Given (Sign Convention)',
+        text: 'Concave mirror: u = −15 cm, f = −10 cm.',
+      },
+      {
+        label: 'Mirror Formula',
+        text: '1/f = 1/v + 1/u ⇒ 1/v = 1/f − 1/u = 1/(−10) − 1/(−15) = −1/10 + 1/15 = (−3 + 2)/30 = −1/30 ⇒ v = −30 cm.',
+      },
+      {
+        label: 'Magnification & Nature',
+        text: 'm = −v / u = −(−30) / (−15) = −2. Negative m ⇒ Real and inverted image; |m| = 2 ⇒ Magnified (2× size), formed 30 cm in front of mirror (beyond C).',
+      },
+    ],
+    finalAnswer: 'v = −30 cm (in front of mirror), m = −2; Real, inverted, and magnified.',
+    examinerTip: 'Never forget the minus sign in m = −v/u for mirrors (unlike lenses where m = +v/u).',
+  },
+  {
+    id: 'sci-phy-q7-convex-lens',
+    subject: 'science',
+    scienceBranch: 'physics',
+    chapter: 'Ch 9: Light — Convex Lens Numerical',
+    sourceTag: 'CBSE 2025 Science Q34 & 2022 Term 2 • 5 Marks',
+    marks: 5,
+    question:
+      'A 5 cm tall object is placed perpendicular to the principal axis of a convex lens of focal length 12 cm at a distance of 20 cm from it. Find the position, nature, and size of the image formed.',
+    diagramId: 'sci_convex_lens_ray',
+    diagramCaption: 'Convex lens (f = +12 cm, u = −20 cm between F₁ and 2F₁) forming real, inverted image beyond 2F₂ at v = +30 cm.',
+    answerSteps: [
+      {
+        label: 'Given Values',
+        text: 'h = +5 cm, f = +12 cm (convex lens), u = −20 cm.',
+      },
+      {
+        label: 'Lens Formula',
+        text: '1/f = 1/v − 1/u ⇒ 1/v = 1/f + 1/u = 1/12 + 1/(−20) = (5 − 3)/60 = 2/60 = 1/30 ⇒ v = +30 cm.',
+      },
+      {
+        label: 'Image Size & Nature',
+        text: 'm = v / u = 30 / (−20) = −1.5. Height h′ = m × h = −1.5 × 5 = −7.5 cm. Image is real, inverted, and 7.5 cm tall on the other side of the lens.',
+      },
+    ],
+    finalAnswer: 'v = +30 cm, h′ = −7.5 cm; Real, inverted, and magnified.',
+    examinerTip: 'Check reasonableness: u = −20 cm lies between F₁ (12 cm) and 2F₁ (24 cm), so image MUST form beyond 2F₂ (+30 cm > 24 cm).',
+  },
+  {
+    id: 'sci-phy-q8-hypermetropia-prism',
+    subject: 'science',
+    scienceBranch: 'physics',
+    chapter: 'Ch 10: Human Eye & Colourful World',
+    sourceTag: 'CBSE 2024 Science Q35 & 2023 Q36 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) State two causes of Hypermetropia (far-sightedness) and show its correction with a ray diagram. (b) Why does white light split into seven colours through a glass prism, and which colour bends the least?',
+    diagramId: 'sci_hypermetropia_prism',
+    diagramCaption: 'Hypermetropia correction using a convex lens (converges rays onto retina) and dispersion VIBGYOR through a prism.',
+    answerSteps: [
+      {
+        label: '(a) Causes of Hypermetropia',
+        text: '(i) Focal length of the eye lens is too long. (ii) Eyeball has become too small. Nearby objects focus behind the retina.',
+      },
+      {
+        label: '(a) Correction',
+        text: 'Corrected using a Convex (converging) lens of suitable positive power, which converges incoming rays so they focus cleanly on the retina.',
+      },
+      {
+        label: '(b) Dispersion in Prism',
+        text: 'Different colours of white light travel at different speeds in glass and bend by different angles. Red (longest wavelength) bends the least; Violet (shortest wavelength) bends the most.',
+      },
+    ],
+    finalAnswer: 'Corrected by Convex lens (+ power); Red bends the least and Violet bends the most.',
+    examinerTip: 'Remember: Myopia = Concave lens (My-Con); Hypermetropia = Convex lens.',
+  },
+  {
+    id: 'sci-phy-q9-series-parallel',
+    subject: 'science',
+    scienceBranch: 'physics',
+    chapter: 'Ch 11: Electricity (Mixed Circuits)',
+    sourceTag: 'CBSE 2024 Science Q30 & 2023 Q33 • 5 Marks',
+    marks: 5,
+    question:
+      'A 4 Ω resistor is connected in series with a parallel combination of 6 Ω and 3 Ω resistors across a 12 V battery. Calculate: (a) total equivalent resistance, (b) total current in the circuit, and (c) potential difference across the 4 Ω resistor.',
+    diagramId: 'sci_series_parallel_combo',
+    diagramCaption: 'Mixed circuit: 4 Ω in series with (6 Ω ∥ 3 Ω) across a 12 V DC source.',
+    answerSteps: [
+      {
+        label: '(a) Parallel Block (6 Ω ∥ 3 Ω)',
+        text: '1/Rp = 1/6 + 1/3 = (1 + 2)/6 = 3/6 = 1/2 ⇒ Rp = 2 Ω.',
+      },
+      {
+        label: '(a) Total Resistance Req',
+        text: 'Req = 4 Ω + Rp = 4 + 2 = 6 Ω.',
+      },
+      {
+        label: '(b) Total Current I',
+        text: 'By Ohm’s Law: I = V / Req = 12 V / 6 Ω = 2 A.',
+      },
+      {
+        label: '(c) Voltage across 4 Ω',
+        text: 'V₄ = I × R₄ = 2 A × 4 Ω = 8 V (remaining 4 V drops across the parallel block).',
+      },
+    ],
+    finalAnswer: 'Req = 6 Ω, Total Current I = 2 A, Potential difference across 4 Ω = 8 V.',
+    examinerTip: 'Always check voltage conservation: V₄ + Vp = 8 V + 4 V = 12 V (matches battery).',
+  },
+  {
+    id: 'sci-phy-q10-domestic-circuit',
+    subject: 'science',
+    scienceBranch: 'physics',
+    chapter: 'Ch 12: Domestic Electric Circuits',
+    sourceTag: 'CBSE 2024 Science Q29 & 2022 Term 2 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) Differentiate between overloading and short-circuiting. (b) Why are household appliances connected in parallel? (c) An electric oven of 2 kW power is operated in a 220 V domestic circuit with a 5 A current rating. What result do you expect?',
+    diagramId: 'sci_domestic_circuit',
+    diagramCaption: 'Domestic parallel circuit with Live (220 V), Neutral (0 V), Earth wire, and Main Fuse.',
+    answerSteps: [
+      {
+        label: '(a) Overloading vs Short-Circuit',
+        text: 'Short-circuiting occurs when live and neutral wires come into direct contact (resistance → 0, huge current). Overloading occurs when total current drawn exceeds safe wire/fuse capacity (e.g., too many appliances on one socket).',
+      },
+      {
+        label: '(b) Why Parallel?',
+        text: '(i) Every appliance gets full 220 V potential difference. (ii) Each appliance can be switched ON/OFF independently without affecting others.',
+      },
+      {
+        label: '(c) Oven Current Calculation',
+        text: 'P = 2 kW = 2000 W, V = 220 V. I = P / V = 2000 / 220 = 9.09 A. Since 9.09 A > 5 A rating, the circuit will overload and the 5 A fuse will melt/blow immediately.',
+      },
+    ],
+    finalAnswer: 'Oven draws 9.09 A (> 5 A), causing overloading and blowing the 5 A fuse.',
+    examinerTip: 'Always convert kW to Watts (2 kW = 2000 W) before computing I = P / V.',
+  },
+
+  // ============================================================
+  // SCIENCE — CHEMISTRY (Questions 6–10)
+  // ============================================================
+  {
+    id: 'sci-chem-q6-thermal-decomp',
+    subject: 'science',
+    scienceBranch: 'chemistry',
+    chapter: 'Ch 1: Types of Chemical Reactions',
+    sourceTag: 'CBSE 2025 Science Q27 & 2023 Q22 • 5 Marks',
+    marks: 5,
+    question:
+      'Write balanced chemical equations and state the colour/gas observations when: (a) Ferrous sulphate crystals (FeSO₄·7H₂O) are heated strongly. (b) Lead nitrate (Pb(NO₃)₂) is heated in a boiling tube. (c) Aqueous BaCl₂ is mixed with Na₂SO₄.',
+    diagramId: 'sci_thermal_decomp',
+    diagramCaption: 'Thermal decomposition of FeSO₄ (green → brown Fe₂O₃ + SO₂/SO₃) and Pb(NO₃)₂ (brown NO₂ fumes).',
+    answerSteps: [
+      {
+        label: '(a) Ferrous Sulphate',
+        text: '2FeSO₄(s) —(Δ)→ Fe₂O₃(s) + SO₂(g) + SO₃(g). Green crystals turn reddish-brown (Fe₂O₃) with smell of burning sulphur (SO₂, SO₃).',
+      },
+      {
+        label: '(b) Lead Nitrate',
+        text: '2Pb(NO₃)₂(s) —(Δ)→ 2PbO(s) + 4NO₂(g) + O₂(g). Brown fumes of nitrogen dioxide (NO₂) evolve, leaving yellow residue of lead oxide (PbO).',
+      },
+      {
+        label: '(c) Double Displacement',
+        text: 'BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s)↓ + 2NaCl(aq). An insoluble white precipitate of barium sulphate (BaSO₄) is formed immediately.',
+      },
+    ],
+    finalAnswer: 'SO₂/SO₃ (burning sulphur), NO₂ (brown fumes), and BaSO₄ (white precipitate).',
+    examinerTip: 'In CBSE Chemistry, mention BOTH the balanced equation AND the colour/odour observation.',
+  },
+  {
+    id: 'sci-chem-q7-bleaching-washing-soda',
+    subject: 'science',
+    scienceBranch: 'chemistry',
+    chapter: 'Ch 2: Acids, Bases & Salts (Salts)',
+    sourceTag: 'CBSE 2024 Science Q27 & 2023 Q26 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) Write the chemical formula, preparation equation, and two uses of: (i) Bleaching Powder, (ii) Washing Soda. (b) Why does dry HCl gas not change the colour of dry blue litmus paper?',
+    diagramId: 'sci_bleaching_washing_soda',
+    diagramCaption: 'Industrial preparation of Bleaching Powder (CaOCl₂) and Washing Soda (Na₂CO₃·10H₂O).',
+    answerSteps: [
+      {
+        label: '(a)(i) Bleaching Powder (CaOCl₂)',
+        text: 'Prepared by passing Cl₂ over dry slaked lime: Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O. Uses: (1) Disinfecting drinking water, (2) Bleaching cotton/linen in textiles.',
+      },
+      {
+        label: '(a)(ii) Washing Soda (Na₂CO₃·10H₂O)',
+        text: 'Prepared by recrystallisation of sodium carbonate: Na₂CO₃ + 10H₂O → Na₂CO₃·10H₂O. Uses: (1) Removing permanent hardness of water, (2) Glass, soap, and paper industries.',
+      },
+      {
+        label: '(b) Dry HCl vs Dry Litmus',
+        text: 'HCl gas produces H⁺ (or H₃O⁺) ions only in the presence of water. In dry state, no H⁺ ions are released, so litmus colour does not change.',
+      },
+    ],
+    finalAnswer: 'Bleaching powder = CaOCl₂; Washing soda = Na₂CO₃·10H₂O; H⁺ ions form only in water.',
+    examinerTip: 'Always write "10H₂O" (water of crystallisation) in Washing Soda’s formula.',
+  },
+  {
+    id: 'sci-chem-q8-ionic-mgcl2',
+    subject: 'science',
+    scienceBranch: 'chemistry',
+    chapter: 'Ch 3: Ionic Bond Formation',
+    sourceTag: 'CBSE 2024 Science Q28 & 2022 Term 2 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) Show the formation of Magnesium Chloride (MgCl₂) by transfer of electrons using electron-dot structures (Atomic numbers: Mg = 12, Cl = 17). (b) Why do ionic compounds have high melting points and conduct electricity only in molten/aqueous state?',
+    diagramId: 'sci_ionic_mgcl2',
+    diagramCaption: 'Electron transfer from Mg (2,8,2) to two Cl atoms (2,8,7) forming Mg²⁺ and two Cl⁻ ions.',
+    answerSteps: [
+      {
+        label: '(a) Electron Configuration',
+        text: 'Mg (12): 2, 8, 2 (2 valence electrons). Cl (17): 2, 8, 7 (7 valence electrons, needs 1 electron).',
+      },
+      {
+        label: '(a) Electron Transfer',
+        text: 'Mg loses 2 electrons to form Mg²⁺ (2, 8). Two Cl atoms each gain 1 electron to form two Cl⁻ (2, 8, 8) ions ⇒ Mg²⁺ [Cl⁻]₂ (MgCl₂).',
+      },
+      {
+        label: '(b) Melting Point & Conductivity',
+        text: 'High melting point: strong electrostatic force of attraction between oppositely charged ions requires huge heat to break. Conductivity: in solid state ions are fixed; in molten/aqueous state ions are free to move and conduct current.',
+      },
+    ],
+    finalAnswer: 'Mg → Mg²⁺ + 2e⁻; 2Cl + 2e⁻ → 2Cl⁻ ⇒ MgCl₂; free ions conduct in molten/aqueous state.',
+    examinerTip: 'Show both valence shells clearly and write the charges (Mg²⁺ and 2 Cl⁻) in the final bracket.',
+  },
+  {
+    id: 'sci-chem-q9-roasting-calcination',
+    subject: 'science',
+    scienceBranch: 'chemistry',
+    chapter: 'Ch 3: Metallurgy (Extraction of Metals)',
+    sourceTag: 'CBSE 2024 Science Q23 & 2023 Q34 • 3 Marks',
+    marks: 3,
+    question:
+      'Differentiate between Roasting and Calcination with one balanced chemical equation each for Zinc ores. How is the metal then obtained from Zinc oxide?',
+    diagramId: 'sci_roasting_calcination',
+    diagramCaption: 'Roasting (ZnS + O₂ → ZnO + SO₂) vs Calcination (ZnCO₃ → ZnO + CO₂) followed by C reduction.',
+    answerSteps: [
+      {
+        label: 'Roasting (Sulphide Ore)',
+        text: 'Heating sulphide ore strongly in the presence of excess air: 2ZnS(s) + 3O₂(g) —(Δ)→ 2ZnO(s) + 2SO₂(g).',
+      },
+      {
+        label: 'Calcination (Carbonate Ore)',
+        text: 'Heating carbonate ore strongly in limited air: ZnCO₃(s) —(Δ)→ ZnO(s) + CO₂(g).',
+      },
+      {
+        label: 'Reduction to Metal',
+        text: 'Zinc oxide is reduced by heating with carbon (coke): ZnO(s) + C(s) —(Δ)→ Zn(s) + CO(g).',
+      },
+    ],
+    finalAnswer: 'Roasting = excess air (sulphide); Calcination = limited air (carbonate); ZnO reduced with C.',
+    examinerTip: 'Remember: Roasting → Sulphide (SO₂ gas); Calcination → Carbonate (CO₂ gas).',
+  },
+  {
+    id: 'sci-chem-q10-ethanol-homologous',
+    subject: 'science',
+    scienceBranch: 'chemistry',
+    chapter: 'Ch 4: Carbon Compounds (Ethanol & Ethanoic Acid)',
+    sourceTag: 'CBSE 2025 Science Q34(b) & 2023 Q34 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) Define homologous series and state two characteristics. (b) Write balanced equations for the reaction of Ethanol with: (i) Sodium metal, (ii) Conc. H₂SO₄ at 443 K. (c) How does Ethanoic acid react with NaHCO₃?',
+    diagramId: 'sci_ethanol_reactions',
+    diagramCaption: 'Ethanol reactions (with Na → H₂; with conc. H₂SO₄ at 443 K → Ethene) and Ethanoic acid + NaHCO₃ → CO₂.',
+    answerSteps: [
+      {
+        label: '(a) Homologous Series',
+        text: 'A series of organic compounds with the same functional group where successive members differ by a −CH₂− unit (14 u mass) and share similar chemical properties.',
+      },
+      {
+        label: '(b) Ethanol Reactions',
+        text: '(i) 2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂(g)↑ (Sodium ethoxide + H₂). (ii) CH₃CH₂OH —(conc. H₂SO₄, 443 K)→ CH₂=CH₂ + H₂O (Ethene; dehydration).',
+      },
+      {
+        label: '(c) Ethanoic Acid + NaHCO₃',
+        text: 'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂(g)↑ (brisk effervescence turns lime water milky).',
+      },
+    ],
+    finalAnswer: 'Successive members differ by −CH₂− (14 u); Ethanol dehydrates to Ethene at 443 K.',
+    examinerTip: 'Write "conc. H₂SO₄, 443 K" on the arrow for dehydration of ethanol to ethene.',
+  },
+
+  // ============================================================
+  // SCIENCE — BIOLOGY (Questions 6–10)
+  // ============================================================
+  {
+    id: 'sci-bio-q6-photosynthesis-stomata',
+    subject: 'science',
+    scienceBranch: 'biology',
+    chapter: 'Ch 5: Life Processes (Photosynthesis)',
+    sourceTag: 'CBSE 2024 Science Q24 & 2023 Q21 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) Write the balanced equation for photosynthesis and list the three main events occurring during the process. (b) Explain how guard cells regulate the opening and closing of stomatal pores.',
+    diagramId: 'sci_stomata_guard',
+    diagramCaption: 'Open vs closed stomata controlled by turgidity of bean-shaped guard cells.',
+    answerSteps: [
+      {
+        label: '(a) Balanced Equation',
+        text: '6CO₂ + 12H₂O —(Chlorophyll, Sunlight)→ C₆H₁₂O₆ + 6O₂ + 6H₂O.',
+      },
+      {
+        label: '(a) Three Events',
+        text: '(1) Absorption of light energy by chlorophyll. (2) Conversion of light energy to chemical energy and splitting of water into H₂ and O₂. (3) Reduction of CO₂ to carbohydrates.',
+      },
+      {
+        label: '(b) Guard Cell Regulation',
+        text: 'When water flows into guard cells, they swell (become turgid) and the stomatal pore opens. When guard cells lose water, they shrink (become flaccid) and the pore closes.',
+      },
+    ],
+    finalAnswer: 'Guard cells swell (water in) → pore opens; guard cells shrink (water out) → pore closes.',
+    examinerTip: 'In desert plants, stomata open at night to take up CO₂ and reduce water loss.',
+  },
+  {
+    id: 'sci-bio-q7-human-digestion',
+    subject: 'science',
+    scienceBranch: 'biology',
+    chapter: 'Ch 5: Life Processes (Human Digestion)',
+    sourceTag: 'CBSE 2024 Science Q30 & 2022 Term 2 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) State the role of HCl, Pepsin, and Mucus in the human stomach. (b) How does bile juice help in digestion of fats even though it has no enzymes? (c) State the function of villi in the small intestine.',
+    diagramId: 'sci_digestive_villi',
+    diagramCaption: 'Stomach glands (HCl, Pepsin, Mucus), Bile emulsification of fat globules, and absorptive Villi.',
+    answerSteps: [
+      {
+        label: '(a) Stomach Secretions',
+        text: 'HCl: kills bacteria and creates acidic medium for pepsin. Pepsin: digests proteins into peptones. Mucus: protects inner stomach lining from HCl.',
+      },
+      {
+        label: '(b) Bile Juice',
+        text: 'Bile makes acidic food alkaline for pancreatic enzymes and emulsifies large fat globules into smaller droplets, increasing surface area for lipase action.',
+      },
+      {
+        label: '(c) Villi',
+        text: 'Finger-like projections in the small intestine that vastly increase surface area for rapid absorption of digested food into blood capillaries.',
+      },
+    ],
+    finalAnswer: 'HCl activates pepsin; Bile emulsifies fats; Villi maximise nutrient absorption.',
+    examinerTip: 'Use the keyword "emulsification" for bile juice and "surface area" for villi.',
+  },
+  {
+    id: 'sci-bio-q8-glucose-pathways',
+    subject: 'science',
+    scienceBranch: 'biology',
+    chapter: 'Ch 5: Life Processes (Respiration)',
+    sourceTag: 'CBSE 2025 Science Q29 & 2023 Q28 • 5 Marks',
+    marks: 5,
+    question:
+      'Draw a flow chart showing the three pathways of breakdown of glucose in living organisms. Why do muscle cramps occur during sudden vigorous exercise?',
+    diagramId: 'sci_glucose_pathways',
+    diagramCaption: 'Glucose (6C) → Pyruvate (3C) branching into Yeast (Ethanol+CO₂), Muscle (Lactic acid), and Mitochondria (CO₂+H₂O).',
+    answerSteps: [
+      {
+        label: 'Common Step (Cytoplasm)',
+        text: 'Glucose (6-carbon) breaks down into Pyruvate (3-carbon) + Energy in the cytoplasm of all cells.',
+      },
+      {
+        label: 'Three Pathways of Pyruvate',
+        text: '(1) Absence of O₂ (Yeast): Ethanol + CO₂ + Energy (2 ATP). (2) Lack of O₂ (Muscle cells): Lactic acid + Energy. (3) Presence of O₂ (Mitochondria): CO₂ + H₂O + Energy (38 ATP).',
+      },
+      {
+        label: 'Muscle Cramps',
+        text: 'During vigorous exercise, oxygen demand exceeds supply; muscle cells respire anaerobically, producing lactic acid whose build-up causes cramps.',
+      },
+    ],
+    finalAnswer: 'Yeast → Ethanol + CO₂; Muscle (lack of O₂) → Lactic acid (cramps); Mitochondria → CO₂ + H₂O.',
+    examinerTip: 'Write the number of carbons: Glucose (6C) → Pyruvate (3C) → Ethanol (2C) / Lactic acid (3C).',
+  },
+  {
+    id: 'sci-bio-q9-hormones-tropism',
+    subject: 'science',
+    scienceBranch: 'biology',
+    chapter: 'Ch 6: Control & Coordination (Hormones)',
+    sourceTag: 'CBSE 2024 Science Q25 & 2023 Q31 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) How does Auxin promote phototropism (bending of a plant shoot towards light)? (b) Name the endocrine gland and one function each for: (i) Insulin, (ii) Adrenaline, (iii) Thyroxine.',
+    diagramId: 'sci_phototropism_auxin',
+    diagramCaption: 'Auxin diffusing to the shaded side of shoot tip, causing faster cell elongation and bending toward light.',
+    answerSteps: [
+      {
+        label: '(a) Auxin & Phototropism',
+        text: 'When light falls from one side, Auxin diffuses towards the shaded side of the shoot. Higher auxin stimulates cells on the shaded side to grow longer, bending the stem towards light.',
+      },
+      {
+        label: '(b)(i) Insulin',
+        text: 'Gland: Pancreas. Function: Regulates blood sugar level (deficiency causes diabetes).',
+      },
+      {
+        label: '(b)(ii) & (iii) Adrenaline & Thyroxine',
+        text: 'Adrenaline (Adrenal gland): prepares body for emergency ("fight or flight": faster heartbeat & breathing). Thyroxine (Thyroid gland): regulates carbohydrate, protein, and fat metabolism (needs Iodine).',
+      },
+    ],
+    finalAnswer: 'Auxin elongates shaded-side cells; Insulin (Pancreas), Adrenaline (Adrenal), Thyroxine (Thyroid).',
+    examinerTip: 'Always specify "shaded side" for auxin accumulation—it is the key marking point.',
+  },
+  {
+    id: 'sci-bio-q10-ecosystem-10percent',
+    subject: 'science',
+    scienceBranch: 'biology',
+    chapter: 'Ch 13: Our Environment (Energy Flow & Ozone)',
+    sourceTag: 'CBSE 2025 Science Q24 & 2023 Q24 • 5 Marks',
+    marks: 5,
+    question:
+      '(a) State the 10% Law of energy flow. If 20,000 J of solar energy falls on green plants (which capture 1%), how much energy reaches the Lion in: Grass → Deer → Lion? (b) What is biological magnification? (c) How are CFCs linked to ozone depletion?',
+    diagramId: 'sci_energy_pyramid_10',
+    diagramCaption: 'Trophic pyramid: Solar (20,000 J) → Grass (200 J, 1%) → Deer (20 J, 10%) → Lion (2 J, 10%).',
+    answerSteps: [
+      {
+        label: '(a) 10% Law & Calculation',
+        text: 'Only 10% of energy at one trophic level is transferred to the next. Plants capture 1% of 20,000 J = 200 J. Deer gets 10% of 200 J = 20 J. Lion gets 10% of 20 J = 2 J.',
+      },
+      {
+        label: '(b) Biological Magnification',
+        text: 'Progressive increase in concentration of non-biodegradable toxic chemicals (like DDT) at each successive trophic level—highest in top carnivores/humans.',
+      },
+      {
+        label: '(c) Ozone Depletion',
+        text: 'Chlorofluorocarbons (CFCs) from refrigerants/aerosols break down stratospheric ozone (O₃), thinning the shield that blocks harmful UV radiation.',
+      },
+    ],
+    finalAnswer: 'Grass = 200 J, Deer = 20 J, Lion = 2 J; CFCs deplete the stratospheric O₃ layer.',
+    examinerTip: 'Watch the 1% solar capture trap! Plants capture 1% of sunlight, then 10% applies from Grass → Deer → Lion.',
   },
 ]
