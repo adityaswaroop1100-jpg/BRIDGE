@@ -32,12 +32,12 @@ export function ControlPanel({ parameters, values, lang, onChange, onReset }: Pr
             const val = values[p.id] ?? p.default_value
             const label = lang === 'hi' ? p.label_hi : p.label_en
             return (
-              <div key={p.id} className="space-y-1.5">
+              <div key={p.id} className="rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <label htmlFor={`param-${p.id}`} className="font-bold text-[var(--text-primary)]">
                     {label}
                   </label>
-                  <span className="font-mono font-extrabold text-[var(--accent-amber-text)]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-accent)] border border-[var(--border-accent)] font-mono font-extrabold text-[var(--accent-violet-text)]">
                     {val} {p.unit}
                   </span>
                 </div>
@@ -50,7 +50,7 @@ export function ControlPanel({ parameters, values, lang, onChange, onReset }: Pr
                   value={val}
                   onChange={(e) => onChange(p.id, Number(e.target.value))}
                   aria-valuetext={`${val} ${p.unit}`}
-                  className="w-full h-2 rounded-lg cursor-pointer accent-[#FFC83D]"
+                  className="w-full h-2 rounded-lg cursor-pointer accent-[#82CC4E]"
                 />
                 <div className="flex justify-between text-[11px] text-[var(--text-muted)] font-mono">
                   <span>{p.min_value} {p.unit}</span>

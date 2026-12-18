@@ -100,9 +100,14 @@ export function Stage({
       </div>
 
       <div
-        className={`rounded-2xl border border-[#A7E86B]/30 bg-[#0A1912]/90 backdrop-blur-md p-3 sm:p-4 text-white overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${
+        className={`relative rounded-2xl border border-[#A7E86B]/35 bg-[#08150F] p-3 sm:p-4 text-white overflow-hidden shadow-[inset_0_2px_24px_rgba(0,0,0,0.5),0_14px_34px_rgba(8,22,15,0.28)] ${
           stepMode ? 'science-lab-reduced-motion' : ''
         }`}
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse at 50% 0%, rgba(167, 232, 107, 0.14) 0%, transparent 62%), radial-gradient(rgba(167, 232, 107, 0.12) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 22px 22px',
+        }}
       >
         <style>{`
           @keyframes bridgeFlow {
@@ -161,16 +166,68 @@ export function Stage({
       </div>
 
       {activeStep && (
-        <div className="rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-3.5 space-y-3">
-          <div className="text-xs sm:text-sm" aria-live="polite">
-            <span className="font-extrabold text-[var(--accent-amber-text)]">
-              {lang === 'hi' ? `चरण ${stepIdx + 1}/${totalSteps}` : `Step ${stepIdx + 1} of ${totalSteps}`} •{' '}
+        <div className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
+          {/* Interactive Step Progress Dots */}
+          {totalSteps > 1 && onChangeStepIdx && (
+            <div className="flex items-center gap-1.5" role="group" aria-label={lang === 'hi' ? 'चरण प्रगति' : 'Step progress'}>
+              {Array.from({ length: totalSteps }).map((_, i) => {
+                const isDone = i < stepIdx
+                const isCur = i === stepIdx
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => onChangeStepIdx(i)}
+                    aria-label={lang === 'hi' ? `चरण ${i + 1}` : `Go to step ${i + 1}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      isCur
+                        ? 'flex-[2] bg-gradient-to-r from-[#82CC4E] to-[#A7E86B] shadow-[0_0_8px_rgba(167,232,107,0.55)]'
+                        : isDone
+                          ? 'flex-1 bg-[#2D6A4F]'
+                          : 'flex-1 bg-[var(--border-glass)] hover:bg-[var(--border-accent)]'
+                    }`}
+                  />
+                )
+              })}
+            </div>
+          )}
+
+          <div className="text-xs sm:text-sm leading-relaxed" aria-live="polite">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--surface-accent)] text-[var(--accent-violet-text)] font-extrabold text-[11px] mr-2">
+              {lang === 'hi' ? `चरण ${stepIdx + 1}/${totalSteps}` : `STEP ${stepIdx + 1} / ${totalSteps}`}
+            </span>
+            <span className="font-extrabold text-[var(--text-primary)]">
               {lang === 'hi' ? activeStep.title_hi : activeStep.title_en}:{' '}
             </span>
-            <span className="text-[var(--text-primary)]">
+            <span className="text-[var(--text-secondary)]">
               {lang === 'hi' ? activeStep.narration_hi : activeStep.narration_en}
             </span>
           </div>
+
+          {/* Highlighted Parts on Diagram */}
+          {highlightedPartIds.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span className="text-[11px] font-bold text-[var(--text-muted)]">
+                {lang === 'hi' ? 'आरेख पर देखें:' : 'Focus on diagram:'}
+              </span>
+              {spec.parts
+                .filter((p) => highlightedPartIds.includes(p.id))
+                .map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => onSelectPart(p.id)}
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+                      selectedPartId === p.id
+                        ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]'
+                        : 'bg-[var(--surface-pill)] border-[var(--border-glass)] text-[var(--text-primary)] hover:border-[var(--border-accent)]'
+                    }`}
+                  >
+                    ● {lang === 'hi' ? p.label_hi : p.label_en}
+                  </button>
+                ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {onChangeStepIdx && (
