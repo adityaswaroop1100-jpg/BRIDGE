@@ -4,6 +4,7 @@ import type { VisualSpec } from '../../types/visualSpec'
 import { GlassCard } from '../ui/Primitives'
 import { QUICK_CHECKS } from './quickChecks'
 import { TOPIC_STUDY_NOTES } from './topicStudyNotes'
+import { TOPIC_VIDEOS } from './topicVideos'
 
 interface Props {
   spec: VisualSpec
@@ -17,7 +18,7 @@ interface Props {
   onSelectPart: (partId: string) => void
 }
 
-type GuideTab = 'learn' | 'steps' | 'exam'
+type GuideTab = 'learn' | 'steps' | 'exam' | 'video'
 
 export function TeachingGuideColumn({
   spec,
@@ -32,19 +33,23 @@ export function TeachingGuideColumn({
   const isHi = lang === 'hi'
   const [tab, setTab] = useState<GuideTab>('learn')
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
+  const [videoActive, setVideoActive] = useState(false)
 
   useEffect(() => {
     setQuizChoice(null)
+    setVideoActive(false)
   }, [spec.id])
 
   const quickCheck = QUICK_CHECKS[spec.id]
   const note = TOPIC_STUDY_NOTES[spec.id]
+  const video = TOPIC_VIDEOS[spec.id]
   const selectedPart = spec.parts.find((p) => p.id === selectedPartId) || null
 
   const tabs: { id: GuideTab; label: string }[] = [
-    { id: 'learn', label: isHi ? '1. अवधारणा व सूत्र' : '1. Concept & Formula' },
+    { id: 'learn', label: isHi ? '1. अवधारणा' : '1. Concept' },
     { id: 'steps', label: isHi ? `2. चरण (${spec.steps.length})` : `2. Steps (${spec.steps.length})` },
-    { id: 'exam', label: isHi ? '3. परीक्षा व क्विज़' : '3. Exam & Quiz' },
+    { id: 'exam', label: isHi ? '3. क्विज़' : '3. Exam & Quiz' },
+    { id: 'video', label: isHi ? '4. वीडियो' : '4. Video' },
   ]
 
   return (
@@ -53,11 +58,11 @@ export function TeachingGuideColumn({
       className="space-y-4 min-w-0"
     >
       <GlassCard className="p-4 sm:p-5 space-y-4">
-        {/* Clean 3-Tab Study Switcher */}
+        {/* Clean 4-Tab Study Switcher */}
         <div
           role="tablist"
           aria-label={isHi ? 'अध्ययन अनुभाग' : 'Study guide sections'}
-          className="grid grid-cols-3 gap-1 p-1 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)]"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)]"
         >
           {tabs.map((tItem) => {
             const active = tab === tItem.id
@@ -164,6 +169,28 @@ export function TeachingGuideColumn({
                   {isHi ? selectedPart.description_hi : selectedPart.description_en}
                 </p>
               </div>
+            )}
+
+            {/* Quick Jump to Verified Video Explanation */}
+            {video && (
+              <button
+                type="button"
+                onClick={() => {
+                  setTab('video')
+                  setVideoActive(true)
+                }}
+                className="w-full rounded-xl border border-[#A7E86B]/35 bg-[#08150F] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:border-[#A7E86B] transition cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#A7E86B]">
+                    {isHi ? 'सत्यापित व्याख्या वीडियो' : 'Verified Video Explanation'} • {video.channel}
+                  </p>
+                  <p className="text-xs font-bold text-[#FAF8F2] truncate">{video.title}</p>
+                </div>
+                <span className="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#A7E86B] text-[#0D2016] shrink-0">
+                  ▶ {isHi ? 'देखें' : 'Watch'}
+                </span>
+              </button>
             )}
           </div>
         )}
@@ -328,6 +355,69 @@ export function TeachingGuideColumn({
                 )}
               </div>
             )}
+          </div>
+        )}
+
+        {/* TAB 4: VERIFIED IN-SITE EXPLANATION VIDEO */}
+        {tab === 'video' && video && (
+          <div className="space-y-3.5">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">
+                  {isHi ? 'सत्यापित शिक्षक व्याख्या वीडियो' : 'Authentic Topic Explanation Video'}
+                </p>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--status-repaired-bg)] border border-[var(--status-repaired-border)] text-[var(--status-repaired-text)]">
+                  ✓ {video.channel}
+                </span>
+              </div>
+              <h3 className="text-sm font-bold text-[var(--text-primary)] leading-snug">
+                {video.title}
+              </h3>
+            </div>
+
+            {videoActive ? (
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[var(--border-accent)] bg-black shadow-lg">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  title={video.title}
+                  className="absolute inset-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setVideoActive(true)}
+                className="group relative w-full aspect-video rounded-xl overflow-hidden border border-[#A7E86B]/40 bg-gradient-to-br from-[#0B1C13] via-[#122D1E] to-[#1B4332] flex flex-col items-center justify-center gap-3 p-5 text-center cursor-pointer"
+              >
+                <span className="w-14 h-14 rounded-full bg-gradient-to-b from-[#A7E86B] to-[#82CC4E] text-[#0D2016] flex items-center justify-center text-xl font-black shadow-[0_10px_28px_rgba(167,232,107,0.45)] transition-transform group-hover:scale-110">
+                  ▶
+                </span>
+                <div className="space-y-1 max-w-xs">
+                  <p className="text-sm font-extrabold text-white">
+                    {isHi ? 'BRIDGE में वीडियो चलाएँ' : 'Play Video Inside BRIDGE'}
+                  </p>
+                  <p className="text-[11px] text-[#C6DACD]">
+                    {video.channel} • {isHi ? 'प्राइवेसी-सक्षम प्लेयर (YouTube No-Cookie)' : 'Privacy-enhanced embed (youtube-nocookie)'}
+                  </p>
+                </div>
+              </button>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] pt-1">
+              <span>
+                {isHi ? 'यदि स्कूल नेटवर्क एम्बेड ब्लॉक करता है:' : 'If your school network blocks embeds:'}
+              </span>
+              <a
+                href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[var(--accent-amber-text)] hover:underline"
+              >
+                {isHi ? 'YouTube पर खोलें ↗' : 'Watch on YouTube ↗'}
+              </a>
+            </div>
           </div>
         )}
       </GlassCard>
