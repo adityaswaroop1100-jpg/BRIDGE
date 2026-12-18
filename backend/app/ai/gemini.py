@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout
+import base64
 import io
 import json
 import re
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 import time
 from typing import Any
+import urllib.request
 
 from PIL import Image, ImageOps
 
@@ -144,15 +146,41 @@ def _call_gemini_sync(prompt: str, image_bytes: bytes | None = None, mime_type: 
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY not configured")
 
-    from google import genai
-    from google.genai import types
-
-    client = genai.Client(api_key=settings.gemini_api_key)
-    contents: list[Any] = [prompt]
+    parts: list[dict[str, Any]] = [{"text": prompt}]
     if image_bytes is not None:
-        contents.append(types.Part.from_bytes(data=image_bytes, mime_type=mime_type))
-    response = client.models.generate_content(model=settings.gemini_model, contents=contents)
-    return response.text or ""
+        parts.append(
+            {
+                "inlineData": {
+                    "mimeType": mime_type or "image/jpeg",
+                    "data": base64.b64encode(image_bytes).decode("ascii"),
+                }
+            }
+        )
+
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{settings.gemini_model}:generateContent?key={settings.gemini_api_key}"
+    )
+    body = {
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {
+            "temperature": 0.1,
+            "maxOutputTokens": 1024,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    timeout_sec = max(settings.gemini_timeout_seconds, 18.0)
+    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    candidates = data.get("candidates") or []
+    res_parts = (candidates[0].get("content") or {}).get("parts") or [] if candidates else []
+    return "".join(p.get("text", "") for p in res_parts).strip()
 
 
 def call_gemini_with_timeout(
@@ -178,7 +206,7 @@ def call_gemini_with_timeout(
     if float(_CIRCUIT_STATE["open_until_monotonic"]) > time.monotonic():
         return None
 
-    eff_timeout = timeout_seconds if timeout_seconds is not None else settings.gemini_timeout_seconds
+    eff_timeout = timeout_seconds if timeout_seconds is not None else max(settings.gemini_timeout_seconds, 18.0)
     for attempt in range(max_retries + 1):
         executor = ThreadPoolExecutor(max_workers=1)
         future = executor.submit(_call_gemini_sync, prompt, image_bytes, mime_type)
@@ -354,7 +382,7 @@ def handwriting_to_steps(
                                 spoken = to_spoken(item["latex"], lang=lang)
                             except Exception:
                                 spoken = item["latex"]
-                            enriched.append({**item, "spoken": spoken})
+                            enriched.append({**item, "spoken": spoken, "is_math": True})
                         return {"source": "gemini", "lines": enriched}
             except Exception:
                 pass

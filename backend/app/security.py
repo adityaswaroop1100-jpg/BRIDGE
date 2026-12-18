@@ -10,7 +10,7 @@ import time
 from typing import Callable
 
 from fastapi import HTTPException, Request, Response
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import get_settings
@@ -37,12 +37,18 @@ def validate_and_strip_image(image_bytes: bytes, max_bytes: int | None = None) -
                 raise HTTPException(status_code=415, detail="Unsupported image type. Use PNG, JPEG, or WEBP.")
             img.verify()
 
-        # Re-open cleanly to strip EXIF/metadata in memory before optional Gemini Vision call
+        # Re-open cleanly to auto-orient (EXIF), downscale huge phone photos, and strip EXIF/metadata in memory
         with Image.open(io.BytesIO(image_bytes)) as clean_img:
-            clean_rgb = clean_img.convert("RGB")
+            oriented = ImageOps.exif_transpose(clean_img)
+            clean_rgb = oriented.convert("RGB")
+            if max(clean_rgb.size) > 1600:
+                clean_rgb.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
             out = io.BytesIO()
             save_fmt = "JPEG" if fmt == "JPEG" else ("WEBP" if fmt == "WEBP" else "PNG")
-            clean_rgb.save(out, format=save_fmt)
+            if save_fmt == "JPEG":
+                clean_rgb.save(out, format="JPEG", quality=88, optimize=True)
+            else:
+                clean_rgb.save(out, format=save_fmt)
             mime = f"image/{save_fmt.lower()}"
             return out.getvalue(), mime
     except HTTPException:
