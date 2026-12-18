@@ -19,7 +19,7 @@ interface Props {
   onSelectPart: (partId: string) => void
 }
 
-type GuideTab = 'learn' | 'steps' | 'exam' | 'video'
+type GuideTab = 'learn' | 'steps' | 'exam' | 'video' | 'ai'
 
 export function TeachingGuideColumn({
   spec,
@@ -49,8 +49,9 @@ export function TeachingGuideColumn({
   const tabs: { id: GuideTab; label: string }[] = [
     { id: 'learn', label: isHi ? '1. अवधारणा' : '1. Concept' },
     { id: 'steps', label: isHi ? `2. चरण (${spec.steps.length})` : `2. Steps (${spec.steps.length})` },
-    { id: 'exam', label: isHi ? '3. क्विज़' : '3. Exam & Quiz' },
+    { id: 'exam', label: isHi ? '3. क्विज़' : '3. Quiz' },
     { id: 'video', label: isHi ? '4. वीडियो' : '4. Video' },
+    { id: 'ai', label: isHi ? '5. AI ट्यूटर' : '5. AI Tutor' },
   ]
 
   return (
@@ -59,11 +60,11 @@ export function TeachingGuideColumn({
       className="space-y-4 min-w-0"
     >
       <GlassCard className="p-4 sm:p-5 space-y-4">
-        {/* Clean 4-Tab Study Switcher */}
+        {/* Clean 5-Tab Study Switcher */}
         <div
           role="tablist"
           aria-label={isHi ? 'अध्ययन अनुभाग' : 'Study guide sections'}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)]"
+          className="grid grid-cols-2 sm:grid-cols-5 gap-1 p-1 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)]"
         >
           {tabs.map((tItem) => {
             const active = tab === tItem.id
@@ -445,6 +446,57 @@ export function TeachingGuideColumn({
                 {isHi ? 'YouTube पर खोलें ↗' : 'Watch on YouTube ↗'}
               </a>
             </div>
+          </div>
+        )}
+
+        {/* TAB 5: DEDICATED GROUNDED AI TUTOR */}
+        {tab === 'ai' && (
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">
+                {isHi ? 'Gemini 2.5 Flash • आरेख आधारित AI ट्यूटर' : 'Gemini 2.5 Flash • Grounded Diagram Tutor'}
+              </p>
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                {isHi
+                  ? 'इस विषय के बारे में कोई भी सवाल पूछें — उत्तर केवल सत्यापित आरेख और NCERT सिद्धांतों पर आधारित होंगे।'
+                  : 'Ask any doubt about this diagram — answers stay strictly grounded in the verified VisualSpec and CBSE Class 10 concepts.'}
+              </p>
+            </div>
+
+            <GroundedAiTutorBox
+              mode="science_visual"
+              lang={lang}
+              contextKey={`tab-${spec.id}`}
+              titleEn={`Ask AI Tutor: ${spec.title_en}`}
+              titleHi={`AI ट्यूटर से पूछें: ${spec.title_hi}`}
+              suggestions={
+                isHi
+                  ? [
+                      'सरल भाषा में समझाएँ',
+                      'मुख्य सूत्र व नियम क्या है?',
+                      'बोर्ड परीक्षा में कौन-सी गलती से बचें?',
+                      'दैनिक जीवन का उदाहरण दें',
+                    ]
+                  : [
+                      'Explain in simple words',
+                      'Key formula & rule?',
+                      'Common board mistake?',
+                      'Real-life example?',
+                    ]
+              }
+              context={{
+                title: isHi ? spec.title_hi : spec.title_en,
+                short_desc: isHi ? spec.short_desc_hi : spec.short_desc_en,
+                long_desc: isHi ? spec.long_desc_hi : spec.long_desc_en,
+                formula: note?.keyFormula ?? '',
+                common_mistake: note?.commonMistake ?? '',
+                real_life: note?.realLifeExample ?? '',
+                parts: spec.parts.map((p) => ({
+                  label: isHi ? p.label_hi : p.label_en,
+                  description: isHi ? p.description_hi : p.description_en,
+                })),
+              }}
+            />
           </div>
         )}
       </GlassCard>
