@@ -177,14 +177,29 @@ export function StudentShell({
     }
   }, [])
 
-  const desktopLinks: { id: PageId; label: string; icon: ReactNode }[] = [
-    { id: 'home', label: lang === 'hi' ? 'होम' : 'Home', icon: <IconGraduation size={18} /> },
-    { id: 'diagnostic', label: lang === 'hi' ? 'हल जाँचें' : 'Analyze Solution', icon: <IconSearchAlert size={18} /> },
-    { id: 'course', label: lang === 'hi' ? 'मेरा पाठ्यक्रम' : 'My Learning', icon: <IconClock size={18} /> },
-    { id: 'science', label: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab', icon: <IconLayers size={18} /> },
-    { id: 'pyq', label: lang === 'hi' ? 'पिछले प्रश्न-पत्र' : 'CBSE PYQs', icon: <IconCheckCircle size={18} /> },
-    { id: 'dna', label: lang === 'hi' ? 'गलती प्रोफ़ाइल' : 'Mistake Profile', icon: <IconTrendUp size={18} /> },
-    { id: 'privacy', label: sh.settings, icon: <IconUser size={18} /> },
+  const desktopGroups: { title: string; items: { id: PageId; label: string; icon: ReactNode }[] }[] = [
+    {
+      title: lang === 'hi' ? 'अध्ययन' : 'Workspace',
+      items: [
+        { id: 'home', label: lang === 'hi' ? 'होम' : 'Home', icon: <IconGraduation size={17} /> },
+        { id: 'diagnostic', label: lang === 'hi' ? 'हल जाँचें' : 'Analyze Solution', icon: <IconSearchAlert size={17} /> },
+        { id: 'course', label: lang === 'hi' ? 'मेरा पाठ्यक्रम' : 'My Learning', icon: <IconClock size={17} /> },
+      ],
+    },
+    {
+      title: lang === 'hi' ? 'CBSE कक्षा 10' : 'CBSE Class 10',
+      items: [
+        { id: 'science', label: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab', icon: <IconLayers size={17} /> },
+        { id: 'pyq', label: lang === 'hi' ? 'पिछले प्रश्न-पत्र' : 'CBSE PYQs', icon: <IconCheckCircle size={17} /> },
+      ],
+    },
+    {
+      title: lang === 'hi' ? 'प्रगति व खाता' : 'Insights',
+      items: [
+        { id: 'dna', label: lang === 'hi' ? 'गलती प्रोफ़ाइल' : 'Mistake Profile', icon: <IconTrendUp size={17} /> },
+        { id: 'privacy', label: sh.settings, icon: <IconUser size={17} /> },
+      ],
+    },
   ]
 
   const mobileTabs: { id: PageId; label: string; icon: ReactNode }[] = [
@@ -205,88 +220,96 @@ export function StudentShell({
       </a>
 
       <div className="flex-1 flex min-h-0">
-        {/* Desktop Floating 3D Frosted-Glass Sidebar */}
+        {/* Desktop Sticky Floating 3D Frosted-Glass Sidebar */}
         <aside
           aria-label="Student sidebar navigation"
-          className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between md:my-3 md:ml-3 md:rounded-[24px] bg-[#0A1A12]/28 bg-gradient-to-b from-white/[0.10] via-white/[0.03] to-black/[0.16] backdrop-blur-2xl backdrop-saturate-180 text-white border border-white/25 shadow-[0_24px_54px_-12px_rgba(0,0,0,0.45),inset_0_1.5px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.08)] p-4 lg:p-5"
+          className="hidden md:flex md:w-[252px] lg:w-[268px] shrink-0 flex-col justify-between md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:overflow-y-auto md:my-3 md:ml-3 md:rounded-[24px] bg-[#091810]/55 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-black/[0.22] backdrop-blur-2xl backdrop-saturate-180 text-white border border-white/18 shadow-[0_24px_54px_-12px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.22)] p-4"
         >
-          <div className="space-y-5">
+          <div className="space-y-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="w-full flex items-center gap-3 text-left group pb-4 border-b border-white/15 cursor-pointer"
+              className="w-full flex items-center gap-3 text-left group pb-3.5 border-b border-white/12 cursor-pointer"
             >
-              <span className="rounded-2xl shadow-[0_8px_18px_rgba(0,0,0,0.3)] transition-transform group-hover:scale-105">
+              <span className="rounded-2xl shadow-[0_8px_18px_rgba(0,0,0,0.32)] transition-transform group-hover:scale-105">
                 <BridgeLogo size={36} />
               </span>
               <div>
-                <div className="font-extrabold text-xl tracking-tight text-white">BRIDGE</div>
-                <div className="text-[11px] font-semibold text-[#A7E86B]">
+                <div className="font-extrabold text-lg tracking-tight text-white leading-tight">BRIDGE</div>
+                <div className="text-[11px] font-semibold text-[#A7E86B]/95">
                   {lang === 'hi' ? 'गलती सूक्ष्मदर्शी' : 'The Mistake Microscope'}
                 </div>
               </div>
             </button>
 
-            <nav aria-label="Primary navigation">
-              <ul className="space-y-1.5">
-                {desktopLinks.map((item) => {
-                  const active = page === item.id
-                  return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        aria-current={active ? 'page' : undefined}
-                        onClick={() => onNavigate(item.id)}
-                        className={`relative w-full min-h-[46px] px-3 py-2 rounded-2xl text-sm font-semibold flex items-center gap-3 transition duration-150 cursor-pointer ${
-                          active
-                            ? 'bg-white/[0.15] backdrop-blur-md text-white font-bold border border-[#A7E86B]/55 shadow-[0_10px_24px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.32)]'
-                            : 'text-[#ECFDF5]/90 hover:bg-white/[0.08] hover:text-white hover:translate-x-0.5'
-                        }`}
-                      >
-                        <span
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition ${
-                            active
-                              ? 'bg-gradient-to-br from-[#A7E86B] to-[#7DC946] text-[#0D2016] shadow-[0_4px_12px_rgba(167,232,107,0.38),inset_0_1px_0_rgba(255,255,255,0.6)]'
-                              : 'bg-white/[0.08] border border-white/10 text-[#C6DACD]'
-                          }`}
-                        >
-                          {item.icon}
-                        </span>
-                        <span>{item.label}</span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
+            <nav aria-label="Primary navigation" className="space-y-4">
+              {desktopGroups.map((group) => (
+                <div key={group.title} className="space-y-1">
+                  <p className="px-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white/45">
+                    {group.title}
+                  </p>
+                  <ul className="space-y-1">
+                    {group.items.map((item) => {
+                      const active = page === item.id
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            aria-current={active ? 'page' : undefined}
+                            onClick={() => onNavigate(item.id)}
+                            className={`relative w-full min-h-[42px] px-2.5 py-1.5 rounded-xl text-[13.5px] font-semibold flex items-center gap-3 transition duration-150 cursor-pointer ${
+                              active
+                                ? 'bg-white/[0.13] text-white font-bold border border-[#A7E86B]/45 shadow-[0_8px_20px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.24)]'
+                                : 'text-[#E2EFE5]/85 border border-transparent hover:bg-white/[0.07] hover:text-white'
+                            }`}
+                          >
+                            <span
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition ${
+                                active
+                                  ? 'bg-gradient-to-br from-[#A7E86B] to-[#7DC946] text-[#0D2016] shadow-[0_4px_10px_rgba(167,232,107,0.35)]'
+                                  : 'bg-white/[0.06] text-[#B8D1C0]'
+                              }`}
+                            >
+                              {item.icon}
+                            </span>
+                            <span className="truncate">{item.label}</span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
             </nav>
           </div>
 
           {/* Honest Bottom Status & Voice Card */}
-          <div className="rounded-2xl border border-white/20 bg-black/22 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] p-4 space-y-3">
+          <div className="mt-4 rounded-2xl border border-white/14 bg-black/28 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-[#A7E86B]">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#A7E86B]">
+                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-[#4ADE80]' : 'bg-amber-400'}`} />
                 {isOnline
-                  ? (lang === 'hi' ? '● ऑनलाइन • लोकल OCR' : '● Online • Local OCR')
-                  : (lang === 'hi' ? '○ ऑफलाइन • स्थानीय कतार' : '○ Offline • Queued')}
+                  ? (lang === 'hi' ? 'ऑनलाइन • लोकल OCR' : 'Online • Local OCR')
+                  : (lang === 'hi' ? 'ऑफलाइन • स्थानीय कतार' : 'Offline • Queued')}
               </span>
             </div>
-            <p className="text-xs text-[#D4E4D8] leading-relaxed">
+            <p className="text-[11px] text-[#C6DACD] leading-relaxed">
               {lang === 'hi'
-                ? 'आपका सारा अभ्यास और गलती विश्लेषण सुरक्षित रूप से सहेजा जाता है।'
-                : 'Your step checks, spaced retests & Science Lab work offline too.'}
+                ? 'आपका सारा अभ्यास और विज्ञान लैब ऑफ़लाइन भी काम करता है।'
+                : 'Step checks, spaced retests & Science Lab work offline too.'}
             </p>
             <button
               type="button"
               aria-label={s.navVoice}
               aria-pressed={mode === 'voice'}
               onClick={onToggleMode}
-              className={`w-full min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition ${
+              className={`w-full min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                 mode === 'voice'
-                  ? 'bg-[#A7E86B] text-[#0D2016]'
-                  : 'bg-white/10 text-white hover:bg-white/15 border border-white/15'
+                  ? 'bg-gradient-to-b from-[#A7E86B] to-[#87D14E] text-[#0D2016]'
+                  : 'bg-white/[0.08] text-white hover:bg-white/[0.14] border border-white/12'
               }`}
             >
-              <IconVolume size={15} />
+              <IconVolume size={14} />
               <span>{s.navVoice}</span>
             </button>
           </div>
@@ -294,35 +317,35 @@ export function StudentShell({
 
         {/* Main Content Column */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-20 px-4 sm:px-8 pt-3 pb-1">
-            <div className="max-w-[1280px] mx-auto rounded-2xl border border-[var(--border-glass)] bg-white/35 dark:bg-[#0D1E15]/50 backdrop-blur-2xl backdrop-saturate-180 shadow-[0_10px_30px_rgba(16,36,25,0.10),inset_0_1px_0_rgba(255,255,255,0.65)] px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+          <header className="sticky top-0 z-20 px-4 sm:px-6 pt-3 pb-1">
+            <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] backdrop-blur-2xl backdrop-saturate-180 shadow-[0_10px_28px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.12)] px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   type="button"
                   onClick={() => onNavigate('home')}
-                  className="md:hidden flex items-center gap-2 font-extrabold text-lg text-[var(--text-primary)]"
+                  className="md:hidden flex items-center gap-2 font-extrabold text-base text-[var(--text-primary)] shrink-0"
                 >
                   <BridgeLogo size={24} />
                   <span>BRIDGE</span>
                 </button>
-                <span className="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] backdrop-blur-md text-[var(--text-primary)] shadow-[0_2px_8px_rgba(16,36,25,0.06),inset_0_1px_0_rgba(255,255,255,0.65)]">
-                  <span className="relative w-6 h-6 rounded-full bg-gradient-to-br from-[#2D6A4F] to-[#1B4332] text-white text-[11px] font-black inline-flex items-center justify-center shadow-sm">
+                <span className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] min-w-0">
+                  <span className="relative w-6 h-6 rounded-full bg-gradient-to-br from-[#2D6A4F] to-[#1B4332] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
                     {studentName.slice(0, 1).toUpperCase()}
-                    <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#4ADE80] ring-2 ring-white dark:ring-[#12261C]" />
+                    <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#4ADE80] ring-2 ring-[#0D1E15]" />
                   </span>
-                  <span>{studentName}</span>
+                  <span className="truncate max-w-[110px] sm:max-w-none">{studentName}</span>
                 </span>
-                <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[var(--surface-accent)] border border-[var(--border-accent)] text-[var(--accent-violet-text)] backdrop-blur-md">
+                <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--surface-accent)] border border-[var(--border-accent)] text-[var(--accent-violet-text)]">
                   {lang === 'hi' ? 'कक्षा 8–10 • CBSE & ICSE' : 'Class 8–10 • CBSE & ICSE'}
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <ThemeAndLangControls lang={lang} theme={theme} onToggleLang={onToggleLang} onToggleTheme={onToggleTheme} />
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="min-h-[40px] px-4 py-1.5 rounded-full text-xs font-extrabold border border-rose-400/45 bg-rose-500/12 hover:bg-rose-500/20 text-rose-800 dark:text-rose-200 backdrop-blur-md shadow-[0_2px_8px_rgba(190,18,60,0.08)] hover:-translate-y-0.5 transition cursor-pointer"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold border border-rose-400/35 bg-rose-500/12 hover:bg-rose-500/22 text-rose-700 dark:text-rose-200 transition cursor-pointer"
                 >
                   {s.signOut}
                 </button>
@@ -446,9 +469,9 @@ export function SidebarWorkspaceShell({
                 onSelectSection(it.id)
                 setDrawerOpen(false)
               }}
-              className={`w-full min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2.5 text-left transition ${
+              className={`w-full min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2.5 text-left transition cursor-pointer ${
                 active
-                  ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white shadow'
+                  ? 'bg-gradient-to-r from-[#2D6A4F] to-[#1B4332] text-[#A7E86B] border border-[#A7E86B]/40 shadow-sm'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]'
               }`}
             >

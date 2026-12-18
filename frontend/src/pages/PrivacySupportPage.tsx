@@ -191,7 +191,7 @@ export function PrivacySupportPage({ studentId, lang, onAnnounce, onJoinedStuden
       <div className="grid md:grid-cols-2 gap-5">
         <form onSubmit={handleJoinClass} className="bg-white p-5 rounded-2xl border-2 border-indigo-400 space-y-3">
           <h2 className="text-lg font-extrabold text-slate-950">
-            🎓 Join Class with PIN &amp; Guardian Consent (No Email Needed)
+            Join Class with PIN &amp; Guardian Consent (No Email Needed)
           </h2>
           <div className="grid grid-cols-2 gap-2">
             <div>
@@ -252,7 +252,7 @@ export function PrivacySupportPage({ studentId, lang, onAnnounce, onJoinedStuden
         </form>
 
         <form onSubmit={handleSupportSubmit} className="bg-white p-5 rounded-2xl border-2 border-slate-300 space-y-3">
-          <h2 className="text-lg font-extrabold text-slate-950">🛟 Help &amp; Accessibility Support</h2>
+          <h2 className="text-lg font-extrabold text-slate-950">Help &amp; Accessibility Support</h2>
           <div>
             <label htmlFor="sup-name" className="block text-xs font-bold mb-1">Your Name / Nickname</label>
             <input id="sup-name" type="text" required value={contactName} onChange={(e) => setContactName(e.target.value)} className="w-full min-h-[44px] px-3 py-2 rounded-lg border-2 border-slate-400 text-sm" />

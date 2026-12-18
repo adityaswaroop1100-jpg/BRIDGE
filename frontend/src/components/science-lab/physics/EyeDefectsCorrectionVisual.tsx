@@ -21,7 +21,7 @@ export function EyeDefectsCorrectionVisual({
             type="button"
             onClick={() => onParamChange?.('defect_type', 0)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
-              !isHyper ? 'bg-[#4F46E5] text-white border-[#4F46E5]' : 'bg-[var(--surface-card)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+              !isHyper ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-bold shadow-sm' : 'bg-[var(--surface-card)] text-[var(--text-secondary)] border-[var(--border-glass)]'
             }`}
           >
             Myopia (Near-sighted)
@@ -30,7 +30,7 @@ export function EyeDefectsCorrectionVisual({
             type="button"
             onClick={() => onParamChange?.('defect_type', 1)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
-              isHyper ? 'bg-[#4F46E5] text-white border-[#4F46E5]' : 'bg-[var(--surface-card)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+              isHyper ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-bold shadow-sm' : 'bg-[var(--surface-card)] text-[var(--text-secondary)] border-[var(--border-glass)]'
             }`}
           >
             Hypermetropia (Far-sighted)

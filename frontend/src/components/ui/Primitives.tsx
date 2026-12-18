@@ -7,7 +7,6 @@ import {
   IconEye,
   IconInfo,
   IconMoon,
-  IconSearchAlert,
   IconSun,
 } from './Icons'
 
@@ -237,10 +236,10 @@ export function SegmentedTabs({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => onKeyDown(e, idx)}
-            className={`flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition ${
+            className={`flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition cursor-pointer ${
               active
-                ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                ? 'bg-gradient-to-b from-[#A7E86B] to-[#87D14E] text-[#0D2016] shadow-[0_4px_14px_rgba(130,204,78,0.28)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]'
             }`}
           >
             {tab.icon}
@@ -364,8 +363,8 @@ export function ToggleSwitch({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`w-12 h-7 rounded-full p-1 transition flex items-center ${
-          checked ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] justify-end' : 'bg-slate-600 justify-start'
+        className={`w-12 h-7 rounded-full p-1 transition flex items-center cursor-pointer ${
+          checked ? 'bg-gradient-to-r from-[#2D6A4F] to-[#82CC4E] justify-end' : 'bg-slate-600/80 justify-start'
         }`}
       >
         <span className="w-5 h-5 rounded-full bg-white shadow" />
@@ -424,13 +423,13 @@ export function StatTile({
   icon?: ReactNode
 }) {
   return (
-    <div className="bridge-3d-card p-4 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-subtle)] space-y-1">
-      <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
+    <div className="bridge-3d-card p-4 sm:p-5 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-subtle)] space-y-1.5">
+      <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
         <span>{label}</span>
-        {icon || <IconSearchAlert size={15} />}
+        {icon && <span className="text-[var(--accent-amber-text)] opacity-85">{icon}</span>}
       </div>
-      <p className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">{value}</p>
-      {hint && <p className="text-xs text-[var(--text-secondary)]">{hint}</p>}
+      <p className="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-[var(--text-primary)]">{value}</p>
+      {hint && <p className="text-xs text-[var(--text-secondary)] leading-snug">{hint}</p>}
     </div>
   )
 }
@@ -462,22 +461,22 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
 
 export function ProgressRing({ value, label }: { value: number; label: string }) {
   const pct = Math.max(0, Math.min(100, value))
-  const r = 34
+  const r = 36
   const c = 2 * Math.PI * r
   const offset = c - (pct / 100) * c
   return (
-    <div className="inline-flex items-center gap-3">
-      <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label={`${label}: ${pct}%`}>
+    <div className="inline-flex flex-col items-center gap-1.5 shrink-0">
+      <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label={`${label}: ${pct}%`}>
         <defs>
           <linearGradient id="bridgeRingGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#A7E86B" />
             <stop offset="100%" stopColor="#2D6A4F" />
           </linearGradient>
         </defs>
-        <circle cx="42" cy="42" r={r} fill="none" stroke="var(--border-subtle)" strokeWidth="7" />
+        <circle cx="44" cy="44" r={r} fill="none" stroke="var(--border-glass)" strokeWidth="7" />
         <circle
-          cx="42"
-          cy="42"
+          cx="44"
+          cy="44"
           r={r}
           fill="none"
           stroke="url(#bridgeRingGrad)"
@@ -485,14 +484,16 @@ export function ProgressRing({ value, label }: { value: number; label: string })
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={offset}
-          transform="rotate(-90 42 42)"
+          transform="rotate(-90 44 44)"
           className="transition-all duration-500"
         />
-        <text x="42" y="47" textAnchor="middle" fill="var(--text-primary)" fontSize="15" fontWeight="800">
+        <text x="44" y="42" textAnchor="middle" fill="var(--text-primary)" fontSize="16" fontWeight="800" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {pct}%
         </text>
+        <text x="44" y="57" textAnchor="middle" fill="var(--text-muted)" fontSize="9.5" fontWeight="700">
+          {label}
+        </text>
       </svg>
-      <span className="text-sm font-bold text-[var(--text-secondary)]">{label}</span>
     </div>
   )
 }

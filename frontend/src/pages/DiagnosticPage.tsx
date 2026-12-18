@@ -562,7 +562,7 @@ export function DiagnosticPage({
             onClick={onDiagnoseDone}
             className="min-h-[48px] px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base"
           >
-            🔬 {lang === 'hi' ? 'त्रुटि विश्लेषण व अभ्यास ड्रिल खोलें' : 'Open Mistake Proof & Confusion-Buster Drills'}
+            {lang === 'hi' ? 'त्रुटि विश्लेषण व अभ्यास ड्रिल खोलें →' : 'Open Mistake Proof & Confusion-Buster Drills →'}
           </button>
         </div>
       </section>

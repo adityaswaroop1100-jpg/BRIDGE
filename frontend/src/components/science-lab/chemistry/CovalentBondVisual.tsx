@@ -76,7 +76,7 @@ export function CovalentBondVisual({
             onClick={() => onParamChange?.('molecule_idx', i)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
               idx === i
-                ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
+                ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-bold shadow-sm'
                 : 'bg-[var(--surface-card)] text-[var(--text-secondary)] border-[var(--border-glass)]'
             }`}
           >

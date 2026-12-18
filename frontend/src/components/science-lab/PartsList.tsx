@@ -57,7 +57,7 @@ export function PartsList({ parts, selectedPartId, highlightedPartIds, lang, onS
                 onKeyDown={(e) => handleKeyDown(idx, e)}
                 className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2 ${
                   selected
-                    ? 'bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] text-white border-transparent shadow'
+                    ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/50 shadow-sm'
                     : highlighted
                       ? 'border-[var(--status-retest-border)] bg-[var(--status-retest-bg)] text-[var(--status-retest-text)]'
                       : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-primary)] hover:border-[var(--accent-amber-text)]'

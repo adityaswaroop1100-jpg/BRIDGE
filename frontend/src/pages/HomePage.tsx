@@ -36,7 +36,7 @@ export function HomePage({
   onRunSeededDiagnosis,
   onOpenVoice,
   onAnnounce,
-  firebaseUser,
+  firebaseUser: _firebaseUser,
   onSignInGoogle,
   autoOpenSession,
 }: Props) {
@@ -52,7 +52,7 @@ export function HomePage({
     feedback_hi: string
   } | null>(null)
   const [checking, setChecking] = useState(false)
-  const [summary, setSummary] = useState<{
+  const [_summary, setSummary] = useState<{
     total_attempts: number
     correct_attempts: number
     accuracy_pct: number
@@ -233,46 +233,10 @@ export function HomePage({
 
   return (
     <div className="space-y-6">
-      {/* Live Student Quick Stats */}
-      {summary && (
-        <section aria-label="Study summary" className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl">
-            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
-              {lang === 'hi' ? 'हल किए गए प्रश्न' : 'Checks Done'}
-            </p>
-            <p className="text-2xl font-extrabold text-[var(--text-primary)] mt-1">{summary.total_attempts}</p>
-          </div>
-          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl">
-            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
-              {lang === 'hi' ? 'सटीकता' : 'Accuracy'}
-            </p>
-            <p className="text-2xl font-extrabold text-[var(--accent-amber-text)] mt-1">{summary.accuracy_pct}%</p>
-          </div>
-          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl">
-            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
-              {lang === 'hi' ? 'कक्षा जुड़ाव' : 'Classrooms'}
-            </p>
-            <p className="text-sm font-extrabold text-[var(--accent-violet-text)] mt-1.5">
-              {summary.enrolled_classes.length > 0
-                ? summary.enrolled_classes.map((c) => c.class_code).join(', ')
-                : lang === 'hi' ? 'व्यक्तिगत मोड' : 'Personal Study'}
-            </p>
-          </div>
-          <div className="bridge-glass bridge-3d-card p-4 rounded-2xl flex flex-col justify-between">
-            <p className="text-xs font-bold uppercase text-[var(--text-muted)]">
-              {lang === 'hi' ? 'बैकअप स्थिति' : 'Sync Status'}
-            </p>
-            <p className="text-xs font-bold text-[var(--text-primary)] mt-1">
-              {firebaseUser ? '☁️ Cloud + Local Active' : '💾 Local Saved'}
-            </p>
-          </div>
-        </section>
-      )}
-
       {/* M2: Single Primary Daily 10-Minute Plan CTA & Interactive Runner */}
       <section
         aria-labelledby="daily-plan-heading"
-        className="rounded-[24px] bg-gradient-to-br from-[#13291E]/86 via-[#1A3728]/82 to-[#224634]/86 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 border border-[#A7E86B]/45 shadow-[0_20px_50px_rgba(8,22,15,0.34),inset_0_1px_0_rgba(255,255,255,0.2)] space-y-4"
+        className="rounded-[22px] bg-gradient-to-br from-[#11241A]/90 via-[#173023]/88 to-[#1D3B2C]/90 backdrop-blur-2xl backdrop-saturate-150 text-white p-6 border border-white/15 shadow-[0_20px_48px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.14)] space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
@@ -431,13 +395,13 @@ export function HomePage({
       </section>
 
       {/* Real SymPy Homework Step Checker */}
-      <section aria-labelledby="hero-heading" className="bridge-glass p-6 sm:p-8 rounded-[28px] space-y-5">
-        <div className="space-y-2">
-          <h1 id="hero-heading" className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+      <section aria-labelledby="hero-heading" className="bridge-glass p-6 sm:p-7 rounded-[22px] space-y-4">
+        <div className="space-y-1.5">
+          <h2 id="hero-heading" className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
             {lang === 'hi'
               ? 'बीजगणित के हल में छिपी सटीक गलती पकड़ें'
-              : 'Spot the exact algebra rule that broke in your steps'}
-          </h1>
+              : 'Quick Algebra Step Checker'}
+          </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
             {lang === 'hi'
               ? 'अपना कोई भी गृहकार्य प्रश्न और हर चरण लिखें — SymPy हर पंक्ति की जाँच कर सही उत्तर और छूटा नियम तुरंत बताता है।'

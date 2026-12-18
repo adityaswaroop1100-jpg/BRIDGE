@@ -136,6 +136,11 @@ export default function App() {
   }
   const [activeBugId, setActiveBugId] = useState('square_of_sum')
   const [liveMessage, setLiveMessage] = useState('')
+  useEffect(() => {
+    if (!liveMessage) return
+    const timer = window.setTimeout(() => setLiveMessage(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [liveMessage])
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null)
   const [teacherSessionToken, setTeacherSessionToken] = useState('')
   const [dyslexiaMode, setDyslexiaMode] = useState(false)
@@ -486,14 +491,17 @@ export default function App() {
       </div>
 
       {liveMessage && (
-        <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
-          <div className="px-4 py-2.5 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] text-[var(--text-primary)] text-sm font-semibold flex items-center justify-between gap-2 shadow">
-            <span>{liveMessage}</span>
+        <div className="fixed bottom-20 md:bottom-5 right-4 sm:right-6 z-40 max-w-sm">
+          <div className="px-4 py-2.5 rounded-2xl border border-[var(--border-accent)] bg-[var(--surface-glass-strong)] backdrop-blur-2xl text-[var(--text-primary)] text-xs font-semibold flex items-center justify-between gap-3 shadow-[0_14px_34px_rgba(0,0,0,0.35)]">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#A7E86B] shrink-0" />
+              <span>{liveMessage}</span>
+            </span>
             <button
               type="button"
               onClick={() => setLiveMessage('')}
               aria-label="Dismiss status message"
-              className="font-bold px-2 py-1 rounded hover:opacity-80"
+              className="text-[var(--text-muted)] hover:text-[var(--text-primary)] font-bold px-1.5 py-0.5 rounded cursor-pointer"
             >
               ✕
             </button>

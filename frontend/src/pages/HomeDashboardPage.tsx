@@ -49,9 +49,12 @@ export function HomeDashboardPage({
   return (
     <div className="space-y-6 min-w-0">
       {/* Greeting */}
-      <header className="bridge-glass flex flex-wrap items-center justify-between gap-4 rounded-[20px] px-6 py-4">
-        <div className="space-y-0.5">
-          <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-primary)]">
+      <header className="flex flex-wrap items-end justify-between gap-4 px-1">
+        <div className="space-y-1">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-amber-text)]">
+            {lang === 'hi' ? 'आपका अध्ययन डैशबोर्ड' : 'Your Study Workspace'}
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
             {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
             <span className="bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] dark:from-[#A7E86B] dark:to-[#4ADE80] bg-clip-text text-transparent">
               {studentName.split(' ')[0]}
@@ -60,16 +63,31 @@ export function HomeDashboardPage({
           <p className="text-sm text-[var(--text-secondary)]">
             {lang === 'hi'
               ? 'आइए अपनी गलतियों को मजबूत अवधारणाओं में बदलें।'
-              : "Let's turn your mistakes into stronger concepts."}
+              : "Let's turn every mistake into a lasting concept."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="px-3 py-1 rounded-full border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
+          <button
+            type="button"
+            onClick={() => onNavigate('course')}
+            className="px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-md text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)] transition cursor-pointer"
+          >
             {lang === 'hi' ? 'बीजगणित • 49 कौशल' : 'Algebra • 49 Skills'}
-          </span>
-          <span className="px-3 py-1 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--accent-violet-text)]">
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('science')}
+            className="px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--surface-glass)] backdrop-blur-md text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)] transition cursor-pointer"
+          >
             {lang === 'hi' ? 'विज्ञान लैब • 34 दृश्य' : 'Science Lab • 34 Visuals'}
-          </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('pyq')}
+            className="px-3 py-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--accent-violet-text)] hover:brightness-105 transition cursor-pointer"
+          >
+            {lang === 'hi' ? 'CBSE PYQ • 40 प्रश्न' : 'CBSE PYQs • 40 Board Qs'}
+          </button>
         </div>
       </header>
 
@@ -193,29 +211,29 @@ export function HomeDashboardPage({
               </button>
             </div>
 
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-4">
               <ProgressRing
                 value={masteredPct}
                 label={lang === 'hi' ? 'दक्षता' : 'Mastered'}
               />
-              <dl className="space-y-2 text-xs sm:text-sm flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[var(--text-muted)] font-semibold">
-                    {lang === 'hi' ? 'सही उत्तर' : 'Correct Answers'}
+              <dl className="space-y-2.5 text-xs flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subtle)]">
+                  <dt className="text-[var(--text-muted)] font-semibold whitespace-nowrap">
+                    {lang === 'hi' ? 'सही उत्तर' : 'Correct'}
                   </dt>
-                  <dd className="font-extrabold text-[var(--text-primary)]">{correctAttempts}</dd>
+                  <dd className="font-extrabold text-sm tabular-nums text-[var(--text-primary)]">{correctAttempts}</dd>
                 </div>
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[var(--text-muted)] font-semibold">
+                <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subtle)]">
+                  <dt className="text-[var(--text-muted)] font-semibold whitespace-nowrap">
                     {lang === 'hi' ? 'आज के अभ्यास' : 'Due Today'}
                   </dt>
-                  <dd className="font-extrabold text-[var(--text-primary)]">{daily?.items?.length ?? 0}</dd>
+                  <dd className="font-extrabold text-sm tabular-nums text-[var(--accent-amber-text)]">{daily?.items?.length ?? 0}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[var(--text-muted)] font-semibold">
+                  <dt className="text-[var(--text-muted)] font-semibold whitespace-nowrap">
                     {lang === 'hi' ? 'कुल जाँच' : 'Checks Done'}
                   </dt>
-                  <dd className="font-extrabold text-[var(--text-primary)]">{totalAttempts}</dd>
+                  <dd className="font-extrabold text-sm tabular-nums text-[var(--text-primary)]">{totalAttempts}</dd>
                 </div>
               </dl>
             </div>
@@ -233,45 +251,45 @@ export function HomeDashboardPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              title: lang === 'hi' ? 'अभ्यास' : 'Practice',
-              desc: lang === 'hi' ? 'कमजोर बिंदुओं के लिए लक्षित प्रश्न' : 'Targeted questions for your gaps',
-              icon: <IconSearchAlert size={20} />,
-              tint: 'bg-[#FCE7F3] text-[#9D174D]',
-              onClick: onStartDailyPlan,
+              title: lang === 'hi' ? 'हल जाँचें' : 'Step Checker',
+              desc: lang === 'hi' ? 'फोटो या टाइप से सटीक गलती पकड़ें' : 'Snap or type algebra steps',
+              icon: <IconSearchAlert size={19} />,
+              tint: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25',
+              onClick: () => onNavigate('diagnostic'),
             },
             {
-              title: lang === 'hi' ? 'सीखना जारी रखें' : 'Continue Learning',
-              desc: lang === 'hi' ? '49-कौशल बीजगणित पाठ्यक्रम' : '49-skill Algebra pathway',
-              icon: <IconClock size={20} />,
-              tint: 'bg-[#E8F3DE] text-[#1B4332]',
+              title: lang === 'hi' ? 'सीखना जारी रखें' : 'Algebra Course',
+              desc: lang === 'hi' ? '49-कौशल बीजगणित पाठ्यक्रम' : '49-skill structured pathway',
+              icon: <IconClock size={19} />,
+              tint: 'bg-emerald-500/15 text-emerald-800 dark:text-[#A7E86B] border border-emerald-500/25',
               onClick: () => onNavigate('course'),
             },
             {
               title: lang === 'hi' ? 'विज्ञान लैब' : 'Science Lab',
               desc: lang === 'hi' ? 'कक्षा 10 के 34 इंटरैक्टिव दृश्य' : '34 interactive Class 10 visuals',
-              icon: <IconLayers size={20} />,
-              tint: 'bg-[#E0F2FE] text-[#075985]',
+              icon: <IconLayers size={19} />,
+              tint: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/25',
               onClick: () => onNavigate('science'),
             },
             {
-              title: lang === 'hi' ? 'गलती प्रोफ़ाइल' : 'Mistake Profile',
-              desc: lang === 'hi' ? 'अपने सीखने के पैटर्न देखें' : 'See your learning patterns',
-              icon: <IconTrendUp size={20} />,
-              tint: 'bg-[#FEF3C7] text-[#92400E]',
-              onClick: () => onNavigate('dna'),
+              title: lang === 'hi' ? 'CBSE PYQs' : 'CBSE Board PYQs',
+              desc: lang === 'hi' ? '40 महत्वपूर्ण प्रश्न व 14 PDF' : '40 solved Qs & 14 official PDFs',
+              icon: <IconCheckCircle size={19} />,
+              tint: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25',
+              onClick: () => onNavigate('pyq'),
             },
           ].map((card) => (
             <button
               key={card.title}
               type="button"
               onClick={card.onClick}
-              className="group bridge-glass bridge-3d-card p-4 rounded-[22px] text-left flex items-center gap-3.5 cursor-pointer"
+              className="group bridge-glass bridge-3d-card p-4 rounded-[20px] text-left flex items-center gap-3.5 cursor-pointer"
             >
-              <span className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ring-1 ring-black/5 dark:ring-white/15 shadow-sm transition-transform group-hover:scale-105 ${card.tint}`}>
+              <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.tint}`}>
                 {card.icon}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-extrabold text-[var(--text-primary)] truncate">{card.title}</div>
+                <div className="text-sm font-bold text-[var(--text-primary)] truncate">{card.title}</div>
                 <div className="text-xs text-[var(--text-muted)] line-clamp-1">{card.desc}</div>
               </div>
               <span aria-hidden="true" className="text-[var(--text-muted)] font-bold transition-transform group-hover:translate-x-1">›</span>
@@ -376,7 +394,7 @@ export function HomeDashboardPage({
         </GlassCard>
 
         {/* Recent Analysis */}
-        <GlassCard className="lg:col-span-5 p-6 flex flex-col justify-between space-y-4">
+        <GlassCard className="lg:col-span-5 p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-[var(--text-primary)]">
               {lang === 'hi' ? 'हालिया विश्लेषण' : 'Recent Analysis'}
@@ -384,7 +402,7 @@ export function HomeDashboardPage({
             <button
               type="button"
               onClick={() => onNavigate('dna')}
-              className="text-xs font-bold text-[#1B5E20] dark:text-[#A7E86B] hover:underline"
+              className="text-xs font-bold text-[#1B5E20] dark:text-[#A7E86B] hover:underline cursor-pointer"
             >
               {lang === 'hi' ? 'सभी देखें →' : 'View All →'}
             </button>
@@ -417,6 +435,19 @@ export function HomeDashboardPage({
               </p>
             </div>
           </button>
+
+          <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] text-xs">
+            <span className="text-[var(--text-muted)]">
+              {lang === 'hi' ? 'SymPy द्वारा चरणबद्ध सत्यापन' : 'Line-by-line SymPy verification'}
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate('diagnostic')}
+              className="font-bold text-[var(--accent-amber-text)] hover:underline cursor-pointer"
+            >
+              {lang === 'hi' ? 'नया हल जाँचें →' : 'Check new steps →'}
+            </button>
+          </div>
         </GlassCard>
       </div>
     </div>
