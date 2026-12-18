@@ -36,6 +36,7 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
   const [visuals, setVisuals] = useState<VisualSpec[]>([])
   const [branch, setBranch] = useState<'all' | ScienceLabBranch>('all')
   const [selectedChapter, setSelectedChapter] = useState<string>('ALL')
+  const [topicDrawerOpen, setTopicDrawerOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('')
   const [params, setParams] = useState<Record<string, number>>({})
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null)
@@ -217,73 +218,134 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
           </div>
         </div>
 
-        {/* Subject Branch Pills + Chapter Filter */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1 border-t border-[var(--border-subtle)]">
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={isHi ? 'विज्ञान शाखा चुनें' : 'Filter by Science subject'}>
-            {(
-              [
-                { id: 'all', label: isHi ? `सभी (${branchCounts.all})` : `All (${branchCounts.all})` },
-                { id: 'physics', label: isHi ? `भौतिक (${branchCounts.physics})` : `Physics (${branchCounts.physics})` },
-                { id: 'chemistry', label: isHi ? `रसायन (${branchCounts.chemistry})` : `Chemistry (${branchCounts.chemistry})` },
-                { id: 'biology', label: isHi ? `जीव (${branchCounts.biology})` : `Biology (${branchCounts.biology})` },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleBranchChange(opt.id)}
-                className={`min-h-[36px] px-3.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
-                  branch === opt.id
-                    ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B]'
-                    : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+        {/* Compact Subject + Chapter + Topic Controls */}
+        <div className="flex flex-col gap-3 pt-2 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={isHi ? 'विज्ञान शाखा चुनें' : 'Filter by Science subject'}>
+              {(
+                [
+                  { id: 'all', label: isHi ? `सभी (${branchCounts.all})` : `All (${branchCounts.all})` },
+                  { id: 'physics', label: isHi ? `भौतिक (${branchCounts.physics})` : `Physics (${branchCounts.physics})` },
+                  { id: 'chemistry', label: isHi ? `रसायन (${branchCounts.chemistry})` : `Chemistry (${branchCounts.chemistry})` },
+                  { id: 'biology', label: isHi ? `जीव (${branchCounts.biology})` : `Biology (${branchCounts.biology})` },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleBranchChange(opt.id)}
+                  className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                    branch === opt.id
+                      ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B]'
+                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              aria-expanded={topicDrawerOpen}
+              onClick={() => setTopicDrawerOpen((v) => !v)}
+              className="min-h-[34px] px-3.5 py-1 rounded-full text-xs font-bold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] hover:border-[var(--border-accent)] transition cursor-pointer"
+            >
+              {topicDrawerOpen
+                ? (isHi ? 'विषय सूची बंद करें ▲' : 'Hide Topic Directory ▲')
+                : (isHi ? `सभी विषय देखें (${filteredVisuals.length}) ▼` : `Browse All Topics (${filteredVisuals.length}) ▼`)}
+            </button>
           </div>
 
-          <select
-            aria-label={isHi ? 'अध्याय चुनें' : 'Filter by Chapter'}
-            value={selectedChapter}
-            onChange={(e) => {
-              const ch = e.target.value
-              setSelectedChapter(ch)
-              const list = ch === 'ALL' ? branchVisuals : branchVisuals.filter((v) => v.chapter_code === ch)
-              if (list.length > 0 && !list.some((v) => v.id === activeSpec.id)) {
-                handleSelectVisual(list[0])
-              }
-            }}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[var(--border-input)] bg-[var(--surface-input)] text-xs sm:text-sm font-bold text-[var(--text-primary)] md:min-w-[260px]"
-          >
-            {['ALL', ...chapters].map((ch) => (
-              <option key={ch} value={ch}>
-                {CHAPTER_LABELS[ch]?.[lang] ?? ch}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Visual Topic Pills for Instant 1-Click Switching */}
-        <div className="flex flex-wrap gap-1.5 pt-1" role="group" aria-label={isHi ? 'विषय सूची' : 'Topics in selection'}>
-          {filteredVisuals.map((v) => {
-            const isCurrent = v.id === activeSpec.id
-            return (
-              <button
-                key={v.id}
-                type="button"
-                aria-pressed={isCurrent}
-                onClick={() => handleSelectVisual(v)}
-                className={`min-h-[32px] px-3 py-1 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                  isCurrent
-                    ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/60 font-bold shadow-sm'
-                    : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]'
-                }`}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label className="block space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                {isHi ? 'अध्याय (Chapter)' : 'Chapter'}
+              </span>
+              <select
+                aria-label={isHi ? 'अध्याय चुनें' : 'Filter by Chapter'}
+                value={selectedChapter}
+                onChange={(e) => {
+                  const ch = e.target.value
+                  setSelectedChapter(ch)
+                  const list = ch === 'ALL' ? branchVisuals : branchVisuals.filter((v) => v.chapter_code === ch)
+                  if (list.length > 0 && !list.some((v) => v.id === activeSpec.id)) {
+                    handleSelectVisual(list[0])
+                  }
+                }}
+                className="w-full min-h-[40px] px-3.5 py-1.5 rounded-xl border border-[var(--border-input)] bg-[var(--surface-input)] text-xs sm:text-sm font-semibold text-[var(--text-primary)]"
               >
-                {isHi ? v.title_hi : v.title_en}
-              </button>
-            )
-          })}
+                {['ALL', ...chapters].map((ch) => (
+                  <option key={ch} value={ch}>
+                    {CHAPTER_LABELS[ch]?.[lang] ?? ch}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="block space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                {isHi ? 'विषय (Topic)' : 'Topic'}
+              </span>
+              <select
+                aria-label={isHi ? 'विषय चुनें' : 'Choose Topic'}
+                value={activeSpec.id}
+                onChange={(e) => {
+                  const found = filteredVisuals.find((v) => v.id === e.target.value)
+                  if (found) handleSelectVisual(found)
+                }}
+                className="w-full min-h-[40px] px-3.5 py-1.5 rounded-xl border border-[var(--border-input)] bg-[var(--surface-input)] text-xs sm:text-sm font-semibold text-[var(--text-primary)]"
+              >
+                {filteredVisuals.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {(isHi ? v.title_hi : v.title_en).replace(/\s*★$/, '')}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {/* Collapsible Chapter-Grouped Directory (Hidden by default so visual stage stays above the fold) */}
+          {topicDrawerOpen && (
+            <div className="pt-2 border-t border-[var(--border-subtle)] space-y-3 max-h-[340px] overflow-y-auto pr-1">
+              {chapters
+                .filter((ch) => selectedChapter === 'ALL' || ch === selectedChapter)
+                .map((ch) => {
+                  const chItems = filteredVisuals.filter((v) => v.chapter_code === ch)
+                  if (chItems.length === 0) return null
+                  return (
+                    <div key={ch} className="space-y-1.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">
+                        {CHAPTER_LABELS[ch]?.[lang] ?? ch}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+                        {chItems.map((v) => {
+                          const isCurrent = v.id === activeSpec.id
+                          return (
+                            <button
+                              key={v.id}
+                              type="button"
+                              aria-pressed={isCurrent}
+                              onClick={() => {
+                                handleSelectVisual(v)
+                                setTopicDrawerOpen(false)
+                              }}
+                              className={`text-left px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer truncate ${
+                                isCurrent
+                                  ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/60 font-bold'
+                                  : 'border-[var(--border-subtle)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]'
+                              }`}
+                            >
+                              {(isHi ? v.title_hi : v.title_en).replace(/\s*★$/, '')}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )
+                })}
+            </div>
+          )}
         </div>
       </GlassCard>
 
