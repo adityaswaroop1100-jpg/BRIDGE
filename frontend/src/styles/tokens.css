@@ -164,20 +164,31 @@
 }
 
 .bridge-canvas {
+  background-color: var(--bg-gradient-start);
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+.bridge-canvas::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
   background:
     radial-gradient(ellipse at 84% 10%, rgba(167, 232, 107, 0.14) 0%, transparent 48%),
     radial-gradient(circle at 50% 45%, transparent 48%, rgba(5, 14, 9, 0.36) 100%),
     linear-gradient(135deg, rgba(9, 20, 14, 0.44) 0%, rgba(13, 28, 20, 0.34) 50%, rgba(18, 38, 28, 0.46) 100%),
-    url('/study-bg.jpg') center / cover fixed no-repeat;
-  color: var(--text-primary);
+    url('/study-bg.jpg') center / cover no-repeat;
 }
 
-[data-theme="light"].bridge-canvas {
+[data-theme="light"].bridge-canvas::after {
   background:
     radial-gradient(ellipse at 86% 8%, rgba(255, 243, 207, 0.30) 0%, transparent 52%),
     radial-gradient(circle at 50% 45%, transparent 55%, rgba(16, 36, 25, 0.14) 100%),
     linear-gradient(135deg, rgba(246, 243, 235, 0.08) 0%, rgba(239, 242, 232, 0.04) 50%, rgba(230, 237, 226, 0.14) 100%),
-    url('/study-bg.jpg') center / cover fixed no-repeat;
+    url('/study-bg.jpg') center / cover no-repeat;
 }
 
 .bridge-glass {
@@ -185,9 +196,14 @@
   border: 1px solid var(--border-glass);
   border-radius: 22px;
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bridge-cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 .bridge-glass-interactive:hover {
@@ -211,18 +227,12 @@
   box-shadow: 0 20px 44px -12px rgba(8, 22, 15, 0.22), 0 6px 16px -4px rgba(8, 22, 15, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-@keyframes bridge3dFloat {
-  0%, 100% {
-    transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(0px);
-  }
-  50% {
-    transform: perspective(900px) rotateX(-1.5deg) rotateY(3deg) translateY(-7px);
-  }
+.bridge-3d-float {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.bridge-3d-float {
-  animation: bridge3dFloat 6s ease-in-out infinite;
-  transform-style: preserve-3d;
+.bridge-3d-float:hover {
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {

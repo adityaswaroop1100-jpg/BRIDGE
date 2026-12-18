@@ -11,15 +11,20 @@ import {
   type ShellRole,
 } from './components/AppShells'
 import { BridgeNavbar } from './components/ui/Primitives'
-import {
-  signInWithGoogle,
-  signOutFirebase,
-  subscribeFirebaseAuth,
-} from './firebase/config'
-import { syncUserProfileToFirestore } from './firebase/sync'
 import { t } from './i18n/translations'
-import { HomeDashboardPage } from './pages/HomeDashboardPage'
-import { HomePage } from './pages/HomePage'
+
+const HAS_FIREBASE_ENV = Boolean(
+  import.meta.env.VITE_FIREBASE_API_KEY &&
+    import.meta.env.VITE_FIREBASE_PROJECT_ID &&
+    import.meta.env.VITE_FIREBASE_APP_ID,
+)
+
+const HomeDashboardPage = lazy(() =>
+  import('./pages/HomeDashboardPage').then((m) => ({ default: m.HomeDashboardPage })),
+)
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
+)
 
 const DiagnosticPage = lazy(() =>
   import('./pages/DiagnosticPage').then((m) => ({ default: m.DiagnosticPage })),
@@ -256,33 +261,45 @@ export default function App() {
   }, [page])
 
   useEffect(() => {
-    return subscribeFirebaseAuth(async (user) => {
-      setFirebaseUser(user)
-      if (user) {
-        try {
-          const synced = await api.syncFirebaseStudent({
-            uid: user.uid,
-            email: user.email,
-            display_name: user.displayName,
-            language: lang,
-            mode,
-          })
-          await loadStudents()
-          setSelectedStudentId(synced.id)
-          localStorage.setItem('bridge_workspace_id', synced.id)
-          localStorage.setItem('bridge_logged_in', 'true')
-          setIsAuthenticated(true)
-          await syncUserProfileToFirestore(user, lang, mode)
-          setLiveMessage(`Signed in with Google (${user.email}) — Cloud Firestore synced.`)
-        } catch {
-          // keep local mode functional if sync fails
+    if (!HAS_FIREBASE_ENV) return
+    let unsub: (() => void) | undefined
+    let cancelled = false
+    void import('./firebase/config').then(({ subscribeFirebaseAuth }) => {
+      if (cancelled) return
+      unsub = subscribeFirebaseAuth(async (user) => {
+        setFirebaseUser(user)
+        if (user) {
+          try {
+            const synced = await api.syncFirebaseStudent({
+              uid: user.uid,
+              email: user.email,
+              display_name: user.displayName,
+              language: lang,
+              mode,
+            })
+            await loadStudents()
+            setSelectedStudentId(synced.id)
+            localStorage.setItem('bridge_workspace_id', synced.id)
+            localStorage.setItem('bridge_logged_in', 'true')
+            setIsAuthenticated(true)
+            const { syncUserProfileToFirestore } = await import('./firebase/sync')
+            await syncUserProfileToFirestore(user, lang, mode)
+            setLiveMessage(`Signed in with Google (${user.email}) — Cloud Firestore synced.`)
+          } catch {
+            // keep local mode functional if sync fails
+          }
         }
-      }
+      })
     })
+    return () => {
+      cancelled = true
+      unsub?.()
+    }
   }, [])
 
   const handleSignInGoogle = async () => {
     try {
+      const { signInWithGoogle } = await import('./firebase/config')
       await signInWithGoogle()
     } catch (err) {
       setLiveMessage(`Google Sign-In error: ${String(err)}`)
@@ -290,7 +307,10 @@ export default function App() {
   }
 
   const handleSignOutGoogle = async () => {
-    await signOutFirebase()
+    if (HAS_FIREBASE_ENV) {
+      const { signOutFirebase } = await import('./firebase/config')
+      await signOutFirebase()
+    }
     setSelectedStudentId('')
     sessionStorage.removeItem('bridge_logged_in')
     sessionStorage.removeItem('bridge_active_page')
@@ -306,7 +326,9 @@ export default function App() {
       // ignore offline logout
     }
     if (firebaseUser) {
-      await signOutFirebase().catch(() => {})
+      await import('./firebase/config')
+        .then(({ signOutFirebase }) => signOutFirebase())
+        .catch(() => {})
     }
     setAuthToken('')
     setTeacherSessionToken('')
@@ -740,17 +762,6 @@ export default function App() {
         lineLength === 'narrow' ? 'line-length-narrow' : ''
       }`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -left-32 top-1/4 w-[380px] h-[380px] rounded-full blur-[110px]"
-        style={{ backgroundColor: 'var(--bg-glow-violet)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -right-24 -bottom-24 w-[420px] h-[420px] rounded-full blur-[120px]"
-        style={{ backgroundColor: 'var(--bg-glow-indigo)' }}
-      />
-
       {shellRole === 'teacher' || shellRole === 'admin' ? (
         <SidebarWorkspaceShell
           role={shellRole}

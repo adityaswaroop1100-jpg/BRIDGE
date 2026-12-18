@@ -223,7 +223,7 @@ export function StudentShell({
         {/* Desktop Sticky Floating 3D Frosted-Glass Sidebar */}
         <aside
           aria-label="Student sidebar navigation"
-          className="hidden md:flex md:w-[252px] lg:w-[268px] shrink-0 flex-col justify-between md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:overflow-y-auto md:my-3 md:ml-3 md:rounded-[24px] bg-[#091810]/55 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-black/[0.22] backdrop-blur-2xl backdrop-saturate-180 text-white border border-white/18 shadow-[0_24px_54px_-12px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.22)] p-4"
+          className="hidden md:flex md:w-[252px] lg:w-[268px] shrink-0 flex-col justify-between md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:overflow-y-auto md:my-3 md:ml-3 md:rounded-[24px] bg-[#091810]/68 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-black/[0.22] backdrop-blur-md text-white border border-white/18 shadow-[0_24px_54px_-12px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.22)] p-4"
         >
           <div className="space-y-4">
             <button
@@ -318,7 +318,7 @@ export function StudentShell({
         {/* Main Content Column */}
         <div className="flex-1 min-w-0 flex flex-col">
           <header className="sticky top-0 z-20 px-4 sm:px-6 pt-3 pb-1">
-            <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] backdrop-blur-2xl backdrop-saturate-180 shadow-[0_10px_28px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.12)] px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+            <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] backdrop-blur-md shadow-[0_10px_28px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.12)] px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   type="button"

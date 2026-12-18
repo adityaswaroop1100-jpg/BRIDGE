@@ -550,7 +550,7 @@ function ImportantQuestionCard({
           : 'Biology'
 
   return (
-    <GlassCard className="p-5 sm:p-6 space-y-4">
+    <GlassCard className="bridge-cv-card p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1B4332] text-[#A7E86B]">

@@ -42,10 +42,10 @@
   }
 
   .bridge-app-main :is(section, article, form).bg-white {
-    border-radius: 24px;
+    border-radius: 22px;
     box-shadow: var(--shadow-card);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   /* ---------- Neutral borders ---------- */
