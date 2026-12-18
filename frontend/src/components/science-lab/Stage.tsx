@@ -100,14 +100,9 @@ export function Stage({
       </div>
 
       <div
-        className={`relative rounded-2xl border border-[#A7E86B]/35 bg-[#08150F] p-3 sm:p-4 text-white overflow-hidden shadow-[inset_0_2px_24px_rgba(0,0,0,0.5),0_14px_34px_rgba(8,22,15,0.28)] ${
+        className={`bridge-blueprint-plate relative rounded-2xl p-3 sm:p-4 text-white overflow-hidden ${
           stepMode ? 'science-lab-reduced-motion' : ''
         }`}
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse at 50% 0%, rgba(167, 232, 107, 0.14) 0%, transparent 62%), radial-gradient(rgba(167, 232, 107, 0.12) 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 22px 22px',
-        }}
       >
         <style>{`
           @keyframes bridgeFlow {

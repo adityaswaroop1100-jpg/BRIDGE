@@ -259,14 +259,20 @@ export function StudentShell({
                             onClick={() => onNavigate(item.id)}
                             className={`relative w-full min-h-[42px] px-2.5 py-1.5 rounded-xl text-[13.5px] font-semibold flex items-center gap-3 transition duration-150 cursor-pointer ${
                               active
-                                ? 'bg-white/[0.13] text-white font-bold border border-[#A7E86B]/45 shadow-[0_8px_20px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.24)]'
+                                ? 'bg-gradient-to-r from-[#A7E86B]/18 via-white/[0.11] to-white/[0.04] text-white font-bold border border-[#A7E86B]/45 shadow-[0_10px_24px_rgba(0,0,0,0.26),inset_0_1px_0_rgba(255,255,255,0.28)]'
                                 : 'text-[#E2EFE5]/85 border border-transparent hover:bg-white/[0.07] hover:text-white'
                             }`}
                           >
+                            {active && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#A7E86B] shadow-[0_0_10px_rgba(167,232,107,0.85)]"
+                              />
+                            )}
                             <span
                               className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition ${
                                 active
-                                  ? 'bg-gradient-to-br from-[#A7E86B] to-[#7DC946] text-[#0D2016] shadow-[0_4px_10px_rgba(167,232,107,0.35)]'
+                                  ? 'bg-gradient-to-br from-[#B6F27E] to-[#7DC946] text-[#0D2016] shadow-[0_4px_12px_rgba(167,232,107,0.45),inset_0_1px_0_rgba(255,255,255,0.65)]'
                                   : 'bg-white/[0.06] text-[#B8D1C0]'
                               }`}
                             >

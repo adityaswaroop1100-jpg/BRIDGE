@@ -96,16 +96,23 @@ export function HomeDashboardPage({
         {/* Hero Card: Analyze Your Solution */}
         <section
           aria-label={lang === 'hi' ? 'अपना हल जाँचें' : 'Analyze Your Solution'}
-          className="bridge-3d-stage bridge-3d-card relative overflow-hidden lg:col-span-8 rounded-[20px] bg-gradient-to-br from-[#12271C]/95 via-[#183325]/92 to-[#1F4130]/95 backdrop-blur-xl text-white p-6 sm:p-7 border border-white/15 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+          className="bridge-3d-stage bridge-3d-card relative overflow-hidden lg:col-span-8 rounded-[24px] bg-gradient-to-br from-[#0F2419] via-[#153123] to-[#1D402E] text-white p-6 sm:p-7 border border-[#A7E86B]/25 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.18)] grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 88% 12%, rgba(167, 232, 107, 0.22) 0%, transparent 48%), radial-gradient(circle at 12% 90%, rgba(52, 211, 153, 0.14) 0%, transparent 48%), radial-gradient(rgba(167, 232, 107, 0.08) 1px, transparent 1px)',
+            backgroundSize: '100% 100%, 100% 100%, 22px 22px',
+          }}
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#A7E86B]/15 blur-3xl"
-          />
           <div className="md:col-span-5 space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#A7E86B]/14 border border-[#A7E86B]/35 text-[#B8F27C]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A7E86B]" />
+              {lang === 'hi' ? 'SymPy प्रतीकात्मक सत्यापन' : 'SymPy Symbolic Engine'}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
               {lang === 'hi' ? 'अपना ' : 'Analyze Your '}
-              <span className="text-[#A7E86B]">{lang === 'hi' ? 'हल जाँचें' : 'Solution'}</span>
+              <span className="bg-gradient-to-r from-[#B8F27C] to-[#7DC946] bg-clip-text text-transparent">
+                {lang === 'hi' ? 'हल जाँचें' : 'Solution'}
+              </span>
             </h2>
             <p className="text-sm text-[#D4E4D8] leading-relaxed">
               {lang === 'hi'

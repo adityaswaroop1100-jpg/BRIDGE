@@ -598,10 +598,13 @@ function ImportantQuestionCard({
           </p>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl border border-[#A7E86B]/30 bg-[#08150F] p-4 space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#A7E86B]">
-            Labelled Board Diagram
-          </p>
+        <div className="lg:col-span-5 bridge-blueprint-plate rounded-2xl p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#A7E86B]">
+              Labelled Board Diagram
+            </p>
+            <span className="text-[10px] font-mono text-[#9BB7A6]">CBSE Plate</span>
+          </div>
           <PyqDiagram id={q.diagramId} />
           <p className="text-[11px] text-[#B8CEBF] leading-relaxed">{q.diagramCaption}</p>
         </div>

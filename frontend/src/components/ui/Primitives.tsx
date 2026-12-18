@@ -47,13 +47,13 @@ export function BridgeButton({
     'min-h-[44px] px-5 py-2 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-55 cursor-pointer active:scale-[0.99]'
   const styles: Record<typeof variant, string> = {
     primary:
-      'bg-gradient-to-b from-[#A7E86B] to-[#87D14E] text-[#0D2016] font-bold border border-[#72B83C]/40 shadow-[0_2px_8px_rgba(13,32,22,0.12),inset_0_1px_0_rgba(255,255,255,0.45)] hover:brightness-[1.03]',
+      'bg-gradient-to-b from-[#B3F078] via-[#A0E264] to-[#82CC4E] text-[#0B1E14] font-bold border border-[#C6F695]/60 shadow-[0_6px_18px_-4px_rgba(130,204,78,0.42),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-[1.04] hover:shadow-[0_10px_24px_-4px_rgba(167,232,107,0.52),inset_0_1px_0_rgba(255,255,255,0.75)]',
     secondary:
-      'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] shadow-[0_1px_3px_rgba(16,36,25,0.06)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
+      'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] shadow-[0_2px_8px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
     ghost:
       'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]',
     danger:
-      'bg-rose-700 hover:bg-rose-800 text-white border border-rose-400/50',
+      'bg-gradient-to-b from-rose-600 to-rose-700 hover:brightness-110 text-white border border-rose-400/50 shadow-[0_6px_16px_-4px_rgba(190,18,60,0.4)]',
   }
   return (
     <button className={`${base} ${styles[variant]} ${className}`} {...rest}>

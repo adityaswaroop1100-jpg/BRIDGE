@@ -193,12 +193,37 @@
 
 .bridge-glass {
   background-color: var(--surface-glass);
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.015) 45%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
   border: 1px solid var(--border-glass);
   border-radius: 22px;
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(10px) saturate(120%);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-theme="light"] .bridge-glass {
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 254, 251, 0.42) 55%,
+    rgba(235, 242, 232, 0.35) 100%
+  );
+}
+
+.bridge-blueprint-plate {
+  background-color: #07140E;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(167, 232, 107, 0.14) 0%, transparent 62%),
+    radial-gradient(rgba(167, 232, 107, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+  border: 1px solid rgba(167, 232, 107, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 2px 24px rgba(0, 0, 0, 0.52), 0 14px 32px rgba(4, 14, 9, 0.32);
 }
 
 .bridge-cv-card {
@@ -224,7 +249,7 @@
 .bridge-3d-card:hover {
   transform: translateY(-2px);
   border-color: var(--border-accent);
-  box-shadow: 0 20px 44px -12px rgba(8, 22, 15, 0.22), 0 6px 16px -4px rgba(8, 22, 15, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: 0 22px 46px -14px rgba(4, 14, 9, 0.32), 0 0 0 1px rgba(167, 232, 107, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .bridge-3d-float {
