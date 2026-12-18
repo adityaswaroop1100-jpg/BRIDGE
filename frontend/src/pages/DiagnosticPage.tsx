@@ -197,26 +197,28 @@ export function DiagnosticPage({
 
   return (
     <div className="space-y-5">
-      <section className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-slate-300 space-y-5">
+      <section className="bridge-glass p-5 sm:p-7 rounded-[28px] space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-950">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
               {lang === 'hi' ? 'होमवर्क और चरण जाँच (SymPy सत्यापित)' : 'Homework Step Checker & Algebra Solver'}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
               {lang === 'hi'
                 ? 'अपना कोई भी बीजगणित प्रश्न जाँचें या बोर्ड अभ्यास प्रश्नों को हल करें।'
                 : 'Check ANY algebra equation or notebook photo line-by-line, or drill board topics below.'}
             </p>
           </div>
 
-          <div className="inline-flex rounded-xl bg-slate-100 p-1">
+          <div className="inline-flex rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-1">
             <button
               type="button"
               onClick={() => setCheckerMode('freeform')}
               aria-pressed={checkerMode === 'freeform'}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold ${
-                checkerMode === 'freeform' ? 'bg-indigo-700 text-white shadow-sm' : 'text-slate-700'
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                checkerMode === 'freeform'
+                  ? 'bg-[#1B4332] text-[#A7E86B] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {lang === 'hi' ? 'मेरा होमवर्क जाँचें' : 'My Own Homework'}
@@ -225,8 +227,10 @@ export function DiagnosticPage({
               type="button"
               onClick={() => setCheckerMode('guided')}
               aria-pressed={checkerMode === 'guided'}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold ${
-                checkerMode === 'guided' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700'
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                checkerMode === 'guided'
+                  ? 'bg-[#1B4332] text-[#A7E86B] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {lang === 'hi' ? 'बोर्ड अभ्यास प्रश्न' : 'Guided Topic Bank'}
@@ -237,9 +241,9 @@ export function DiagnosticPage({
         {checkerMode === 'freeform' ? (
           <form onSubmit={handleCheckHomework} className="space-y-4">
             <div className="grid md:grid-cols-3 gap-4">
-              <div className="md:col-span-2 space-y-2">
+              <div className="md:col-span-2 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label htmlFor="freeform-steps" className="text-sm font-bold text-slate-950">
+                  <label htmlFor="freeform-steps" className="text-sm font-bold text-[var(--text-primary)]">
                     {lang === 'hi'
                       ? 'अपने हल के सभी चरण (हर पंक्ति में एक चरण) लिखें:'
                       : 'Write your problem + every working step (one line per step):'}
@@ -250,7 +254,7 @@ export function DiagnosticPage({
                       setHomeworkText('2*(x - 3) + 4 = 10\n2*x - 3 + 4 = 10\n2*x = 9\nx = 9/2')
                       setHwResult(null)
                     }}
-                    className="text-xs font-bold text-indigo-800 hover:underline"
+                    className="text-xs font-bold text-[var(--accent-amber-text)] hover:underline cursor-pointer"
                   >
                     Load bracket mistake example
                   </button>
@@ -261,34 +265,34 @@ export function DiagnosticPage({
                   value={homeworkText}
                   onChange={(e) => setHomeworkText(e.target.value)}
                   placeholder={'Line 1: (x + 4)^2\nLine 2: x^2 + 8*x + 16'}
-                  className="w-full p-3.5 rounded-xl border-2 border-slate-400 font-mono text-sm text-slate-950 bg-slate-50 focus:bg-white"
+                  className="w-full p-3.5 rounded-2xl border border-[var(--border-input)] font-mono text-sm text-[var(--text-primary)] bg-[var(--surface-input)]"
                 />
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="submit"
                     disabled={hwBusy || !homeworkText.trim()}
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm disabled:opacity-50"
+                    className="min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-r from-[#B8F27C] via-[#A7E86B] to-[#7DC946] text-[#0D2016] font-extrabold text-sm shadow-[0_8px_22px_rgba(130,204,78,0.3)] hover:brightness-105 disabled:opacity-50 cursor-pointer"
                   >
                     {hwBusy ? 'Verifying with SymPy…' : 'Check Every Line & Solve'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setHomeworkText('')}
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border-2 border-slate-300 text-slate-800 font-bold text-sm"
+                    className="min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface-pill)] border border-[var(--border-glass)] text-[var(--text-primary)] font-bold text-sm hover:border-[var(--border-accent)] cursor-pointer"
                   >
                     Clear
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border-2 border-slate-300 space-y-3">
-                <label htmlFor="photo-upload-free" className="block text-sm font-bold text-slate-900">
+              <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
+                <label htmlFor="photo-upload-free" className="block text-sm font-bold text-[var(--text-primary)]">
                   📷 {s.uploadPhotoLabel}
                 </label>
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Snap your notebook page and SymPy will read the lines directly into the checker.
                 </p>
-                <label className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                <label className="min-h-[44px] w-full px-3 py-2 rounded-full bg-[#1B4332] hover:bg-[#13291E] text-[#A7E86B] border border-[#A7E86B]/40 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer">
                   <span>📸 {lang === 'hi' ? 'कैमरे से फोटो लें' : 'Snap with Camera'}</span>
                   <input
                     type="file"
@@ -303,7 +307,7 @@ export function DiagnosticPage({
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleFileUpload(e.target.files?.[0])}
-                  className="block w-full text-xs text-slate-800 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white file:font-semibold"
+                  className="block w-full text-xs text-[var(--text-secondary)] file:mr-3 file:py-2 file:px-3 file:rounded-full file:border file:border-[var(--border-glass)] file:bg-[var(--surface-pill)] file:text-[var(--text-primary)] file:font-semibold"
                 />
               </div>
             </div>
@@ -433,19 +437,19 @@ export function DiagnosticPage({
             </div>
 
             {currentQ && (
-              <div className="p-4 rounded-xl bg-indigo-50 border-2 border-indigo-300">
-                <p className="text-xs font-bold uppercase tracking-wide text-indigo-900">
+              <div className="p-4 rounded-2xl bg-[var(--surface-accent)] border border-[var(--border-accent)]">
+                <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent-violet-text)]">
                   {s.questionLabel} {activeIdx + 1} / {questions.length}
                 </p>
-                <p className="mt-1 text-lg sm:text-xl font-bold text-slate-950 font-mono">
+                <p className="mt-1 text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono">
                   {lang === 'hi' ? currentQ.text_hi : currentQ.text}
                 </p>
               </div>
             )}
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50 border-2 border-slate-300 space-y-3">
-                <label htmlFor="photo-upload" className="block text-sm font-bold text-slate-900">
+              <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
+                <label htmlFor="photo-upload" className="block text-sm font-bold text-[var(--text-primary)]">
                   📷 {s.uploadPhotoLabel}
                 </label>
                 <input
@@ -453,10 +457,10 @@ export function DiagnosticPage({
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleFileUpload(e.target.files?.[0])}
-                  className="block w-full text-sm text-slate-800 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white file:font-semibold"
+                  className="block w-full text-sm text-[var(--text-secondary)] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border file:border-[var(--border-glass)] file:bg-[var(--surface-pill)] file:text-[var(--text-primary)] file:font-semibold"
                 />
                 {presets.length > 0 && (
-                  <details className="text-xs text-slate-700 pt-1">
+                  <details className="text-xs text-[var(--text-secondary)] pt-1">
                     <summary className="cursor-pointer font-semibold">Practice handwritten examples</summary>
                     <div className="flex flex-wrap gap-2 mt-2">
                       {presets.map((pr) => (
@@ -465,7 +469,7 @@ export function DiagnosticPage({
                           type="button"
                           disabled={busy}
                           onClick={() => handleLoadPreset(pr.id)}
-                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-amber-50 border border-slate-400 text-xs font-bold text-slate-900"
+                          className="min-h-[38px] px-3 py-1.5 rounded-full bg-[var(--surface-pill)] hover:border-[var(--border-accent)] border border-[var(--border-glass)] text-xs font-bold text-[var(--text-primary)] cursor-pointer"
                         >
                           {lang === 'hi' ? pr.label_hi : pr.label_en}
                         </button>
@@ -475,8 +479,8 @@ export function DiagnosticPage({
                 )}
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border-2 border-slate-300 space-y-3">
-                <label htmlFor="typed-steps" className="block text-sm font-bold text-slate-900">
+              <div className="p-4 rounded-2xl bg-[var(--surface-input)] border border-[var(--border-glass)] space-y-3">
+                <label htmlFor="typed-steps" className="block text-sm font-bold text-[var(--text-primary)]">
                   ✏️ {s.typeStepsLabel}
                 </label>
                 <textarea
@@ -485,13 +489,13 @@ export function DiagnosticPage({
                   value={typedText}
                   onChange={(e) => setTypedText(e.target.value)}
                   placeholder={'(x + 3)^2\nx^2 + 9'}
-                  className="w-full p-3 rounded-lg border-2 border-slate-400 bg-white font-mono text-sm text-slate-950"
+                  className="w-full p-3 rounded-xl border border-[var(--border-input)] bg-[var(--surface-pill)] font-mono text-sm text-[var(--text-primary)]"
                 />
                 <button
                   type="button"
                   disabled={busy || !typedText.trim()}
                   onClick={handleParseText}
-                  className="min-h-[44px] px-4 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white font-bold text-sm"
+                  className="min-h-[44px] px-5 py-2 rounded-full bg-gradient-to-r from-[#B8F27C] via-[#A7E86B] to-[#7DC946] text-[#0D2016] disabled:opacity-50 font-extrabold text-sm shadow-sm cursor-pointer"
                 >
                   {s.parseWorking}
                 </button>
