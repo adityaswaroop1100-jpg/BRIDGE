@@ -2,7 +2,12 @@ import { useState } from 'react'
 import type { Language } from '../api/client'
 import { PyqDiagram } from '../components/pyq/PyqDiagrams'
 import { BridgeButton, GlassCard } from '../components/ui/Primitives'
-import { IMPORTANT_BOARD_QUESTIONS, type PyqSubject } from '../data/pyqImportantQuestions'
+import {
+  IMPORTANT_BOARD_QUESTIONS,
+  type ImportantBoardQuestion,
+  type PyqSubject,
+  type ScienceBranch,
+} from '../data/pyqImportantQuestions'
 
 type SubjectFilter = 'all' | 'math_std' | 'math_basic' | 'science'
 
@@ -202,6 +207,7 @@ export function PreviousPapersPage({
   const isHi = lang === 'hi'
   const [viewTab, setViewTab] = useState<'important' | 'pdfs'>('important')
   const [impSubject, setImpSubject] = useState<'all' | PyqSubject>('all')
+  const [sciBranch, setSciBranch] = useState<'all' | ScienceBranch>('all')
   const [subject, setSubject] = useState<SubjectFilter>('all')
   const [year, setYear] = useState<string>('ALL')
   const [previewPaper, setPreviewPaper] = useState<PyqPaper | null>(null)
@@ -212,8 +218,21 @@ export function PreviousPapersPage({
     return true
   })
 
-  const filteredImportant = IMPORTANT_BOARD_QUESTIONS.filter(
-    (q) => impSubject === 'all' || q.subject === impSubject,
+  const filteredImportant = IMPORTANT_BOARD_QUESTIONS.filter((q) => {
+    if (impSubject !== 'all' && q.subject !== impSubject) return false
+    if (impSubject === 'science' && sciBranch !== 'all' && q.scienceBranch !== sciBranch) return false
+    return true
+  })
+
+  const mathQuestions = filteredImportant.filter((q) => q.subject === 'math')
+  const physicsQuestions = filteredImportant.filter(
+    (q) => q.subject === 'science' && q.scienceBranch === 'physics',
+  )
+  const chemistryQuestions = filteredImportant.filter(
+    (q) => q.subject === 'science' && q.scienceBranch === 'chemistry',
+  )
+  const biologyQuestions = filteredImportant.filter(
+    (q) => q.subject === 'science' && q.scienceBranch === 'biology',
   )
 
   return (
@@ -249,7 +268,7 @@ export function PreviousPapersPage({
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              {isHi ? 'महत्वपूर्ण प्रश्न व उत्तर' : 'Important Questions (10)'}
+              {isHi ? 'महत्वपूर्ण प्रश्न व उत्तर (25)' : 'Important Questions (25)'}
             </button>
             <button
               type="button"
@@ -268,32 +287,63 @@ export function PreviousPapersPage({
         </div>
 
         {viewTab === 'important' ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label={isHi ? 'विषय चुनें' : 'Filter by subject'}>
-              {(
-                [
-                  { id: 'all', label: isHi ? 'सभी (गणित + विज्ञान)' : 'All (Math + Science)' },
-                  { id: 'math', label: isHi ? 'गणित (Mathematics)' : 'Mathematics (5)' },
-                  { id: 'science', label: isHi ? 'विज्ञान (Science)' : 'Science (5)' },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setImpSubject(opt.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                    impSubject === opt.id
-                      ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-bold'
-                      : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+          <div className="space-y-3 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label={isHi ? 'विषय चुनें' : 'Filter by subject'}>
+                {(
+                  [
+                    { id: 'all', label: isHi ? 'सभी (25: गणित + विज्ञान)' : 'All (25)' },
+                    { id: 'math', label: isHi ? 'गणित (10)' : 'Mathematics (10)' },
+                    { id: 'science', label: isHi ? 'विज्ञान (15)' : 'Science (15)' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setImpSubject(opt.id)
+                      if (opt.id !== 'science') setSciBranch('all')
+                    }}
+                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                      impSubject === opt.id
+                        ? 'bg-[#A7E86B] text-[#0D2016] border-[#A7E86B] font-bold'
+                        : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs font-semibold text-[var(--text-muted)]">
+                {filteredImportant.length} {isHi ? 'बोर्ड प्रश्न (आरेख सहित)' : 'Board Questions with Diagrams'}
+              </span>
             </div>
-            <span className="text-xs font-semibold text-[var(--text-muted)]">
-              {filteredImportant.length} {isHi ? 'बोर्ड प्रश्न' : 'Board Questions with Diagrams'}
-            </span>
+
+            {impSubject === 'science' && (
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={isHi ? 'विज्ञान शाखा चुनें' : 'Filter Science branch'}>
+                {(
+                  [
+                    { id: 'all', label: isHi ? 'सभी विज्ञान (15)' : 'All Science (15)' },
+                    { id: 'physics', label: isHi ? 'भौतिक विज्ञान / Physics (5)' : 'Physics (5)' },
+                    { id: 'chemistry', label: isHi ? 'रसायन विज्ञान / Chemistry (5)' : 'Chemistry (5)' },
+                    { id: 'biology', label: isHi ? 'जीव विज्ञान / Biology (5)' : 'Biology (5)' },
+                  ] as const
+                ).map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setSciBranch(b.id)}
+                    className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                      sciBranch === b.id
+                        ? 'bg-[#1B4332] text-[#A7E86B] border-[#A7E86B]/60'
+                        : 'border-[var(--border-glass)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-accent)]'
+                    }`}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           /* Subject & Year Filters for PDFs */
@@ -343,68 +393,45 @@ export function PreviousPapersPage({
       </GlassCard>
 
       {viewTab === 'important' ? (
-        <div className="space-y-5">
-          {filteredImportant.map((q, idx) => (
-            <GlassCard key={q.id} className="p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
+        <div className="space-y-8">
+          {[
+            {
+              key: 'math',
+              title: isHi ? 'गणित (Mathematics) — 10 महत्वपूर्ण बोर्ड प्रश्न' : 'Mathematics — 10 Important Board Questions',
+              items: mathQuestions,
+            },
+            {
+              key: 'physics',
+              title: isHi ? 'विज्ञान: भौतिक विज्ञान (Physics) — 5 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Physics — 5 Important Board Questions',
+              items: physicsQuestions,
+            },
+            {
+              key: 'chemistry',
+              title: isHi ? 'विज्ञान: रसायन विज्ञान (Chemistry) — 5 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Chemistry — 5 Important Board Questions',
+              items: chemistryQuestions,
+            },
+            {
+              key: 'biology',
+              title: isHi ? 'विज्ञान: जीव विज्ञान (Biology) — 5 महत्वपूर्ण बोर्ड प्रश्न' : 'Science • Biology — 5 Important Board Questions',
+              items: biologyQuestions,
+            },
+          ]
+            .filter((sec) => sec.items.length > 0)
+            .map((sec) => (
+              <section key={sec.key} className="space-y-4">
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">{sec.title}</h2>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1B4332] text-[#A7E86B]">
-                    Q{idx + 1} • {q.subject === 'math' ? 'Mathematics' : 'Science'}
-                  </span>
-                  <span className="text-xs font-semibold text-[var(--text-muted)]">{q.chapter}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
-                    {q.sourceTag}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--surface-accent)] border border-[var(--border-accent)] text-[var(--accent-violet-text)]">
-                    {q.marks} Marks
+                    {sec.items.length} {isHi ? 'प्रश्न' : 'Questions'}
                   </span>
                 </div>
-              </div>
-
-              <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug">
-                {q.question}
-              </h2>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                {/* Step-by-Step Board Answer */}
-                <div className="lg:col-span-7 space-y-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">
-                    {isHi ? 'बोर्ड परीक्षा हल (Step-by-Step)' : 'CBSE Board Marking-Scheme Answer'}
-                  </p>
-                  <ol className="space-y-2">
-                    {q.answerSteps.map((st) => (
-                      <li
-                        key={st.label}
-                        className="rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-3 text-xs sm:text-sm"
-                      >
-                        <span className="font-bold text-[var(--text-primary)]">{st.label}: </span>
-                        <span className="text-[var(--text-secondary)]">{st.text}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="rounded-xl bg-[var(--status-repaired-bg)] border border-[var(--status-repaired-border)] p-3 text-xs sm:text-sm">
-                    <span className="font-bold text-[var(--status-repaired-text)]">Final Answer: </span>
-                    <span className="font-semibold text-[var(--status-repaired-text)]">{q.finalAnswer}</span>
-                  </div>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    <span className="font-bold text-[var(--text-primary)]">Examiner Tip: </span>
-                    {q.examinerTip}
-                  </p>
+                <div className="space-y-5">
+                  {sec.items.map((q, idx) => (
+                    <ImportantQuestionCard key={q.id} q={q} index={idx} isHi={isHi} />
+                  ))}
                 </div>
-
-                {/* Labelled Diagram */}
-                <div className="lg:col-span-5 rounded-2xl border border-[#A7E86B]/30 bg-[#08150F] p-4 space-y-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#A7E86B]">
-                    Labelled Board Diagram
-                  </p>
-                  <PyqDiagram id={q.diagramId} />
-                  <p className="text-[11px] text-[#B8CEBF] leading-relaxed">{q.diagramCaption}</p>
-                </div>
-              </div>
-            </GlassCard>
-          ))}
+              </section>
+            ))}
         </div>
       ) : (
         <>
@@ -501,5 +528,84 @@ export function PreviousPapersPage({
         </>
       )}
     </div>
+  )
+}
+
+function ImportantQuestionCard({
+  q,
+  index,
+  isHi,
+}: {
+  q: ImportantBoardQuestion
+  index: number
+  isHi: boolean
+}) {
+  const branchLabel =
+    q.subject === 'math'
+      ? 'Mathematics'
+      : q.scienceBranch === 'physics'
+        ? 'Physics'
+        : q.scienceBranch === 'chemistry'
+          ? 'Chemistry'
+          : 'Biology'
+
+  return (
+    <GlassCard className="p-5 sm:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1B4332] text-[#A7E86B]">
+            Q{index + 1} • {branchLabel}
+          </span>
+          <span className="text-xs font-semibold text-[var(--text-muted)]">{q.chapter}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-secondary)]">
+            {q.sourceTag}
+          </span>
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--surface-accent)] border border-[var(--border-accent)] text-[var(--accent-violet-text)]">
+            {q.marks} Marks
+          </span>
+        </div>
+      </div>
+
+      <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug">
+        {q.question}
+      </h3>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-7 space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">
+            {isHi ? 'बोर्ड परीक्षा हल (Step-by-Step)' : 'CBSE Board Marking-Scheme Answer'}
+          </p>
+          <ol className="space-y-2">
+            {q.answerSteps.map((st) => (
+              <li
+                key={st.label}
+                className="rounded-xl border border-[var(--border-glass)] bg-[var(--surface-input)] p-3 text-xs sm:text-sm"
+              >
+                <span className="font-bold text-[var(--text-primary)]">{st.label}: </span>
+                <span className="text-[var(--text-secondary)]">{st.text}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-xl bg-[var(--status-repaired-bg)] border border-[var(--status-repaired-border)] p-3 text-xs sm:text-sm">
+            <span className="font-bold text-[var(--status-repaired-text)]">Final Answer: </span>
+            <span className="font-semibold text-[var(--status-repaired-text)]">{q.finalAnswer}</span>
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">
+            <span className="font-bold text-[var(--text-primary)]">Examiner Tip: </span>
+            {q.examinerTip}
+          </p>
+        </div>
+
+        <div className="lg:col-span-5 rounded-2xl border border-[#A7E86B]/30 bg-[#08150F] p-4 space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#A7E86B]">
+            Labelled Board Diagram
+          </p>
+          <PyqDiagram id={q.diagramId} />
+          <p className="text-[11px] text-[#B8CEBF] leading-relaxed">{q.diagramCaption}</p>
+        </div>
+      </div>
+    </GlassCard>
   )
 }
