@@ -149,8 +149,13 @@ export function DiagnosticPage({
       if (checkerMode === 'freeform') {
         const mathOnly = res.lines.filter((l) => l.is_math === true)
         const chosen = mathOnly.length > 0 ? mathOnly : res.lines
-        setHomeworkText(chosen.map((l) => l.latex).join('\n'))
-        setHwResult(null)
+        const extracted = chosen.map((l) => l.latex).join('\n')
+        setHomeworkText(extracted)
+        if (extracted.trim()) {
+          void runHomeworkCheck(extracted)
+        } else {
+          setHwResult(null)
+        }
       } else {
         setParsedLines(res.lines)
         setLastInputType('photo')
@@ -286,11 +291,33 @@ export function DiagnosticPage({
 
             <div className="grid md:grid-cols-3 gap-4">
               <div className="md:col-span-2 space-y-2.5">
-                <label htmlFor="freeform-steps" className="block text-sm font-bold text-[var(--text-primary)]">
-                  {lang === 'hi'
-                    ? 'अपने हल के सभी चरण (हर पंक्ति में एक चरण) लिखें:'
-                    : 'Write your problem + every working step (one line per step):'}
-                </label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor="freeform-steps" className="block text-sm font-bold text-[var(--text-primary)]">
+                    {lang === 'hi'
+                      ? 'अपने हल के सभी चरण (हर पंक्ति में एक चरण) लिखें:'
+                      : 'Write your problem + every working step (one line per step):'}
+                  </label>
+                  {/* Math Quick-Insert Keypad */}
+                  <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Insert math symbol">
+                    {[
+                      { label: 'x²', insert: '^2' },
+                      { label: '( )', insert: '()' },
+                      { label: '×', insert: '*' },
+                      { label: '÷', insert: '/' },
+                      { label: '=', insert: ' = ' },
+                      { label: '√', insert: 'sqrt()' },
+                    ].map((sym) => (
+                      <button
+                        key={sym.label}
+                        type="button"
+                        onClick={() => setHomeworkText((prev) => `${prev}${sym.insert}`)}
+                        className="min-w-[30px] h-[28px] px-2 rounded-lg border border-[var(--border-glass)] bg-[var(--surface-pill)] text-xs font-mono font-bold text-[var(--text-primary)] hover:border-[var(--border-accent)] transition cursor-pointer"
+                      >
+                        {sym.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <textarea
                   id="freeform-steps"
                   rows={5}
@@ -466,6 +493,56 @@ export function DiagnosticPage({
                     <p className="text-xs sm:text-sm text-[#FAF8F2]/90 leading-relaxed">
                       {lang === 'hi' ? hwResult.matched_bugs[0].prerequisite_hi : hwResult.matched_bugs[0].prerequisite_en}
                     </p>
+                  </div>
+                )}
+
+                {/* Full Correct Step-by-Step Worked Solution + Fix-It Similar Practice */}
+                {(hwResult.correct_steps && hwResult.correct_steps.length > 0) && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+                    <div className="lg:col-span-7 rounded-xl border border-[#A7E86B]/30 bg-black/30 p-4 space-y-2.5">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#A7E86B]">
+                        {lang === 'hi' ? 'सही चरणबद्ध हल (SymPy सत्यापित)' : 'Correct Step-by-Step Solution (SymPy Verified)'}
+                      </p>
+                      <ol className="space-y-2">
+                        {hwResult.correct_steps.map((st) => (
+                          <li key={st.label} className="rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 space-y-0.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold text-[#A7E86B]">{st.label}</span>
+                              <code className="font-mono text-xs sm:text-sm font-bold text-white">{st.expr}</code>
+                            </div>
+                            <p className="text-[11px] text-[#B8CEBF]">{st.note}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    {hwResult.similar_problem && (
+                      <div className="lg:col-span-5 rounded-xl border border-sky-400/30 bg-sky-950/30 p-4 flex flex-col justify-between gap-3">
+                        <div className="space-y-1.5">
+                          <p className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">
+                            {lang === 'hi' ? 'तुरंत सुधारें — मिलता-जुलता प्रश्न' : 'Fix It Now — Try a Similar Problem'}
+                          </p>
+                          <p className="font-mono text-sm sm:text-base font-extrabold text-white">
+                            {hwResult.similar_problem.prompt}
+                          </p>
+                          <p className="text-xs text-sky-100/80 leading-relaxed">
+                            {lang === 'hi' ? 'संकेत: ' : 'Hint: '}{hwResult.similar_problem.hint}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!hwResult.similar_problem) return
+                            setHomeworkText(hwResult.similar_problem.starter)
+                            setHwResult(null)
+                            document.getElementById('freeform-steps')?.focus()
+                          }}
+                          className="min-h-[38px] w-full px-3.5 py-2 rounded-full bg-gradient-to-b from-[#A7E86B] to-[#82CC4E] text-[#0D2016] text-xs font-extrabold cursor-pointer hover:brightness-105 transition"
+                        >
+                          {lang === 'hi' ? 'यह प्रश्न हल करें →' : 'Load & Solve This Practice Problem →'}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
 

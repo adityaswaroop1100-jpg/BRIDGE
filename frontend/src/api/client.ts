@@ -731,6 +731,17 @@ export const api = {
         prerequisite_hi: string
         lesson_id: string
       }[]
+      correct_steps?: {
+        label: string
+        expr: string
+        note: string
+      }[]
+      similar_problem?: {
+        prompt: string
+        starter: string
+        expected: string
+        hint: string
+      }
       feedback_en: string
       feedback_hi: string
     }>('/api/check-homework', {

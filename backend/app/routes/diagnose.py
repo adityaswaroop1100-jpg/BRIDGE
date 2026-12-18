@@ -243,6 +243,128 @@ def _compute_sympy_target(raw_first_line: str) -> dict[str, str]:
     return {"expected": "", "expanded": "", "factored": ""}
 
 
+def _build_correct_steps(raw_first_line: str, sympy_info: dict[str, str]) -> list[dict[str, str]]:
+    """Generate a deterministic, SymPy-verified step-by-step worked solution for the student."""
+    parsed = _safe_parse_step(raw_first_line)
+    if parsed is None:
+        return []
+
+    steps: list[dict[str, str]] = []
+    if parsed.kind == "eq" and parsed.eq is not None:
+        lhs_raw = sp.sstr(parsed.eq.lhs).replace("**", "^")
+        rhs_raw = sp.sstr(parsed.eq.rhs).replace("**", "^")
+        steps.append({"label": "Step 1 (Given Equation)", "expr": f"{lhs_raw} = {rhs_raw}", "note": "Start from the original equation."})
+
+        lhs_exp = sp.expand(parsed.eq.lhs)
+        rhs_exp = sp.expand(parsed.eq.rhs)
+        lhs_exp_s = sp.sstr(lhs_exp).replace("**", "^")
+        rhs_exp_s = sp.sstr(rhs_exp).replace("**", "^")
+        if lhs_exp_s != lhs_raw or rhs_exp_s != rhs_raw:
+            steps.append({
+                "label": f"Step {len(steps) + 1} (Expand & Simplify)",
+                "expr": f"{lhs_exp_s} = {rhs_exp_s}",
+                "note": "Distribute brackets and combine like terms on each side.",
+            })
+
+        diff = sp.expand(lhs_exp - rhs_exp)
+        syms = sorted(diff.free_symbols, key=lambda s: s.name)
+        if syms:
+            var = syms[0]
+            poly = sp.Poly(diff, var) if diff.is_polynomial(var) else None
+            if poly and poly.degree() == 1:
+                a, b = poly.all_coeffs()
+                steps.append({
+                    "label": f"Step {len(steps) + 1} (Isolate Variable Term)",
+                    "expr": f"{sp.sstr(a * var)} = {sp.sstr(-b)}",
+                    "note": "Transpose constant terms to the opposite side (remember to flip the sign).",
+                })
+            elif poly and poly.degree() == 2:
+                factored = sp.factor(diff)
+                fact_s = sp.sstr(factored).replace("**", "^")
+                diff_s = sp.sstr(diff).replace("**", "^")
+                if fact_s != diff_s:
+                    steps.append({
+                        "label": f"Step {len(steps) + 1} (Factorise Standard Form)",
+                        "expr": f"{fact_s} = 0",
+                        "note": "Move all terms to one side (= 0) and factorise.",
+                    })
+
+        if sympy_info.get("expected"):
+            steps.append({
+                "label": f"Step {len(steps) + 1} (Final Verified Answer)",
+                "expr": sympy_info["expected"],
+                "note": "Divide / solve for the variable and verify by substitution.",
+            })
+        return steps
+
+    if parsed.expr is not None:
+        raw_s = sp.sstr(parsed.expr).replace("**", "^")
+        steps.append({"label": "Step 1 (Given Expression)", "expr": raw_s, "note": "Identify the brackets, powers, or identity to apply."})
+        exp_s = sympy_info.get("expanded") or sympy_info.get("expected")
+        if exp_s and exp_s != raw_s:
+            steps.append({
+                "label": "Step 2 (Apply Identity / Expand)",
+                "expr": exp_s,
+                "note": "Expand every term carefully (don't drop the middle 2ab term or negative signs).",
+            })
+        fac_s = sympy_info.get("factored")
+        if fac_s and fac_s not in (raw_s, exp_s):
+            steps.append({
+                "label": f"Step {len(steps) + 1} (Factored Form)",
+                "expr": fac_s,
+                "note": "Equivalent factored form verified by SymPy.",
+            })
+        return steps
+
+    return []
+
+
+def _pick_similar_problem(matched_bugs: list[dict[str, Any]], target_line: str) -> dict[str, str]:
+    """Return a fresh practice problem matching the diagnosed mistake pattern."""
+    bug_id = matched_bugs[0]["bug_id"] if matched_bugs else ""
+    presets: dict[str, dict[str, str]] = {
+        "square_of_sum": {
+            "prompt": "Expand: (x + 5)^2",
+            "starter": "(x + 5)^2\n",
+            "expected": "x^2 + 10*x + 25",
+            "hint": "Use (a + b)^2 = a^2 + 2ab + b^2 — remember the middle term 2·x·5 = 10x.",
+        },
+        "negative_not_distributed": {
+            "prompt": "Solve: 3*(x - 4) + 5 = 14",
+            "starter": "3*(x - 4) + 5 = 14\n",
+            "expected": "x = 7",
+            "hint": "Multiply 3 with BOTH x and −4 first: 3x − 12 + 5 = 14.",
+        },
+        "distribute_to_first_term_only": {
+            "prompt": "Solve: 3*(x - 4) + 5 = 14",
+            "starter": "3*(x - 4) + 5 = 14\n",
+            "expected": "x = 7",
+            "hint": "Multiply 3 with BOTH terms inside the bracket: 3*x - 12.",
+        },
+        "sign_not_flipped_on_transposition": {
+            "prompt": "Solve: 4*x - 9 = 15",
+            "starter": "4*x - 9 = 15\n",
+            "expected": "x = 6",
+            "hint": "Moving −9 to the right side flips it to +9: 4x = 15 + 9 = 24.",
+        },
+    }
+    if bug_id in presets:
+        return presets[bug_id]
+    if "=" in target_line:
+        return {
+            "prompt": "Solve: 2*(x + 3) - 4 = 10",
+            "starter": "2*(x + 3) - 4 = 10\n",
+            "expected": "x = 4",
+            "hint": "Expand 2*(x + 3) to 2*x + 6, simplify, then isolate x.",
+        }
+    return {
+        "prompt": "Expand: (x + 6)^2",
+        "starter": "(x + 6)^2\n",
+        "expected": "x^2 + 12*x + 36",
+        "hint": "Apply (a + b)^2 = a^2 + 2ab + b^2.",
+    }
+
+
 @router.post("/check-homework")
 def check_freeform_homework(
     payload: CheckHomeworkRequest,
@@ -402,6 +524,9 @@ def check_freeform_homework(
                         rec.status = "relapsed"
             db.commit()
 
+    correct_steps = _build_correct_steps(target_line, sympy_info)
+    similar_problem = _pick_similar_problem(matched_bugs, target_line)
+
     return {
         "is_valid": is_valid,
         "broken_step_index": diag.broken_step_index,
@@ -410,6 +535,8 @@ def check_freeform_homework(
         "factored_form": sympy_info["factored"],
         "line_checks": line_checks,
         "matched_bugs": matched_bugs,
+        "correct_steps": correct_steps,
+        "similar_problem": similar_problem,
         "feedback_en": feedback_en,
         "feedback_hi": feedback_hi,
     }
