@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, type Language, type Topic } from '../api/client'
+import { FeynmanTeachBackStudio } from '../components/learning/FeynmanTeachBackStudio'
 import type { PageId } from '../components/Navbar'
 import { BridgeButton, GlassCard, ProgressRing } from '../components/ui/Primitives'
 import { IconCheckCircle, IconClock, IconLayers, IconSearchAlert, IconTrendUp } from '../components/ui/Icons'
@@ -302,6 +303,9 @@ export function HomeDashboardPage({
           ))}
         </div>
       </section>
+
+      {/* Feynman Teach-Back Studio — Interactive Voice & Text Concept Mastery */}
+      <FeynmanTeachBackStudio lang={lang} studentId={studentId} />
 
       {/* Bottom 2 Columns: Learning Path + Recent Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

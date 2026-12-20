@@ -1147,6 +1147,28 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }),
+
+  // Feynman Teach-Back Studio (Student explains concept in own words EN/HI/Hinglish)
+  evaluateTeachBack: (payload: {
+    topic_id: string
+    topic_title: string
+    concept_prompt: string
+    rubric_points: string[]
+    student_explanation: string
+    lang: Language
+  }) =>
+    request<{
+      score: number
+      verdict: 'mastered' | 'almost' | 'keep_going'
+      nailed: string
+      missing_link: string
+      pro_summary: string
+      engine: string
+    }>('/api/ai/teach-back', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
 }
 
 export interface CourseOutcomeItem {
