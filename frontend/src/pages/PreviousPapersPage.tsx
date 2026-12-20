@@ -238,7 +238,7 @@ export function PreviousPapersPage({
   return (
     <div className="space-y-5 min-w-0">
       {/* Header & Main Mode Tabs */}
-      <GlassCard className="p-5 sm:p-6 space-y-4">
+      <GlassCard variant="hero" className="p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-amber-text)]">

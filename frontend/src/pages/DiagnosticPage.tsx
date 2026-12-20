@@ -207,7 +207,7 @@ export function DiagnosticPage({
 
   return (
     <div className="space-y-5">
-      <section className="bridge-glass p-5 sm:p-7 rounded-[28px] space-y-5">
+      <section className="bridge-glass-hero p-5 sm:p-7 rounded-[28px] space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">

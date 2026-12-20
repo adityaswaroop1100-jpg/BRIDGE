@@ -332,7 +332,7 @@ export function KnowledgeDnaPage({
   return (
     <div className="space-y-6 min-w-0">
       {/* 1. Hero Readiness & KPI Overview */}
-      <GlassCard className="p-5 sm:p-6 space-y-5">
+      <GlassCard variant="hero" className="p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A7E86B]">

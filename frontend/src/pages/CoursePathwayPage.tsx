@@ -720,7 +720,7 @@ export function CoursePathwayPage({ studentId, lang, onAnnounce, initialUnitId }
   return (
     <div className="space-y-5 min-w-0">
       {/* 1. Compact Course Header & Inline Progress */}
-      <GlassCard className="p-4 sm:p-5 space-y-4">
+      <GlassCard variant="hero" className="p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-amber-text)]">

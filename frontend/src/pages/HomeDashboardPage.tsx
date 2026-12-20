@@ -56,7 +56,7 @@ export function HomeDashboardPage({
           </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
             {lang === 'hi' ? 'वापस स्वागत है, ' : 'Welcome back, '}
-            <span className="bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] dark:from-[#A7E86B] dark:to-[#4ADE80] bg-clip-text text-transparent">
+            <span className="bridge-title-gradient">
               {studentName.split(' ')[0]}
             </span>
           </h1>
@@ -104,9 +104,9 @@ export function HomeDashboardPage({
           }}
         >
           <div className="md:col-span-5 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#A7E86B]/14 border border-[#A7E86B]/35 text-[#B8F27C]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A7E86B]" />
-              {lang === 'hi' ? 'SymPy प्रतीकात्मक सत्यापन' : 'SymPy Symbolic Engine'}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-[#A7E86B]/16 border border-[#A7E86B]/40 text-[#C6F695]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A7E86B] shadow-[0_0_8px_#A7E86B]" />
+              {lang === 'hi' ? 'Gemini Vision + SymPy' : 'Gemini Vision + SymPy'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
               {lang === 'hi' ? 'अपना ' : 'Analyze Your '}
@@ -128,42 +128,40 @@ export function HomeDashboardPage({
             </BridgeButton>
           </div>
 
-          {/* Center Notebook Illustration */}
+          {/* Center Notebook + Glowing Microscope Lens Illustration */}
           <div className="md:col-span-4 flex justify-center bridge-3d-float" aria-hidden="true">
-            <svg viewBox="0 0 220 210" className="w-48 sm:w-52 h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]">
+            <svg viewBox="0 0 240 210" className="w-52 sm:w-56 h-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.48)]">
               <defs>
                 <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#FFFDF7" />
                   <stop offset="100%" stopColor="#F3EDE0" />
                 </linearGradient>
-                <linearGradient id="pencilGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#FBBF24" />
-                  <stop offset="100%" stopColor="#D97706" />
-                </linearGradient>
+                <radialGradient id="microGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#A7E86B" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#091E14" stopOpacity="0" />
+                </radialGradient>
               </defs>
-              {/* Soft page stack shadow */}
-              <rect x="25" y="18" width="174" height="180" rx="14" fill="rgba(0,0,0,0.22)" />
-              <rect x="20" y="14" width="176" height="182" rx="14" fill="url(#paperGrad)" stroke="#E5DEC9" strokeWidth="2" />
-              {/* Margin line */}
-              <line x1="44" y1="16" x2="44" y2="194" stroke="#FCA5A5" strokeWidth="1.2" opacity="0.6" />
-              {/* Spiral rings */}
+              <rect x="20" y="18" width="166" height="176" rx="14" fill="rgba(0,0,0,0.26)" />
+              <rect x="16" y="14" width="166" height="176" rx="14" fill="url(#paperGrad)" stroke="#E5DEC9" strokeWidth="2" />
+              <line x1="40" y1="16" x2="40" y2="188" stroke="#FCA5A5" strokeWidth="1.2" opacity="0.65" />
               {[36, 62, 88, 114, 140, 166].map((y) => (
-                <circle key={y} cx="20" cy={y} r="5.5" fill="#152B20" stroke="#CBD5E1" strokeWidth="1.8" />
+                <circle key={y} cx="16" cy={y} r="5" fill="#152B20" stroke="#CBD5E1" strokeWidth="1.6" />
               ))}
-              {/* Notebook ruled lines */}
-              {[58, 96, 134, 170].map((y) => (
-                <line key={y} x1="36" y1={y} x2="184" y2={y} stroke="#E2E8F0" strokeWidth="1.4" />
+              {[58, 96, 134, 168].map((y) => (
+                <line key={y} x1="34" y1={y} x2="170" y2={y} stroke="#E2E8F0" strokeWidth="1.3" />
               ))}
-              <text x="112" y="48" textAnchor="middle" fill="#1E293B" fontSize="20" fontWeight="800">(x + 3)²</text>
-              <rect x="52" y="70" width="108" height="34" rx="7" fill="#FEE2E2" stroke="#EF4444" strokeWidth="2" />
-              <text x="106" y="94" textAnchor="middle" fill="#991B1B" fontSize="18" fontWeight="800">= x² + 3²</text>
-              <circle cx="168" cy="87" r="11" fill="#EF4444" />
-              <text x="168" y="92" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">✕</text>
-              <text x="112" y="130" textAnchor="middle" fill="#334155" fontSize="18" fontWeight="700">= x² + 9</text>
-              {/* Pencil + soft cast shadow */}
-              <polygon points="158,190 188,120 200,126 170,196" fill="rgba(0,0,0,0.18)" />
-              <polygon points="154,186 184,116 196,122 166,192" fill="url(#pencilGrad)" stroke="#78350F" strokeWidth="1.5" />
-              <polygon points="154,186 166,192 152,198" fill="#1E293B" />
+              <text x="104" y="48" textAnchor="middle" fill="#0F172A" fontSize="18" fontWeight="800">(x + 3)²</text>
+              <rect x="46" y="68" width="104" height="32" rx="7" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1.8" />
+              <text x="98" y="90" textAnchor="middle" fill="#991B1B" fontSize="16" fontWeight="800">= x² + 9</text>
+              <text x="104" y="126" textAnchor="middle" fill="#64748B" fontSize="14" fontWeight="700">Missing 2ab?</text>
+              {/* Glowing Microscope Lens */}
+              <circle cx="166" cy="116" r="64" fill="url(#microGlow)" />
+              <circle cx="166" cy="116" r="46" fill="#081C12" stroke="#A7E86B" strokeWidth="4" />
+              <circle cx="166" cy="116" r="40" fill="none" stroke="rgba(167,232,107,0.35)" strokeDasharray="3 3" />
+              <line x1="199" y1="149" x2="226" y2="176" stroke="#A7E86B" strokeWidth="9" strokeLinecap="round" />
+              <text x="166" y="103" textAnchor="middle" fill="#FB7185" fontSize="9.5" fontWeight="900">BUG FOUND</text>
+              <text x="166" y="120" textAnchor="middle" fill="#A7E86B" fontSize="11.5" fontWeight="800">x²+6x+9</text>
+              <text x="166" y="135" textAnchor="middle" fill="#7DD3FC" fontSize="9" fontWeight="800">SymPy ✓</text>
             </svg>
           </div>
 
@@ -212,7 +210,7 @@ export function HomeDashboardPage({
               <button
                 type="button"
                 onClick={() => onNavigate('dna')}
-                className="text-xs font-bold text-[#1B5E20] dark:text-[#A7E86B] hover:underline"
+                className="text-xs font-bold text-[var(--accent-amber-text)] hover:underline cursor-pointer"
               >
                 {lang === 'hi' ? 'विवरण देखें →' : 'Details →'}
               </button>
@@ -315,7 +313,7 @@ export function HomeDashboardPage({
             <button
               type="button"
               onClick={() => onNavigate('course')}
-              className="text-xs font-bold text-[#1B5E20] dark:text-[#A7E86B] hover:underline"
+              className="text-xs font-bold text-[var(--accent-amber-text)] hover:underline cursor-pointer"
             >
               {lang === 'hi' ? 'सभी देखें →' : 'Open Course →'}
             </button>
@@ -409,7 +407,7 @@ export function HomeDashboardPage({
             <button
               type="button"
               onClick={() => onNavigate('dna')}
-              className="text-xs font-bold text-[#1B5E20] dark:text-[#A7E86B] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[var(--accent-amber-text)] hover:underline cursor-pointer"
             >
               {lang === 'hi' ? 'सभी देखें →' : 'View All →'}
             </button>

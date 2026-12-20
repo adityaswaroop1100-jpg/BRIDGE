@@ -223,7 +223,7 @@ export function StudentShell({
         {/* Desktop Sticky Floating 3D Frosted-Glass Sidebar */}
         <aside
           aria-label="Student sidebar navigation"
-          className="hidden md:flex md:w-[252px] lg:w-[268px] shrink-0 flex-col justify-between md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:overflow-y-auto md:my-3 md:ml-3 md:rounded-[24px] bg-[#091810]/68 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-black/[0.22] backdrop-blur-md text-white border border-white/18 shadow-[0_24px_54px_-12px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.22)] p-4"
+          className="hidden md:flex md:w-[256px] lg:w-[272px] shrink-0 flex-col justify-between md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:overflow-y-auto md:my-3 md:ml-3 md:rounded-[26px] bg-[#08170F]/76 bg-gradient-to-b from-[#A7E86B]/[0.09] via-white/[0.02] to-black/[0.28] backdrop-blur-xl text-white border border-white/18 shadow-[0_28px_60px_-14px_rgba(0,0,0,0.56),inset_0_1px_0_rgba(255,255,255,0.24)] p-4"
         >
           <div className="space-y-4">
             <button
@@ -290,12 +290,12 @@ export function StudentShell({
           </div>
 
           {/* Honest Bottom Status & Voice Card */}
-          <div className="mt-4 rounded-2xl border border-white/14 bg-black/28 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] p-3.5 space-y-2.5">
+          <div className="mt-4 rounded-2xl border border-[#A7E86B]/22 bg-gradient-to-br from-[#0F281C]/75 to-black/35 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#A7E86B]">
-                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-[#4ADE80]' : 'bg-amber-400'}`} />
+                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-[#4ADE80] shadow-[0_0_8px_#4ADE80]' : 'bg-amber-400'}`} />
                 {isOnline
-                  ? (lang === 'hi' ? 'ऑनलाइन • लोकल OCR' : 'Online • Local OCR')
+                  ? (lang === 'hi' ? 'ऑनलाइन • Gemini + SymPy' : 'Online • Gemini + SymPy')
                   : (lang === 'hi' ? 'ऑफलाइन • स्थानीय कतार' : 'Offline • Queued')}
               </span>
             </div>

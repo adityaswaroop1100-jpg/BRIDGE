@@ -175,7 +175,7 @@ export function ScienceLabPage({ lang, onAnnounce }: Props) {
   return (
     <div className="space-y-5 min-w-0">
       {/* 1. Organized Subject, Chapter & Topic Navigator */}
-      <GlassCard className="p-4 sm:p-5 space-y-4">
+      <GlassCard variant="hero" className="p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">

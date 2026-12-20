@@ -22,14 +22,17 @@ export function GlassCard({
   children,
   className = '',
   as: Tag = 'section',
+  variant = 'default',
 }: {
   id?: string
   children: ReactNode
   className?: string
   as?: 'section' | 'div' | 'article'
+  variant?: 'default' | 'hero'
 }) {
+  const surface = variant === 'hero' ? 'bridge-glass-hero' : 'bridge-glass'
   return (
-    <Tag id={id} className={`bridge-glass p-6 sm:p-8 ${className}`}>
+    <Tag id={id} className={`${surface} p-6 sm:p-8 ${className}`}>
       {children}
     </Tag>
   )
@@ -44,16 +47,16 @@ export function BridgeButton({
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
 }) {
   const base =
-    'min-h-[44px] px-5 py-2 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-55 cursor-pointer active:scale-[0.99]'
+    'min-h-[44px] px-5 py-2 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition duration-150 disabled:opacity-55 cursor-pointer hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985]'
   const styles: Record<typeof variant, string> = {
     primary:
-      'bg-gradient-to-b from-[#B3F078] via-[#A0E264] to-[#82CC4E] text-[#0B1E14] font-bold border border-[#C6F695]/60 shadow-[0_6px_18px_-4px_rgba(130,204,78,0.42),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-[1.04] hover:shadow-[0_10px_24px_-4px_rgba(167,232,107,0.52),inset_0_1px_0_rgba(255,255,255,0.75)]',
+      'bg-gradient-to-b from-[#B9F67B] via-[#A4E668] to-[#82CC4E] text-[#091A11] font-extrabold border border-[#D4FAAB]/70 shadow-[0_8px_22px_-4px_rgba(130,204,78,0.48),inset_0_1px_0_rgba(255,255,255,0.75)] hover:brightness-[1.05] hover:shadow-[0_12px_28px_-4px_rgba(167,232,107,0.58),inset_0_1px_0_rgba(255,255,255,0.85)]',
     secondary:
-      'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] shadow-[0_2px_8px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
+      'border border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--text-primary)] shadow-[0_4px_12px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-accent)]',
     ghost:
-      'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]',
+      'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]',
     danger:
-      'bg-gradient-to-b from-rose-600 to-rose-700 hover:brightness-110 text-white border border-rose-400/50 shadow-[0_6px_16px_-4px_rgba(190,18,60,0.4)]',
+      'bg-gradient-to-b from-rose-500 to-rose-700 hover:brightness-110 text-white border border-rose-300/50 shadow-[0_8px_18px_-4px_rgba(190,18,60,0.45)]',
   }
   return (
     <button className={`${base} ${styles[variant]} ${className}`} {...rest}>
