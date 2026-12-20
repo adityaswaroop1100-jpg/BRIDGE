@@ -484,7 +484,6 @@ export default function App() {
             setShellRole('student')
             sessionStorage.setItem('bridge_logged_in', 'true')
             if (remember) localStorage.setItem('bridge_logged_in', 'true')
-            await loadStudents()
             setSelectedStudentId(student.id)
             setLang(student.language)
             setMode(student.mode)
@@ -492,6 +491,7 @@ export default function App() {
             setOpenDailyOnLogin(dest.openDaily)
             setIsAuthenticated(true)
             setPage(dest.page)
+            void loadStudents().catch(() => {})
           }}
           onAuthenticatedTeacher={(token, _email, remember) => {
             setTeacherSessionToken(token)
