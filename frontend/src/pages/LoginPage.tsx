@@ -56,8 +56,64 @@ export function LoginPage({
 
   const [tab, setTab] = useState<RoleTab>('student')
   const [demoMode, setDemoMode] = useState(false)
+  const [demoBusy, setDemoBusy] = useState(false)
   const [infoDrawer, setInfoDrawer] = useState<'none' | 'about' | 'help'>('none')
   const [forgotPinOpen, setForgotPinOpen] = useState(false)
+
+  const handleInstantJudgeDemo = async () => {
+    setDemoBusy(true)
+    try {
+      let studentObj: Student = {
+        id: 'demo-aarav',
+        name: 'Aarav (Demo)',
+        language: lang,
+        mode: 'universal',
+        is_demo: true,
+      }
+      let token: string | undefined
+      try {
+        const res = await api.loginPin('BRDG9A', 'Aarav (Demo)', '123456')
+        studentObj = res.user
+        token = res.access_token
+        setAuthToken(res.access_token)
+      } catch {
+        // Offline / non-demo-mode fallback: enter instantly as guest demo learner
+      }
+      // Pre-seed realistic progress if empty so Radial Orbit Graph & Teach-Back shine immediately
+      const progKey = `bridge_learning_progress_v1:${studentObj.id}`
+      if (!window.localStorage.getItem(progKey)) {
+        const now = new Date().toISOString()
+        window.localStorage.setItem(
+          progKey,
+          JSON.stringify({
+            completedSkills: {
+              'U1.1': now, 'U1.2': now, 'U1.3': now, 'U1.4': now, 'U1.5': now, 'U1.6': now,
+              'U2.1': now, 'U2.2': now, 'U2.3': now, 'U2.4': now, 'U2.5': now, 'U2.6': now,
+              'U3.1': now, 'U3.2': now, 'U3.3': now, 'U3.4': now, 'U3.5': now, 'U3.6': now,
+              'U4.1': now, 'U4.2': now, 'U4.3': now,
+            },
+            completedUnits: { '1': now, '2': now, '3': now },
+          }),
+        )
+      }
+      const tbKey = `bridge_teachback_history_v1:${studentObj.id}`
+      if (!window.localStorage.getItem(tbKey)) {
+        const now = new Date().toISOString()
+        window.localStorage.setItem(
+          tbKey,
+          JSON.stringify([
+            { topicId: 'irrational_sqrt2', topicTitle: 'Why √2 Is Irrational (Proof by Contradiction)', score: 96, verdict: 'mastered', timestamp: now },
+            { topicId: 'prism_vibgyor', topicTitle: 'Why Violet Bends More Than Red in a Prism', score: 92, verdict: 'mastered', timestamp: now },
+            { topicId: 'pulmonary_exception', topicTitle: 'Double Circulation & Pulmonary Artery Exception', score: 88, verdict: 'mastered', timestamp: now },
+          ]),
+        )
+      }
+      await onAuthenticatedStudent(studentObj, token, true)
+      onAnnounce('Entered Instant Demo workspace')
+    } finally {
+      setDemoBusy(false)
+    }
+  }
   const [newStudentMode, setNewStudentMode] = useState<NewStudentMode>('none')
 
   // Student login form state
@@ -1047,6 +1103,29 @@ export function LoginPage({
                           <span aria-hidden="true">→</span>
                         </>
                       )}
+                    </button>
+
+                    {/* 1-Click Instant Demo Button for Hackathon Judges & First-Time Visitors */}
+                    <button
+                      type="button"
+                      disabled={busy || demoBusy}
+                      onClick={() => void handleInstantJudgeDemo()}
+                      className={`w-full min-h-[48px] px-4 py-2.5 rounded-full border text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60 ${
+                        isDark
+                          ? 'border-[#A7E86B]/55 bg-[#1B4332]/55 text-[#D5F8B2] hover:bg-[#1B4332]/85 hover:border-[#A7E86B]'
+                          : 'border-[#2D6A4F]/40 bg-[#E8F5E1] text-[#1B4332] hover:bg-[#D8EFCF]'
+                      }`}
+                    >
+                      <span>⚡</span>
+                      <span>
+                        {demoBusy
+                          ? lang === 'hi'
+                            ? 'डेमो खुल रहा है…'
+                            : 'Opening Instant Demo…'
+                          : lang === 'hi'
+                            ? 'बिना साइन-अप के तुरंत डेमो देखें →'
+                            : 'Try Instant Demo (No Sign-Up) →'}
+                      </span>
                     </button>
 
                     {/* Footnote (NO Google button or "or continue with" on Student tab!) */}
