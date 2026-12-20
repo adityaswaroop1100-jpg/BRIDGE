@@ -73,7 +73,7 @@ export function LoginPage({
       let token: string | undefined
       try {
         const res = await api.loginPin('BRDG9A', 'Aarav (Demo)', '123456')
-        studentObj = res.user
+        studentObj = { ...res.user, language: lang }
         token = res.access_token
         setAuthToken(res.access_token)
       } catch {
@@ -87,10 +87,10 @@ export function LoginPage({
           progKey,
           JSON.stringify({
             completedSkills: {
-              'U1.1': now, 'U1.2': now, 'U1.3': now, 'U1.4': now, 'U1.5': now, 'U1.6': now,
-              'U2.1': now, 'U2.2': now, 'U2.3': now, 'U2.4': now, 'U2.5': now, 'U2.6': now,
-              'U3.1': now, 'U3.2': now, 'U3.3': now, 'U3.4': now, 'U3.5': now, 'U3.6': now,
-              'U4.1': now, 'U4.2': now, 'U4.3': now,
+              E1: now, E2: now, E3: now, E4: now, E5: now, E6: now, E7: now, E8: now,
+              I1: now, I2: now, I3: now, I4: now, I5: now, I6: now,
+              FA1: now, FA2: now, FA3: now, FA4: now, FA5: now, FA6: now,
+              L1: now, L2: now, L3: now,
             },
             completedUnits: { '1': now, '2': now, '3': now },
           }),

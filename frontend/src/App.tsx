@@ -184,11 +184,12 @@ export default function App() {
 
   const mainRef = useRef<HTMLElement | null>(null)
 
-  const loadStudents = async () => {
+  const loadStudents = async (preferredId?: string) => {
     try {
       const res = await api.getStudents(true)
       const savedId = localStorage.getItem('bridge_workspace_id')
-      let active = res.students.find((st) => st.id === (selectedStudentId || savedId))
+      const targetId = preferredId || savedId || selectedStudentId
+      let active = res.students.find((st) => st.id === targetId)
       if (!active) {
         const cleanExisting = res.students.find((st) => !st.is_demo)
         if (cleanExisting) {
@@ -491,7 +492,7 @@ export default function App() {
             setOpenDailyOnLogin(dest.openDaily)
             setIsAuthenticated(true)
             setPage(dest.page)
-            void loadStudents().catch(() => {})
+            void loadStudents(student.id).catch(() => {})
           }}
           onAuthenticatedTeacher={(token, _email, remember) => {
             setTeacherSessionToken(token)
