@@ -316,8 +316,8 @@ export function HomeDashboardPage({
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
             {lang === 'hi'
-              ? '10 प्रमुख CBSE विषय (या अपना कोई भी विषय) अपने शब्दों में समझाएँ — Gemini 2.5 Flash तुरंत 0–100% स्पष्टता स्कोर देगा।'
-              : 'Pick from 10 high-yield CBSE topics (or any custom topic), explain in English, Hindi, or Hinglish, and get an instant 0–100% Clarity Score.'}
+              ? '24 प्रमुख CBSE कक्षा 10 बोर्ड प्रश्न (या अपना कोई भी विषय) अपने शब्दों में समझाएँ — Gemini 2.5 Flash तुरंत 0–100% स्पष्टता स्कोर देगा।'
+              : 'Pick from 24 very important CBSE Class 10 board questions (or any custom topic), explain in English, Hindi, or Hinglish, and get an instant 0–100% Clarity Score.'}
           </p>
         </div>
         <BridgeButton

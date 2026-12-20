@@ -14,6 +14,8 @@ interface TeachBackTopic {
   id: string
   subject: Exclude<SubjectKind, 'All'>
   chapter: string
+  examTag: string
+  highYield?: boolean
   title_en: string
   title_hi: string
   prompt_en: string
@@ -24,10 +26,87 @@ interface TeachBackTopic {
 }
 
 const TEACH_BACK_TOPICS: TeachBackTopic[] = [
+  // ── MATH (6 Very Important CBSE Class 10 Board Questions) ──
+  {
+    id: 'irrational_sqrt2',
+    subject: 'Math',
+    chapter: 'Real Numbers',
+    examTag: 'CBSE 2023, 2025 • 3M',
+    highYield: true,
+    title_en: 'Why √2 Is Irrational (Proof by Contradiction)',
+    title_hi: '√2 अपरिमेय क्यों है? (विरोधाभास प्रमाण)',
+    prompt_en: 'Explain the key steps of proving √2 is irrational using co-prime integers p/q.',
+    prompt_hi: 'सह-अभाज्य पूर्णांक p/q लेकर √2 को अपरिमेय सिद्ध करने के मुख्य चरण समझाएँ।',
+    sample_en:
+      'Assume √2 = p/q where p and q are co-prime integers (q ≠ 0). Squaring gives p² = 2q², so 2 divides p² and therefore 2 divides p. Writing p = 2k gives q² = 2k², so 2 also divides q — contradicting that p and q are co-prime; hence √2 is irrational.',
+    sample_hi:
+      'मान लें √2 = p/q जहाँ p और q सह-अभाज्य हैं। वर्ग करने पर p² = 2q² मिलता है, अतः 2, p को विभाजित करता है। p = 2k रखने पर 2, q को भी विभाजित करता है — यह सह-अभाज्यता का विरोधाभास है, इसलिए √2 अपरिमेय है।',
+    rubric_points: [
+      'Assume √2 = p/q in lowest form (p, q co-prime integers, q ≠ 0).',
+      'Show 2 divides both p² and q² (hence both p and q), contradicting co-primality.',
+    ],
+  },
+  {
+    id: 'bpt_thales',
+    subject: 'Math',
+    chapter: 'Triangles',
+    examTag: 'CBSE 2023, 2024 • 5M',
+    highYield: true,
+    title_en: "Basic Proportionality Theorem (Thales' Theorem)",
+    title_hi: 'आधारभूत आनुपातिकता प्रमेय (थेल्स प्रमेय - BPT)',
+    prompt_en: 'State BPT clearly and explain what happens when a line is drawn parallel to one side of a triangle.',
+    prompt_hi: 'BPT का कथन समझाएँ कि त्रिभुज की एक भुजा के समानांतर रेखा खींचने पर अन्य दो भुजाओं का क्या होता है।',
+    sample_en:
+      'If a line is drawn parallel to one side of a triangle intersecting the other two sides at distinct points, it divides those two sides in the same ratio (AD/DB = AE/EC). It is proved by comparing areas of triangles with the same base DE and between the same parallels DE and BC.',
+    sample_hi:
+      'यदि किसी त्रिभुज की एक भुजा के समानांतर रेखा खींची जाए जो अन्य दो भुजाओं को काटती है, तो वह उन्हें समान अनुपात (AD/DB = AE/EC) में विभाजित करती है।',
+    rubric_points: [
+      'A line parallel to one side of a triangle divides the other two sides in the same ratio (AD/DB = AE/EC).',
+      'Proof compares triangle areas sharing the same base and lying between the same parallel lines.',
+    ],
+  },
+  {
+    id: 'quadratic_discriminant',
+    subject: 'Math',
+    chapter: 'Quadratic Equations',
+    examTag: 'CBSE 2024 • 3M',
+    highYield: true,
+    title_en: 'Nature of Roots Using Discriminant (b² - 4ac)',
+    title_hi: 'विविक्तकर (b² - 4ac) से मूलों की प्रकृति',
+    prompt_en: 'How does D = b² - 4ac determine the number and nature of roots of ax² + bx + c = 0?',
+    prompt_hi: 'D = b² - 4ac से ax² + bx + c = 0 के मूलों की प्रकृति कैसे तय होती है?',
+    sample_en:
+      'If D = b² - 4ac > 0 there are two distinct real roots; if D = 0 there are two equal real roots (-b/2a); and if D < 0 there are no real roots because the square root of a negative number is not real.',
+    sample_hi:
+      'यदि D > 0 हो तो दो भिन्न वास्तविक मूल, D = 0 पर दो समान वास्तविक मूल, और D < 0 पर कोई वास्तविक मूल नहीं होता।',
+    rubric_points: [
+      'D > 0 gives two distinct real roots and D = 0 gives two equal real roots.',
+      'D < 0 gives no real roots because √(negative) is not a real number.',
+    ],
+  },
+  {
+    id: 'linear_consistency',
+    subject: 'Math',
+    chapter: 'Pair of Linear Equations',
+    examTag: 'CBSE 2024 • 3M',
+    title_en: 'Consistent vs. Inconsistent Linear Equations',
+    title_hi: 'संगत बनाम असंगत रैखिक समीकरण युग्म',
+    prompt_en: 'Explain how the ratios a₁/a₂, b₁/b₂, and c₁/c₂ tell whether two lines intersect, coincide, or are parallel.',
+    prompt_hi: 'अनुपात a₁/a₂, b₁/b₂ और c₁/c₂ कैसे बताते हैं कि रेखाएँ प्रतिच्छेदी, संपाती या समानांतर हैं?',
+    sample_en:
+      'If a₁/a₂ ≠ b₁/b₂, the lines intersect at a unique solution (consistent). If a₁/a₂ = b₁/b₂ = c₁/c₂, they coincide with infinitely many solutions (consistent). If a₁/a₂ = b₁/b₂ ≠ c₁/c₂, they are parallel with no solution (inconsistent).',
+    sample_hi:
+      'a₁/a₂ ≠ b₁/b₂ पर अद्वितीय हल (प्रतिच्छेदी), तीनों बराबर होने पर अपरिमित हल (संपाती), और a₁/a₂ = b₁/b₂ ≠ c₁/c₂ पर कोई हल नहीं (समानांतर, असंगत)।',
+    rubric_points: [
+      'a₁/a₂ ≠ b₁/b₂ gives intersecting lines (unique solution, consistent); all three equal gives coincident lines (infinite solutions).',
+      'a₁/a₂ = b₁/b₂ ≠ c₁/c₂ gives parallel lines (no solution, inconsistent).',
+    ],
+  },
   {
     id: 'identity_2ab',
     subject: 'Math',
     chapter: 'Algebraic Identities',
+    examTag: 'Board Trap • 2M',
     title_en: 'Why (a + b)² ≠ a² + b²',
     title_hi: '(a + b)² ≠ a² + b² क्यों होता है?',
     prompt_en: 'Explain to a friend in 1–2 sentences why (a + b)² has an extra +2ab term.',
@@ -45,6 +124,7 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
     id: 'sign_flip',
     subject: 'Math',
     chapter: 'Linear Equations',
+    examTag: 'Board Trap • 2M',
     title_en: 'Why Signs Flip Across "="',
     title_hi: '"=" के दूसरी तरफ जाने पर चिह्न क्यों बदलता है?',
     prompt_en: 'Why does x - 5 = 12 become x = 12 + 5? Explain using the balance-scale idea.',
@@ -58,28 +138,34 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
       'Applying the inverse operation (+5 to both sides) cancels -5 on the left.',
     ],
   },
+
+  // ── PHYSICS (6 Very Important CBSE Class 10 Board Questions) ──
   {
-    id: 'quadratic_discriminant',
-    subject: 'Math',
-    chapter: 'Quadratic Equations',
-    title_en: 'What the Discriminant (b² - 4ac) Tells Us',
-    title_hi: 'विविक्तकर (b² - 4ac) हमें क्या बताता है?',
-    prompt_en: 'How does the sign of D = b² - 4ac tell us how many real roots a quadratic equation has?',
-    prompt_hi: 'D = b² - 4ac का चिह्न कैसे बताता है कि द्विघात समीकरण के कितने वास्तविक मूल हैं?',
+    id: 'myopia_hypermetropia',
+    subject: 'Physics',
+    chapter: 'Human Eye & Colourful World',
+    examTag: 'CBSE 2024 • 3M',
+    highYield: true,
+    title_en: 'Myopia vs. Hypermetropia & Lens Correction',
+    title_hi: 'निकट-दृष्टि व दूर-दृष्टि दोष और लेंस सुधार',
+    prompt_en: 'Explain the cause of myopia and hypermetropia and which lens corrects each defect.',
+    prompt_hi: 'निकट-दृष्टि (Myopia) और दूर-दृष्टि (Hypermetropia) का कारण और सुधार लेंस समझाएँ।',
     sample_en:
-      'If b² - 4ac is positive we get two distinct real roots, if it equals zero we get two equal real roots, and if it is negative there are no real roots because we cannot take the real square root of a negative number.',
+      'In myopia (near-sightedness), distant images form in front of the retina due to high converging power or an elongated eyeball, corrected by a concave (diverging) lens. In hypermetropia (far-sightedness), nearby images form behind the retina due to a short eyeball or weak lens, corrected by a convex (converging) lens.',
     sample_hi:
-      'यदि b² - 4ac > 0 हो तो दो भिन्न वास्तविक मूल, 0 होने पर दो समान वास्तविक मूल, और ऋणात्मक होने पर कोई वास्तविक मूल नहीं होता।',
+      'निकट-दृष्टि दोष में प्रतिबिंब रेटिना के आगे बनता है जिसे अवतल लेंस से ठीक करते हैं; दूर-दृष्टि दोष में प्रतिबिंब रेटिना के पीछे बनता है जिसे उत्तल लेंस से ठीक करते हैं।',
     rubric_points: [
-      'D > 0 gives two distinct real roots and D = 0 gives two equal real roots.',
-      'D < 0 gives no real roots because the square root of a negative number is not real.',
+      'Myopia: image forms in front of retina (elongated eyeball/excessive curvature), corrected using a concave lens.',
+      'Hypermetropia: image forms behind retina (short eyeball/long focal length), corrected using a convex lens.',
     ],
   },
   {
     id: 'prism_vibgyor',
     subject: 'Physics',
     chapter: 'Human Eye & Colourful World',
-    title_en: 'Why Violet Bends More Than Red',
+    examTag: 'CBSE 2023 • 3M',
+    highYield: true,
+    title_en: 'Why Violet Bends More Than Red in a Prism',
     title_hi: 'प्रिज़्म में बैंगनी रंग लाल से ज़्यादा क्यों मुड़ता है?',
     prompt_en: 'Explain why white light splits into VIBGYOR inside a glass prism.',
     prompt_hi: 'समझाएँ कि काँच के प्रिज़्म में श्वेत प्रकाश VIBGYOR में क्यों बंटता है।',
@@ -96,25 +182,28 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
     id: 'ohms_law',
     subject: 'Physics',
     chapter: 'Electricity',
-    title_en: "Ohm's Law (V = IR)",
-    title_hi: 'ओम का नियम (V = IR)',
-    prompt_en: 'Explain how voltage (V), current (I), and resistance (R) affect each other in a circuit.',
-    prompt_hi: 'समझाएँ कि परिपथ में विभवांतर (V), धारा (I) और प्रतिरोध (R) कैसे जुड़े हैं।',
+    examTag: 'CBSE 2024 • 3M',
+    highYield: true,
+    title_en: "Ohm's Law (V = IR) & Factors of Resistance",
+    title_hi: 'ओम का नियम (V = IR) व प्रतिरोध के कारक',
+    prompt_en: 'State Ohm’s Law and explain how length and cross-sectional area affect a wire’s resistance.',
+    prompt_hi: 'ओम का नियम बताएँ और समझाएँ कि तार की लंबाई व क्षेत्रफल प्रतिरोध को कैसे बदलते हैं।',
     sample_en:
-      'At constant temperature, current is directly proportional to voltage (V = IR): increasing voltage pushes more current, while higher resistance opposes and reduces current.',
+      'At constant temperature, current I is directly proportional to potential difference V (V = IR). Resistance R = ρL/A increases with wire length L, decreases as cross-sectional area A increases, and depends on the material’s resistivity ρ.',
     sample_hi:
-      'स्थिर तापमान पर धारा विभवांतर के अनुक्रमानुपाती होती है (V = IR): वोल्टेज बढ़ाने पर धारा बढ़ती है और प्रतिरोध बढ़ाने पर घटती है।',
+      'स्थिर तापमान पर धारा विभवांतर के अनुक्रमानुपाती होती है (V = IR)। प्रतिरोध R = ρL/A लंबाई बढ़ने पर बढ़ता है और क्षेत्रफल बढ़ने पर घटता है।',
     rubric_points: [
-      'At constant temperature, current I is directly proportional to potential difference V (V = IR).',
-      'Higher resistance R opposes charge flow and reduces current for the same voltage.',
+      'At constant temperature, V ∝ I (V = IR).',
+      'Resistance R = ρL/A is directly proportional to length L and inversely proportional to cross-sectional area A.',
     ],
   },
   {
     id: 'series_vs_parallel',
     subject: 'Physics',
     chapter: 'Electricity',
+    examTag: 'CBSE 2023, 2024 • 3M',
     title_en: 'Why Homes Use Parallel Circuits',
-    title_hi: 'घरों में समानांतर (Parallel) परिपथ क्यों उपयोग होते हैं?',
+    title_hi: 'घरों में समानांतर (Parallel) परिपथ क्यों होते हैं?',
     prompt_en: 'Give two clear reasons why household appliances are connected in parallel instead of series.',
     prompt_hi: 'दो कारण बताएँ कि घरेलू उपकरणों को श्रेणीक्रम के बजाय समानांतर क्रम में क्यों जोड़ा जाता है।',
     sample_en:
@@ -127,10 +216,87 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
     ],
   },
   {
+    id: 'flemings_left_hand',
+    subject: 'Physics',
+    chapter: 'Magnetic Effects of Current',
+    examTag: 'CBSE 2023 • 3M',
+    title_en: "Fleming's Left-Hand Rule (Motor Principle)",
+    title_hi: 'फ्लेमिंग का वाम-हस्त नियम (बल की दिशा)',
+    prompt_en: 'State Fleming’s Left-Hand Rule and explain what each finger represents for a current-carrying conductor.',
+    prompt_hi: 'फ्लेमिंग का वाम-हस्त नियम समझाएँ और बताएँ कि अँगूठा, तर्जनी और मध्यमा क्या दर्शाते हैं।',
+    sample_en:
+      'Stretch the thumb, forefinger, and middle finger of your left hand mutually perpendicular to each other: the forefinger points in the direction of the Magnetic Field, the middle finger points in the direction of Current, and the thumb gives the direction of Force (motion) on the conductor.',
+    sample_hi:
+      'बाएँ हाथ के अँगूठे, तर्जनी और मध्यमा को परस्पर लंबवत फैलाएँ: तर्जनी चुंबकीय क्षेत्र, मध्यमा विद्युत धारा, और अँगूठा चालक पर लगने वाले बल (गति) की दिशा बताता है।',
+    rubric_points: [
+      'Thumb, forefinger, and middle finger of the left hand are held mutually perpendicular.',
+      'Forefinger = Magnetic Field, Middle finger = Current, Thumb = Force/Motion on conductor.',
+    ],
+  },
+  {
+    id: 'tyndall_scattering',
+    subject: 'Physics',
+    chapter: 'Human Eye & Colourful World',
+    examTag: 'CBSE 2022, 2024 • 3M',
+    title_en: 'Why the Sky Is Blue & Sunrise Is Reddish',
+    title_hi: 'आकाश नीला और सूर्योदय लाल क्यों दिखता है?',
+    prompt_en: 'Use scattering of light to explain why the clear sky looks blue during the day.',
+    prompt_hi: 'प्रकाश के प्रकीर्णन से समझाएँ कि दिन में स्वच्छ आकाश नीला क्यों दिखता है।',
+    sample_en:
+      'Fine air molecules in the atmosphere are smaller than the wavelength of visible light, so they scatter shorter-wavelength blue light much more strongly than red light in all directions, making the sky appear blue.',
+    sample_hi:
+      'वायुमंडल के सूक्ष्म कण छोटी तरंगदैर्घ्य वाले नीले प्रकाश का लाल की तुलना में अधिक प्रकीर्णन करते हैं, इसलिए आकाश नीला दिखाई देता है।',
+    rubric_points: [
+      'Fine atmospheric particles scatter shorter wavelengths (blue) much more strongly than longer wavelengths (red).',
+      'Scattered blue light enters our eyes from all directions, making the sky appear blue.',
+    ],
+  },
+
+  // ── CHEMISTRY (6 Very Important CBSE Class 10 Board Questions) ──
+  {
+    id: 'carbon_covalent',
+    subject: 'Chemistry',
+    chapter: 'Carbon and its Compounds',
+    examTag: 'CBSE 2023, 2024 • 3M',
+    highYield: true,
+    title_en: 'Why Carbon Forms Covalent Bonds (Tetravalency)',
+    title_hi: 'कार्बन सहसंयोजक आबंध क्यों बनाता है?',
+    prompt_en: 'Explain why carbon (atomic number 6) neither forms C⁴⁺ nor C⁴⁻ ions, and instead shares electrons.',
+    prompt_hi: 'समझाएँ कि कार्बन C⁴⁺ या C⁴⁻ आयन क्यों नहीं बनाता और इलेक्ट्रॉनों की साझेदारी क्यों करता है।',
+    sample_en:
+      'Carbon has 4 valence electrons. Gaining 4 electrons to form C⁴⁻ is unstable because 6 protons cannot hold 10 electrons; losing 4 electrons to form C⁴⁺ requires huge energy. So carbon shares 4 electrons to form strong covalent bonds and shows catenation.',
+    sample_hi:
+      'कार्बन के बाह्य कोश में 4 इलेक्ट्रॉन हैं। C⁴⁻ बनाना कठिन है (6 प्रोटॉन 10 इलेक्ट्रॉन नहीं संभाल सकते) और C⁴⁺ के लिए अत्यधिक ऊर्जा चाहिए, इसलिए यह साझेदारी कर सहसंयोजक आबंध बनाता है।',
+    rubric_points: [
+      'Forming C⁴⁻ is difficult for 6 protons to hold 10 electrons; forming C⁴⁺ requires too much energy.',
+      'Therefore carbon shares its 4 valence electrons to achieve noble gas configuration via covalent bonds.',
+    ],
+  },
+  {
+    id: 'soap_micelle',
+    subject: 'Chemistry',
+    chapter: 'Carbon and its Compounds',
+    examTag: 'CBSE 2024 • 3M',
+    highYield: true,
+    title_en: 'Cleansing Action of Soap (Micelle Formation)',
+    title_hi: 'साबुन की सफाई प्रक्रिया (मिसेल निर्माण)',
+    prompt_en: 'Explain how soap molecules form micelles to lift oily dirt from clothes.',
+    prompt_hi: 'समझाएँ कि साबुन के अणु मिसेल बनाकर कपड़ों से तेल व मैल कैसे हटाते हैं।',
+    sample_en:
+      'Each soap molecule has a hydrophobic hydrocarbon tail (attracted to oil) and a hydrophilic ionic head (attracted to water). In water they cluster into spherical micelles with oily dirt trapped inside the hydrophobic core and ionic heads facing outward, so rinsing washes the emulsion away.',
+    sample_hi:
+      'साबुन के अणु में जलविरागी पूँछ (तेल से जुड़ती है) और जलरागी सिरा (जल से जुड़ता है) होता है। ये मिसेल बनाकर तेल को केंद्र में फँसा लेते हैं और पानी से धुल जाते हैं।',
+    rubric_points: [
+      'Soap has a hydrophobic hydrocarbon tail (attaches to oil/grease) and a hydrophilic ionic head (faces water).',
+      'Molecules form spherical micelles trapping oil in the centre, which forms an emulsion and rinses away.',
+    ],
+  },
+  {
     id: 'redox_reaction',
     subject: 'Chemistry',
     chapter: 'Chemical Reactions',
-    title_en: 'Oxidation vs. Reduction (Redox)',
+    examTag: 'CBSE 2023 • 3M',
+    title_en: 'Oxidation vs. Reduction (Redox Reactions)',
     title_hi: 'उपचयन (Oxidation) बनाम अपचयन (Reduction)',
     prompt_en: 'How can you spot oxidation and reduction happening together in a chemical reaction?',
     prompt_hi: 'रासायनिक अभिक्रिया में उपचयन और अपचयन की पहचान कैसे करते हैं?',
@@ -144,10 +310,29 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
     ],
   },
   {
+    id: 'displacement_fe_cuso4',
+    subject: 'Chemistry',
+    chapter: 'Metals & Non-Metals',
+    examTag: 'CBSE 2024 • 3M',
+    title_en: 'Why Iron Nail Turns Blue CuSO₄ Green',
+    title_hi: 'लोहे की कील नीले CuSO₄ को हरा क्यों कर देती है?',
+    prompt_en: 'Explain the colour change when an iron nail is dipped in blue copper sulphate solution.',
+    prompt_hi: 'नीले कॉपर सल्फेट विलयन में लोहे की कील डालने पर रंग क्यों बदलता है?',
+    sample_en:
+      'Iron is more reactive than copper in the reactivity series, so it displaces copper from blue CuSO₄ solution (Fe + CuSO₄ → FeSO₄ + Cu), forming light-green ferrous sulphate solution and a reddish-brown copper coating on the nail.',
+    sample_hi:
+      'लोहा ताँबे से अधिक अभिक्रियाशील है, इसलिए यह CuSO₄ से ताँबे को विस्थापित कर हल्का हरा FeSO₄ विलयन और कील पर भूरा ताँबा जमा देता है।',
+    rubric_points: [
+      'Iron is more reactive than copper and displaces copper from CuSO₄ (Fe + CuSO₄ → FeSO₄ + Cu).',
+      'Blue solution turns pale green (FeSO₄) and reddish-brown copper deposits on the iron nail.',
+    ],
+  },
+  {
     id: 'ph_neutralisation',
     subject: 'Chemistry',
     chapter: 'Acids, Bases & Salts',
-    title_en: 'Acid + Base Neutralisation',
+    examTag: 'CBSE 2022 • 2M',
+    title_en: 'Acid + Base Neutralisation (H⁺ & OH⁻)',
     title_hi: 'अम्ल + क्षारक उदासीनीकरण (Neutralisation)',
     prompt_en: 'Explain what happens to H⁺ and OH⁻ ions when an acid reacts with a base.',
     prompt_hi: 'अम्ल और क्षारक की अभिक्रिया में H⁺ और OH⁻ आयनों का क्या होता है?',
@@ -161,26 +346,104 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
     ],
   },
   {
+    id: 'pop_moisture',
+    subject: 'Chemistry',
+    chapter: 'Acids, Bases & Salts',
+    examTag: 'CBSE 2023 • 2M',
+    title_en: 'Why Plaster of Paris Is Stored Moisture-Proof',
+    title_hi: 'प्लास्टर ऑफ़ पेरिस को नमी-रोधी बर्तन में क्यों रखते हैं?',
+    prompt_en: 'Explain what happens chemically if Plaster of Paris (CaSO₄·½H₂O) absorbs moisture.',
+    prompt_hi: 'नमी के संपर्क में आने पर प्लास्टर ऑफ़ पेरिस (CaSO₄·½H₂O) में क्या रासायनिक परिवर्तन होता है?',
+    sample_en:
+      'Plaster of Paris (CaSO₄·½H₂O) reacts with moisture/water (1½H₂O) and sets into a hard solid mass called Gypsum (CaSO₄·2H₂O), making it useless for moulding or casts.',
+    sample_hi:
+      'प्लास्टर ऑफ़ पेरिस नमी/जल से अभिक्रिया करके कठोर जिप्सम (CaSO₄·2H₂O) में बदल जाता है, इसलिए इसे नमी-रोधी बर्तन में रखा जाता है।',
+    rubric_points: [
+      'Plaster of Paris (CaSO₄·½H₂O) absorbs water to form hard solid Gypsum (CaSO₄·2H₂O).',
+      'Once set into gypsum, it loses its moulding property, so moisture-proof storage is essential.',
+    ],
+  },
+
+  // ── BIOLOGY (6 Very Important CBSE Class 10 Board Questions) ──
+  {
     id: 'pulmonary_exception',
     subject: 'Biology',
     chapter: 'Life Processes',
-    title_en: 'Heart: Pulmonary Artery Exception',
-    title_hi: 'हृदय: फुफ्फुसीय धमनी का अपवाद',
-    prompt_en: 'Why does the pulmonary artery carry deoxygenated blood even though most arteries carry oxygenated blood?',
-    prompt_hi: 'अधिकांश धमनियाँ शुद्ध रक्त ले जाती हैं, फिर फुफ्फुसीय धमनी अशुद्ध रक्त क्यों ले जाती है?',
+    examTag: 'CBSE 2023, 2024 • 5M',
+    highYield: true,
+    title_en: 'Double Circulation & Pulmonary Artery Exception',
+    title_hi: 'दोहरा परिसंचरण व फुफ्फुसीय धमनी का अपवाद',
+    prompt_en: 'Why do humans need double circulation, and why does the pulmonary artery carry deoxygenated blood?',
+    prompt_hi: 'मनुष्यों में दोहरा परिसंचरण क्यों आवश्यक है, और फुफ्फुसीय धमनी अशुद्ध रक्त क्यों ले जाती है?',
     sample_en:
-      'Arteries are defined by direction—carrying blood away from the heart—so the pulmonary artery pumps deoxygenated blood from the right ventricle to the lungs to pick up oxygen.',
+      'Double circulation keeps oxygenated and deoxygenated blood completely separate so warm-blooded humans get efficient oxygen supply for high energy needs. Arteries carry blood away from the heart, so the pulmonary artery pumps deoxygenated blood from the right ventricle to the lungs.',
     sample_hi:
-      'धमनियाँ हृदय से बाहर रक्त ले जाती हैं, इसलिए फुफ्फुसीय धमनी दाएँ निलय से अशुद्ध रक्त को ऑक्सीजन लेने के लिए फेफड़ों तक ले जाती है।',
+      'दोहरा परिसंचरण शुद्ध व अशुद्ध रक्त को अलग रखता है ताकि अधिक ऊर्जा मिले। धमनियाँ हृदय से बाहर रक्त ले जाती हैं, इसलिए फुफ्फुसीय धमनी अशुद्ध रक्त फेफड़ों तक ले जाती है।',
     rubric_points: [
-      'Arteries carry blood away from the heart (defined by direction, not oxygen).',
-      'The pulmonary artery pumps deoxygenated blood from the right ventricle to the lungs for oxygenation.',
+      'Separating oxygenated and deoxygenated blood ensures high-efficiency oxygen supply for high energy/body temperature.',
+      'Arteries carry blood away from the heart — pulmonary artery takes deoxygenated blood from right ventricle to lungs.',
+    ],
+  },
+  {
+    id: 'mendel_sex_determination',
+    subject: 'Biology',
+    chapter: 'Heredity',
+    examTag: 'CBSE 2024 • 3M',
+    highYield: true,
+    title_en: 'Sex Determination in Humans (XX vs. XY)',
+    title_hi: 'मनुष्यों में लिंग निर्धारण (XX बनाम XY)',
+    prompt_en: 'Explain why the father’s chromosome (X or Y) determines the sex of a child with a 50–50 chance.',
+    prompt_hi: 'समझाएँ कि बच्चे का लिंग पिता के गुणसूत्र (X या Y) से 50–50 संभावना के साथ कैसे तय होता है।',
+    sample_en:
+      'Mothers have XX chromosomes and always pass an X chromosome. Fathers have XY chromosomes and pass either X or Y with equal 50% probability: X + X produces a girl (XX) and X + Y produces a boy (XY).',
+    sample_hi:
+      'माँ (XX) हमेशा X गुणसूत्र देती है, जबकि पिता (XY) समान संभावना से X या Y देते हैं: X+X से लड़की और X+Y से लड़का होता है।',
+    rubric_points: [
+      'Mother (XX) always contributes an X chromosome; father (XY) contributes either X or Y.',
+      'XX forms a female child and XY forms a male child with an equal 50% probability.',
+    ],
+  },
+  {
+    id: 'photosynthesis_events',
+    subject: 'Biology',
+    chapter: 'Life Processes',
+    examTag: 'CBSE 2024 • 3M',
+    title_en: '3 Main Events of Photosynthesis & Stomata',
+    title_hi: 'प्रकाश संश्लेषण के 3 मुख्य चरण व रंध्र',
+    prompt_en: 'List the three key events that happen during photosynthesis in green leaves.',
+    prompt_hi: 'हरी पत्तियों में प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ समझाएँ।',
+    sample_en:
+      'First, chlorophyll absorbs light energy. Second, light energy is converted to chemical energy and water molecules split into hydrogen and oxygen. Third, carbon dioxide is reduced to carbohydrates (glucose).',
+    sample_hi:
+      'पहला: क्लोरोफिल प्रकाश ऊर्जा अवशोषित करता है। दूसरा: प्रकाश ऊर्जा रासायनिक ऊर्जा में बदलती है व जल टूटता है। तीसरा: CO₂ का कार्बोहाइड्रेट में अपचयन होता है।',
+    rubric_points: [
+      'Absorption of light energy by chlorophyll and conversion to chemical energy with splitting of water.',
+      'Reduction of carbon dioxide (CO₂) into carbohydrates (glucose).',
+    ],
+  },
+  {
+    id: 'nephron_urine',
+    subject: 'Biology',
+    chapter: 'Life Processes',
+    examTag: 'CBSE 2023 • 5M',
+    title_en: 'How a Nephron Filters Blood & Reabsorbs',
+    title_hi: 'नेफ्रॉन रक्त को कैसे छानता व पुनः अवशोषित करता है?',
+    prompt_en: 'Explain the role of Bowman’s capsule and tubular selective reabsorption in urine formation.',
+    prompt_hi: 'मूत्र निर्माण में बोमन संपुट और चयनात्मक पुनः अवशोषण की भूमिका समझाएँ।',
+    sample_en:
+      'Blood is filtered under pressure in the glomerulus inside Bowman’s capsule, removing nitrogenous wastes like urea. As filtrate flows through the coiled tubule, useful substances like glucose, amino acids, salts, and excess water are selectively reabsorbed back into the blood.',
+    sample_hi:
+      'बोमन संपुट के केशिकागुच्छ में रक्त छनता है जिससे यूरिया अलग होता है, और नलिका में ग्लूकोज, अमीनो अम्ल व आवश्यक जल का पुनः अवशोषण होता है।',
+    rubric_points: [
+      'Glomerulus in Bowman’s capsule filters blood to remove nitrogenous waste (urea).',
+      'Tubule selectively reabsorbs useful glucose, amino acids, salts, and water back into blood.',
     ],
   },
   {
     id: 'reflex_arc',
     subject: 'Biology',
     chapter: 'Control & Coordination',
+    examTag: 'CBSE 2023 • 3M',
     title_en: 'Why Reflex Actions Use the Spinal Cord',
     title_hi: 'प्रतिवर्ती क्रिया (Reflex) मेरुरज्जु से क्यों होती है?',
     prompt_en: 'Why does pulling your hand away from a hot object happen via the spinal cord before the brain thinks?',
@@ -192,6 +455,25 @@ const TEACH_BACK_TOPICS: TeachBackTopic[] = [
     rubric_points: [
       'The reflex arc routes sensory neuron → spinal cord → motor neuron for an instant response.',
       'Bypassing conscious brain thinking saves crucial milliseconds to prevent tissue injury.',
+    ],
+  },
+  {
+    id: 'ten_percent_energy',
+    subject: 'Biology',
+    chapter: 'Our Environment',
+    examTag: 'CBSE 2023, 2024 • 3M',
+    highYield: true,
+    title_en: '10% Energy Law & Short Food Chains',
+    title_hi: '10% ऊर्जा नियम व छोटी खाद्य श्रृंखलाएँ',
+    prompt_en: 'Explain the 10% energy flow law and why food chains rarely have more than 3–4 trophic levels.',
+    prompt_hi: '10% ऊर्जा नियम समझाएँ और बताएँ कि खाद्य श्रृंखला में 3–4 से अधिक पोषी स्तर क्यों नहीं होते।',
+    sample_en:
+      'Only about 10% of the energy at one trophic level is transferred to the next level, while ~90% is lost as heat and life processes. After 3–4 trophic levels, very little usable energy remains to support another level.',
+    sample_hi:
+      'एक पोषी स्तर से अगले स्तर तक केवल लगभग 10% ऊर्जा पहुँचती है और 90% ऊष्मा व जैविक क्रियाओं में खर्च हो जाती है, इसलिए 3–4 स्तरों के बाद बहुत कम ऊर्जा बचती है।',
+    rubric_points: [
+      'Only ~10% of energy passes from one trophic level to the next; ~90% is lost as heat/metabolism.',
+      'Because energy drops sharply at each step, very little usable energy remains beyond 3–4 trophic levels.',
     ],
   },
 ]
@@ -568,7 +850,7 @@ export function TeachBackPage({
               {lang === 'hi' ? 'समझाने के लिए एक विषय चुनें' : 'Choose a Concept to Teach Back'} ({filteredTopics.length})
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
             {filteredTopics.map((item) => {
               const active = item.id === topic.id
               const done = masteredSet.has(item.id)
@@ -589,8 +871,11 @@ export function TeachBackPage({
                     <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--surface-pill)] text-[var(--accent-amber-text)]">
                       {item.subject}
                     </span>
+                    <span className="text-[10px] font-bold text-amber-300 truncate">
+                      {item.highYield ? '★ ' : ''}{item.examTag}
+                    </span>
                     {done && (
-                      <span className="text-[11px] font-extrabold text-[#A7E86B]">✓</span>
+                      <span className="text-[11px] font-extrabold text-[#A7E86B] shrink-0">✓</span>
                     )}
                   </div>
                   <div className="text-xs font-extrabold text-[var(--text-primary)] leading-snug">
@@ -630,9 +915,14 @@ export function TeachBackPage({
               </div>
             ) : (
               <div className="space-y-1.5">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-amber-text)]">
-                  {topic.subject} • {topic.chapter}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-amber-text)]">
+                    {topic.subject} • {topic.chapter}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border border-amber-400/45 bg-amber-500/14 text-amber-200">
+                    {topic.highYield ? '★ Very Important • ' : ''}{topic.examTag}
+                  </span>
+                </div>
                 <h2 className="text-xl font-extrabold text-[var(--text-primary)]">
                   {lang === 'hi' ? topic.title_hi : topic.title_en}
                 </h2>
