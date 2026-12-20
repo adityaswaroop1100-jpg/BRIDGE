@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { api, type Language, type Topic } from '../api/client'
-import { FeynmanTeachBackStudio } from '../components/learning/FeynmanTeachBackStudio'
 import type { PageId } from '../components/Navbar'
 import { BridgeButton, GlassCard, ProgressRing } from '../components/ui/Primitives'
 import { IconCheckCircle, IconClock, IconLayers, IconSearchAlert, IconTrendUp } from '../components/ui/Icons'
@@ -304,8 +303,31 @@ export function HomeDashboardPage({
         </div>
       </section>
 
-      {/* Feynman Teach-Back Studio — Interactive Voice & Text Concept Mastery */}
-      <FeynmanTeachBackStudio lang={lang} studentId={studentId} />
+      {/* Spotlight Banner: Dedicated Explain It Back (Feynman Teach-Back Studio) */}
+      <GlassCard variant="hero" className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-[#A7E86B]/18 border border-[#A7E86B]/45 text-[#C6F695]">
+            {lang === 'hi' ? 'नया • फ़ाइनमैन टीच-बैक स्टूडियो' : 'New • Feynman Teach-Back Studio'}
+          </span>
+          <h2 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">
+            {lang === 'hi'
+              ? 'खुद समझाएँ — सबसे पक्का याद करें (Voice + Text)'
+              : 'Explain It Back — Teach the AI by Voice or Text'}
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
+            {lang === 'hi'
+              ? '10 प्रमुख CBSE विषय (या अपना कोई भी विषय) अपने शब्दों में समझाएँ — Gemini 2.5 Flash तुरंत 0–100% स्पष्टता स्कोर देगा।'
+              : 'Pick from 10 high-yield CBSE topics (or any custom topic), explain in English, Hindi, or Hinglish, and get an instant 0–100% Clarity Score.'}
+          </p>
+        </div>
+        <BridgeButton
+          type="button"
+          onClick={() => onNavigate('teachback')}
+          className="shrink-0"
+        >
+          {lang === 'hi' ? 'खुद समझाएँ खोलें →' : 'Open Explain It Back →'}
+        </BridgeButton>
+      </GlassCard>
 
       {/* Bottom 2 Columns: Learning Path + Recent Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

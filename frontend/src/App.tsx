@@ -115,6 +115,9 @@ const ScienceLabPage = lazy(() =>
 const PreviousPapersPage = lazy(() =>
   import('./pages/PreviousPapersPage').then((m) => ({ default: m.PreviousPapersPage })),
 )
+const TeachBackPage = lazy(() =>
+  import('./pages/TeachBackPage').then((m) => ({ default: m.TeachBackPage })),
+)
 
 export default function App() {
   const [students, setStudents] = useState<Student[]>([])
@@ -243,6 +246,7 @@ export default function App() {
     const pageTitleMap: Record<PageId, string> = {
       home: 'Home',
       course: 'Algebra Course Pathway',
+      teachback: 'Explain It Back (Feynman Studio)',
       science: 'Visual Science Lab',
       pyq: 'CBSE Class 10 Previous Year Papers',
       study: 'Class 8–10 Study & Videos',
@@ -658,6 +662,14 @@ export default function App() {
               lang={lang}
               onAnnounce={setLiveMessage}
               initialUnitId={selectedCourseUnitId}
+            />
+          )}
+
+          {page === 'teachback' && (
+            <TeachBackPage
+              studentId={selectedStudentId}
+              lang={lang}
+              onAnnounce={setLiveMessage}
             />
           )}
 

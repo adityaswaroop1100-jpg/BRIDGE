@@ -5,6 +5,7 @@ import { t } from '../i18n/translations'
 export type PageId =
   | 'home'
   | 'course'
+  | 'teachback'
   | 'science'
   | 'pyq'
   | 'study'

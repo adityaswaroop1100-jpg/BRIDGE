@@ -183,6 +183,7 @@ export function StudentShell({
       items: [
         { id: 'home', label: lang === 'hi' ? 'होम' : 'Home', icon: <IconGraduation size={17} /> },
         { id: 'diagnostic', label: lang === 'hi' ? 'हल जाँचें' : 'Analyze Solution', icon: <IconSearchAlert size={17} /> },
+        { id: 'teachback', label: lang === 'hi' ? 'खुद समझाएँ' : 'Explain It Back', icon: <IconVolume size={17} /> },
         { id: 'course', label: lang === 'hi' ? 'मेरा पाठ्यक्रम' : 'My Learning', icon: <IconClock size={17} /> },
       ],
     },
