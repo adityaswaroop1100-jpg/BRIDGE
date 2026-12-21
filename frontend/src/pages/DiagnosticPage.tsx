@@ -356,8 +356,8 @@ export function DiagnosticPage({
                   </label>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     {lang === 'hi'
-                      ? 'अपनी कॉपी की फोटो लें — लोकल OCR हर पंक्ति पढ़कर जाँचेगा (फोटो सेव नहीं होती)।'
-                      : 'Snap your notebook page — local OCR reads your steps in memory (photo is never stored).'}
+                      ? 'अपनी कॉपी की फोटो लें — Gemini 2.5 Flash Vision OCR हर पंक्ति मेमोरी में पढ़कर जाँचेगा (फोटो सेव नहीं होती)।'
+                      : 'Snap your notebook page — Gemini 2.5 Flash Vision OCR reads your steps in memory (photo is never stored).'}
                   </p>
                 </div>
                 <div className="space-y-2">

@@ -390,6 +390,35 @@ def seed_db(db: Session, force_demo: bool | None = None) -> dict[str, int]:
             )
         )
 
+    # 5b. Realistic solved practice attempts for demo-aarav (so Mistake Profile shows ~69% accuracy instead of 0%)
+    demo_solved_samples = [
+        ("q-1", ["3*(x + 2) = 15", "3*x + 6 = 15", "3*x = 9", "x = 3"], "x = 3"),
+        ("q-2", ["(x + 3)^2", "x^2 + 6*x + 9"], "x^2 + 6*x + 9"),
+        ("q-3", ["2*x - 5 = 11", "2*x = 16", "x = 8"], "x = 8"),
+        ("q-4", ["4*(x - 2) = 12", "4*x - 8 = 12", "4*x = 20", "x = 5"], "x = 5"),
+        ("q-5", ["(a - 5)^2", "a^2 - 10*a + 25"], "a^2 - 10*a + 25"),
+        ("q-6", ["5*x + 7 = 22", "5*x = 15", "x = 3"], "x = 3"),
+        ("q-7", ["(2*x)^2", "4*x^2"], "4*x^2"),
+        ("q-8", ["x^2 - 9", "(x - 3)*(x + 3)"], "(x - 3)*(x + 3)"),
+        ("q-9", ["3*x - 4 = 2*x + 5", "x = 9"], "x = 9"),
+        ("q-10", ["-(x - 4) = 6", "-x + 4 = 6", "x = -2"], "x = -2"),
+        ("q-11", ["2*(3*x + 1) = 14", "6*x + 2 = 14", "x = 2"], "x = 2"),
+    ]
+    for s_idx, (qid, steps, ans) in enumerate(demo_solved_samples):
+        db.add(
+            Attempt(
+                id=f"att-demo-ok-{s_idx + 1}",
+                student_id="demo-aarav",
+                question_id=qid,
+                input_type="practice",
+                steps_json=json.dumps(steps, ensure_ascii=False),
+                final_answer=ans,
+                is_correct=True,
+                expected_bug_id=None,
+                created_at=now - timedelta(hours=24 - s_idx),
+            )
+        )
+
     # 6. Pre-loaded BugRecords for demo-aarav:
     #    - one repaired bug (distribute_to_first_term_only)
     #    - one relapsed bug (coefficient_not_squared)
